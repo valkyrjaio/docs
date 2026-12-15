@@ -35,8 +35,10 @@ const CODE_SPAN = /(?<!`)(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g;
 const HOLD = /\uE000(\d+)\uE001/g;
 
 const ENCODED_SLASH_ESCAPED = new RegExp(encodeURIComponent(ENCODED_SLASH), 'g');
-const BLOCK_START = /^ {0,3}(?:[-*+]\s|\d+[.)]\s|\||>|#{1,6}(?:\s|$)|(?:[-*_]\s*){3,}$)/;
-const HEADING = /^ {0,3}#{1,6}(?:\s|$)/;
+// A nested list item can sit at any indent, so only the list marker takes any indent.
+const BLOCK_START = /^(?:\s*(?:[-*+]|\d+[.)])(?:\s|$)| {0,3}(?:\||#{1,6}(?:\s|$)|(?:[-*_]\s*){3,}$))/;
+const QUOTE = /^ {0,3}>/;
+const ONE_LINE_BLOCK = /^ {0,3}(?:#{1,6}(?:\s|$)|=+\s*$)/;
 const REFERENCE_DEFINITION = /^(\s{0,3}\[(?!\^)[^\]]+\]:\s*)<?(\S+?)>?(\s+.*)?$/;
 
 // A code span binds tighter than a link, so a target that holds one is not a link.
@@ -129,14 +131,18 @@ export function rewriteLinks(markdown: string, context: LinkContext): string {
         }
 
         // A code span cannot leave its block, so a line that starts a block starts a new group.
-        if (BLOCK_START.test(text)) {
+        // The lines of one blockquote stay together, so a link can wrap inside it.
+        const previous = paragraph[paragraph.length - 1];
+        const startsQuote = QUOTE.test(text) && (previous === undefined || !QUOTE.test(previous));
+
+        if (BLOCK_START.test(text) || startsQuote) {
             flush();
         }
 
         paragraph.push(text);
 
-        // A heading is one line, so the next line starts a new group.
-        if (HEADING.test(text)) {
+        // A heading and a setext underline are one line, so the next line starts a new group.
+        if (ONE_LINE_BLOCK.test(text)) {
             flush();
         }
     }

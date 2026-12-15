@@ -211,11 +211,22 @@ describe('rewriteLinks', () => {
             ['> quote `x', `> ${target}`],
             ['1. one `x', `2. ${target}`],
             ['para `x', '***', `${target}`],
+            ['1. a `x', `    - ${target} \`y\``],
+            ['- a `x', `    - ${target} \`y\``],
+            ['Title `x', '===', `${target} \`y\``],
+            ['para `x', `> ${target} \`y\``],
         ];
 
         for (const lines of cases) {
             assert.equal(rewriteLinks(lines.join('\n'), context()), lines.join('\n').replace(target, rewritten));
         }
+    });
+
+    it('rewrites a link that wraps inside a blockquote', () => {
+        assert.equal(
+            rewriteLinks('> see [the\n> docs](../Application/README.md)', context()),
+            '> see [the\n> docs](/26.x/php/application/)',
+        );
     });
 
     it('rewrites a link that wraps from a list item onto a lazy line', () => {
