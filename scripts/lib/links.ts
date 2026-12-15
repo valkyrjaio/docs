@@ -72,8 +72,15 @@ export function rewriteTarget(target: string, isImage: boolean, context: LinkCon
         return target;
     }
 
-    // The path is decoded, so each segment is encoded again for the URL.
-    const encoded = normalized.split('/').map(encodeURIComponent).join('/');
+    // The path is decoded, so each segment is encoded again for the URL. A parenthesis is
+    // encoded too, because a bare one ends or unbalances the Markdown link that holds the URL.
+    // decodeTarget keeps an encoded slash in its written form, so it is not encoded twice.
+    const encoded = normalized
+        .split('/')
+        .map((segment) =>
+            encodeURIComponent(segment).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/%252F/gi, '%2F'),
+        )
+        .join('/');
 
     if (isImage) {
         return `${context.repoUrl.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/${context.branch}/${encoded}`;

@@ -106,10 +106,15 @@ export function pageFor<T>(pages: Map<string, T>, resolved: string): T | undefin
 
 /**
  * URL-decode a link target, or return it as it is when it does not decode.
+ *
+ * An encoded slash stays encoded, because a browser does not split a path on it.
  */
 export function decodeTarget(target: string): string {
     try {
-        return decodeURIComponent(target);
+        return target
+            .split(/%2F/i)
+            .map((part) => decodeURIComponent(part))
+            .join('%2F');
     } catch {
         // A bare % does not decode, and a file can carry it in its name as it is.
         return target;

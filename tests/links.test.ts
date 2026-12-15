@@ -71,6 +71,18 @@ describe('rewriteTarget', () => {
             'https://raw.githubusercontent.com/valkyrjaio/valkyrja-php/26.x/src/Valkyrja/Http/100%25.png',
         );
         assert.equal(
+            rewriteTarget('a%23b.txt', false, context()),
+            'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/src/Valkyrja/Http/a%23b.txt',
+        );
+        assert.equal(
+            rewriteTarget('a%2Fb.txt', false, context()),
+            'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/src/Valkyrja/Http/a%2Fb.txt',
+        );
+        assert.equal(
+            rewriteTarget('a%28b%29.txt', false, context()),
+            'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/src/Valkyrja/Http/a%28b%29.txt',
+        );
+        assert.equal(
             rewriteTarget('../../../a%23b.txt#top', false, context()),
             'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/a%23b.txt#top',
         );
