@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 
 import { defineConfig } from 'vitepress';
 
-import type { SiteData } from '../../scripts/lib/site.ts';
+import { setEditLink, type SiteData } from '../../scripts/lib/site.ts';
 import { safeHtml } from './theme/html.ts';
 import { style } from './theme/style.ts';
 
@@ -29,8 +29,8 @@ export default defineConfig({
     ],
     markdown: {
         config(md) {
-            md.renderer.rules.html_block = (tokens, index) => safeHtml(tokens[index].content);
-            md.renderer.rules.html_inline = (tokens, index) => safeHtml(tokens[index].content);
+            md.renderer.rules.html_block = (tokens, index) => safeHtml(tokens[index]!.content);
+            md.renderer.rules.html_inline = (tokens, index) => safeHtml(tokens[index]!.content);
 
             // A view document shows template syntax such as {{ name }} in its prose, which Vue
             // would otherwise read as an expression.
@@ -40,10 +40,7 @@ export default defineConfig({
         },
     },
     transformPageData(pageData) {
-        const editUrl = data.editLinks[pageData.relativePath];
-
-        pageData.frontmatter.editUrl = editUrl;
-        pageData.frontmatter.editLink ??= editUrl !== undefined;
+        setEditLink(data, pageData.relativePath, pageData.frontmatter);
     },
     themeConfig: {
         logo,

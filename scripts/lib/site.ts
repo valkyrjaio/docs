@@ -22,3 +22,15 @@ export type SiteData = {
     /** The GitHub edit URL, keyed by the page's source file relative to the site root. */
     editLinks: Record<string, string>;
 };
+
+/**
+ * Set the edit URL of a page in its frontmatter, and show the edit link only when the page has one.
+ *
+ * A page that sets `editLink` in its own frontmatter keeps that value.
+ */
+export function setEditLink(site: SiteData, relativePath: string, frontmatter: Record<string, unknown>): void {
+    const editUrl = site.editLinks[relativePath];
+
+    frontmatter.editUrl = editUrl;
+    frontmatter.editLink ??= editUrl !== undefined;
+}
