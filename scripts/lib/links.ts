@@ -26,7 +26,13 @@ export type LinkContext = {
     onBroken?: (target: string) => void;
 };
 
-const INLINE_LINK = /(!?)\[((?:[^\]\\]|\\.)*)\]\(\s*<?([^)\s>]+)>?((?:\s+"[^"]*")?)\s*\)/g;
+const TARGET = String.raw`\(\s*<?([^)\s>]+)>?((?:\s+"[^"]*")?)\s*\)`;
+const IMAGE = new RegExp(String.raw`!\[((?:[^\]\\]|\\.)*)\]` + TARGET, 'g');
+const LINK = new RegExp(String.raw`\[((?:[^\[\]\\]|\\.)*)\]` + TARGET, 'g');
+const CODE_SPAN = /(?<!`)(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g;
+// Each code span and each image is set aside behind a private-use marker, so a link label
+// can hold either one and the link still matches.
+const HOLD = /\uE000(\d+)\uE001/g;
 const REFERENCE_DEFINITION = /^(\s{0,3}\[(?!\^)[^\]]+\]:\s*)<?(\S+?)>?(\s+.*)?$/;
 
 /**
@@ -93,18 +99,25 @@ export function rewriteLinks(markdown: string, context: LinkContext): string {
                 return `${definition[1]}${rewriteTarget(definition[2], false, context)}${definition[3] ?? ''}`;
             }
 
-            return text
-                .split(/(`+[^`]*`+)/)
-                .map((part, index) =>
-                    index % 2 === 1
-                        ? part
-                        : part.replace(
-                              INLINE_LINK,
-                              (_match, bang: string, label: string, target: string, title: string) =>
-                                  `${bang}[${label}](${rewriteTarget(target, bang === '!', context)}${title})`,
-                          ),
+            const held: string[] = [];
+            const hold = (value: string): string => `\uE000${held.push(value) - 1}\uE001`;
+            const restore = (value: string): string =>
+                value.replace(HOLD, (match, index: string) => {
+                    const original = held[Number(index)];
+
+                    return original === undefined ? match : restore(original);
+                });
+
+            const rewritten = text
+                .replace(CODE_SPAN, (span) => hold(span))
+                .replace(IMAGE, (_match, alt: string, target: string, title: string) =>
+                    hold(`![${alt}](${rewriteTarget(target, true, context)}${title})`),
                 )
-                .join('');
+                .replace(LINK, (_match, label: string, target: string, title: string) =>
+                    `[${label}](${rewriteTarget(target, false, context)}${title})`,
+                );
+
+            return restore(rewritten);
         })
         .join('\n');
 }

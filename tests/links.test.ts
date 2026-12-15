@@ -149,4 +149,22 @@ describe('rewriteLinks', () => {
             '`[a](../GETTING_STARTED.md)` and [b](/26.x/php/getting-started)',
         );
     });
+
+    it('rewrites a link whose label holds a code span', () => {
+        assert.equal(
+            rewriteLinks('See [`Application`](../Application/README.md) and ``a`b``.', context()),
+            'See [`Application`](/26.x/php/application/) and ``a`b``.',
+        );
+    });
+
+    it('rewrites an image inside a link label and the link around it', () => {
+        assert.equal(
+            rewriteLinks('[![logo](logo.png "Logo")](../Application/README.md)', context()),
+            '[![logo](https://raw.githubusercontent.com/valkyrjaio/valkyrja-php/26.x/src/Valkyrja/Http/logo.png "Logo")](/26.x/php/application/)',
+        );
+    });
+
+    it('leaves text that looks like a held marker as it is', () => {
+        assert.equal(rewriteLinks('\uE0007\uE001 [a](../GETTING_STARTED.md)', context()), '\uE0007\uE001 [a](/26.x/php/getting-started)');
+    });
 });
