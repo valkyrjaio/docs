@@ -7,6 +7,7 @@
  */
 
 import sanitize from 'sanitize-html';
+import type { MarkdownRenderer } from 'vitepress';
 
 const URL_ATTRIBUTES = ['href', 'src', 'srcset'];
 
@@ -73,4 +74,19 @@ export function safeHtml(content: string): string {
     }
 
     return sanitize(content, OPTIONS);
+}
+
+/**
+ * Set up a Markdown renderer for pages that come from the ports.
+ *
+ * Every raw HTML block and inline tag goes through safeHtml, and the rendered page is wrapped
+ * in a v-pre element, so Vue does not read template syntax such as {{ name }} in the prose.
+ */
+export function configureMarkdown(md: MarkdownRenderer): void {
+    md.renderer.rules.html_block = (tokens, index) => safeHtml(tokens[index]!.content);
+    md.renderer.rules.html_inline = (tokens, index) => safeHtml(tokens[index]!.content);
+
+    const render = md.render.bind(md);
+
+    md.render = (source, env) => `<div v-pre>${render(source, env)}</div>`;
 }

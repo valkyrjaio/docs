@@ -9,7 +9,9 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { safeHtml } from '../site/.vitepress/theme/html.ts';
+import type { MarkdownRenderer } from 'vitepress';
+
+import { configureMarkdown, safeHtml } from '../site/.vitepress/theme/html.ts';
 
 describe('safeHtml', () => {
     it('keeps a centered diagram as it is, with the image closed', () => {
@@ -69,5 +71,24 @@ describe('safeHtml', () => {
     it('writes a tag split by a Unicode space as ASCII-spaced HTML or as text', () => {
         assert.equal(safeHtml('<span title="x" >y</span>'), '<span title="x">y</span>');
         assert.equal(safeHtml('<div>\n<span title="x">y</span>\n</div>'), '<div>\n&lt;span title="x"&gt;y\n</div>');
+    });
+});
+
+describe('configureMarkdown', () => {
+    it('sends raw HTML through safeHtml and wraps the page in v-pre', () => {
+        const md = {
+            renderer: { rules: {} },
+            render: (source: string) => `<p>${source}</p>`,
+        } as unknown as MarkdownRenderer;
+
+        configureMarkdown(md);
+
+        const token = { content: '<img src="x" onerror="alert(1)">' };
+        const rules = md.renderer.rules as Record<string, (tokens: { content: string }[], index: number) => string>;
+
+        assert.equal(rules.html_block!([token], 0), safeHtml(token.content));
+        assert.equal(rules.html_inline!([token], 0), safeHtml(token.content));
+        assert.doesNotMatch(rules.html_block!([token], 0), /onerror/);
+        assert.equal(md.render('{{ name }}'), '<div v-pre><p>{{ name }}</p></div>');
     });
 });

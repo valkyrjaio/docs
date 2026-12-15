@@ -101,9 +101,9 @@ Run `gather` before `typecheck` and `build`. The theme imports
 - `scripts/gather.ts` only reads the environment and calls `build()`, which the
   gate measures.
 - `site/.vitepress/config.ts` and the rest of `site/.vitepress/theme/` only
-  connect the measured code to VitePress and Vue. The build runs them, so
-  `npm run build` fails when they break. Put new theme logic in a file that the
-  gate measures, and add that file to the `test` script in `package.json`.
+  pass the measured code to VitePress and Vue. No test checks that they do, so
+  keep every rule out of them. Put new theme logic in a file that the gate
+  measures, and add that file to the `test` script in `package.json`.
 
 [valkyrja url]: https://valkyrja.io
 [vitepress url]: https://vitepress.dev

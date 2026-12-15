@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitepress';
 
 import { setEditLink, type SiteData } from '../../scripts/lib/site.ts';
-import { safeHtml } from './theme/html.ts';
+import { configureMarkdown } from './theme/html.ts';
 import { style } from './theme/style.ts';
 
 const data = JSON.parse(readFileSync(new URL('./generated/site.json', import.meta.url), 'utf8')) as SiteData;
@@ -28,16 +28,7 @@ export default defineConfig({
         ['style', {}, style],
     ],
     markdown: {
-        config(md) {
-            md.renderer.rules.html_block = (tokens, index) => safeHtml(tokens[index]!.content);
-            md.renderer.rules.html_inline = (tokens, index) => safeHtml(tokens[index]!.content);
-
-            // A view document shows template syntax such as {{ name }} in its prose, which Vue
-            // would otherwise read as an expression.
-            const render = md.render.bind(md);
-
-            md.render = (source, env) => `<div v-pre>${render(source, env)}</div>`;
-        },
+        config: configureMarkdown,
     },
     transformPageData(pageData) {
         setEditLink(data, pageData.relativePath, pageData.frontmatter);
