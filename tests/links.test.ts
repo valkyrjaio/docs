@@ -201,6 +201,31 @@ describe('rewriteLinks', () => {
         );
     });
 
+    it('keeps a stray backtick inside its own block', () => {
+        const target = '[l](../Application/README.md)';
+        const rewritten = '[l](/26.x/php/application/)';
+        const cases = [
+            ['- see `foo', `- ${target} and \`bar\``],
+            ['| a | `x |', `| ${target} | \`y |`],
+            ['# Head `x', `${target} \`y\``],
+            ['> quote `x', `> ${target}`],
+            ['1. one `x', `2. ${target}`],
+            ['para `x', '***', `${target}`],
+        ];
+
+        for (const lines of cases) {
+            assert.equal(rewriteLinks(lines.join('\n'), context()), lines.join('\n').replace(target, rewritten));
+        }
+    });
+
+    it('rewrites a link that wraps from a list item onto a lazy line', () => {
+        assert.equal(rewriteLinks('- [a\nb](../Application/README.md)', context()), '- [a\nb](/26.x/php/application/)');
+    });
+
+    it('reads a definition-shaped line inside a paragraph as text', () => {
+        assert.equal(rewriteLinks('para\n[a]: ../Application/README.md', context()), 'para\n[a]: ../Application/README.md');
+    });
+
     it('rewrites a link whose label holds a code span', () => {
         assert.equal(
             rewriteLinks('See [`Application`](../Application/README.md) and ``a`b``.', context()),

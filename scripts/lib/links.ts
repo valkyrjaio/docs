@@ -35,6 +35,8 @@ const CODE_SPAN = /(?<!`)(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g;
 const HOLD = /\uE000(\d+)\uE001/g;
 
 const ENCODED_SLASH_ESCAPED = new RegExp(encodeURIComponent(ENCODED_SLASH), 'g');
+const BLOCK_START = /^ {0,3}(?:[-*+]\s|\d+[.)]\s|\||>|#{1,6}(?:\s|$)|(?:[-*_]\s*){3,}$)/;
+const HEADING = /^ {0,3}#{1,6}(?:\s|$)/;
 const REFERENCE_DEFINITION = /^(\s{0,3}\[(?!\^)[^\]]+\]:\s*)<?(\S+?)>?(\s+.*)?$/;
 
 // A code span binds tighter than a link, so a target that holds one is not a link.
@@ -115,7 +117,8 @@ export function rewriteLinks(markdown: string, context: LinkContext): string {
     };
 
     for (const { text, inCode } of markLines(markdown)) {
-        const definition = inCode ? null : REFERENCE_DEFINITION.exec(text);
+        // A reference definition cannot interrupt a paragraph.
+        const definition = inCode || paragraph.length > 0 ? null : REFERENCE_DEFINITION.exec(text);
 
         if (inCode || definition || text.trim() === '') {
             flush();
@@ -125,7 +128,17 @@ export function rewriteLinks(markdown: string, context: LinkContext): string {
             continue;
         }
 
+        // A code span cannot leave its block, so a line that starts a block starts a new group.
+        if (BLOCK_START.test(text)) {
+            flush();
+        }
+
         paragraph.push(text);
+
+        // A heading is one line, so the next line starts a new group.
+        if (HEADING.test(text)) {
+            flush();
+        }
     }
 
     flush();
