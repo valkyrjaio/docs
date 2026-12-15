@@ -51,7 +51,7 @@ export function sidebarFromIndex(indexMarkdown: string, indexFile: string, pages
         const heading = HEADING.exec(line);
 
         if (heading) {
-            current = { text: heading[2], items: [] };
+            current = { text: heading[2]!, items: [] };
             groups.push(current);
             continue;
         }
@@ -62,7 +62,7 @@ export function sidebarFromIndex(indexMarkdown: string, indexFile: string, pages
             continue;
         }
 
-        const target = link[2].split('#')[0];
+        const target = link[2]!.split('#')[0]!;
 
         // An in-page anchor names no page, and an empty target would resolve to the index itself.
         if (target === '') {
@@ -80,7 +80,7 @@ export function sidebarFromIndex(indexMarkdown: string, indexFile: string, pages
             groups.push(current);
         }
 
-        current.items.push({ text: link[1], link: page.url });
+        current.items.push({ text: link[1]!, link: page.url });
     }
 
     return groups.filter((group) => group.items.length > 0);

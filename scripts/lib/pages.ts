@@ -46,7 +46,7 @@ export function isDocPage(relativePath: string, hasIndex: boolean): boolean {
     }
 
     const segments = relativePath.split('/');
-    const file = segments[segments.length - 1];
+    const file = segments[segments.length - 1]!;
 
     if (segments.some((segment) => segment.startsWith('.') || SKIPPED_SEGMENTS.has(segment))) {
         return false;
@@ -136,7 +136,7 @@ export function titleOf(markdown: string): string | null {
         const match = line.inCode ? null : /^#\s+(.+?)\s*#*\s*$/.exec(line.text);
 
         if (match) {
-            return match[1];
+            return match[1]!;
         }
     }
 

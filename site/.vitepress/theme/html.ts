@@ -17,7 +17,7 @@ function isAbsolute(url: string): boolean {
 // An anchor is safe only on a link. On an image, VitePress turns `#x` into an import.
 function isAllowedUrl(attribute: string, value: string): boolean {
     if (attribute === 'srcset') {
-        return value.split(',').every((candidate) => isAbsolute(candidate.trim().split(/[ \t\n\f\r]+/)[0]));
+        return value.split(',').every((candidate) => isAbsolute(candidate.trim().split(/[ \t\n\f\r]+/)[0]!));
     }
 
     return isAbsolute(value) || (attribute === 'href' && /^#\S*$/.test(value.trim()));

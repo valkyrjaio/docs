@@ -32,7 +32,7 @@ export function supportedBranches(lsRemote: string, pattern: string): string[] {
     return lsRemote
         .split('\n')
         .map((line) => /refs\/heads\/(\d+)\.x$/.exec(line.trim()))
-        .filter((match): match is RegExpExecArray => match !== null && supported.test(match[1]))
+        .filter((match): match is RegExpExecArray => match !== null && supported.test(match[1]!))
         .map((match) => Number(match[1]))
         .sort((left, right) => right - left)
         .map((major) => `${major}.x`);

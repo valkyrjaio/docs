@@ -25,8 +25,8 @@ export function markLines(markdown: string): Line[] {
         const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(text);
 
         if (fence === null) {
-            if (marker && !(marker[1][0] === '`' && marker[2].includes('`'))) {
-                fence = marker[1];
+            if (marker && !(marker[1]![0] === '`' && marker[2]!.includes('`'))) {
+                fence = marker[1]!;
 
                 return { text, inCode: true };
             }
@@ -34,7 +34,7 @@ export function markLines(markdown: string): Line[] {
             return { text, inCode: false };
         }
 
-        if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && marker[2].trim() === '') {
+        if (marker && marker[1]![0] === fence[0] && marker[1]!.length >= fence.length && marker[2]!.trim() === '') {
             fence = null;
         }
 

@@ -96,7 +96,7 @@ export function rewriteLinks(markdown: string, context: LinkContext): string {
             const definition = REFERENCE_DEFINITION.exec(text);
 
             if (definition) {
-                return `${definition[1]}${rewriteTarget(definition[2], false, context)}${definition[3] ?? ''}`;
+                return `${definition[1]}${rewriteTarget(definition[2]!, false, context)}${definition[3] ?? ''}`;
             }
 
             const held: string[] = [];

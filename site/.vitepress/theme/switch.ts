@@ -22,12 +22,12 @@ export type Selection = {
  * @param relativePath The page's source file, relative to the site root.
  */
 export function selectionOf(relativePath: string, site: SiteData): Selection {
-    const [version, language] = relativePath.split('/');
+    const [version, language] = relativePath.split('/') as [string, string];
     const known = site.versions.includes(version);
 
     return {
         version: known ? version : site.latest,
-        language: known && site.matrix[version].includes(language) ? language : null,
+        language: known && site.matrix[version]!.includes(language) ? language : null,
     };
 }
 
@@ -35,7 +35,7 @@ export function selectionOf(relativePath: string, site: SiteData): Selection {
  * Return the languages that hold documentation for a version, in site order.
  */
 export function languagesOf(version: string, site: SiteData): { id: string; label: string }[] {
-    return site.languages.filter((language) => site.matrix[version].includes(language.id));
+    return site.languages.filter((language) => site.matrix[version]!.includes(language.id));
 }
 
 /**
@@ -50,7 +50,7 @@ export function languagesOf(version: string, site: SiteData): { id: string; labe
 export function switchTarget(relativePath: string, target: Selection, site: SiteData): string {
     const { version, language } = target;
 
-    if (language === null || !site.matrix[version].includes(language)) {
+    if (language === null || !site.matrix[version]!.includes(language)) {
         return `/${version}/`;
     }
 
