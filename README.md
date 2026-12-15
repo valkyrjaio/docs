@@ -85,13 +85,24 @@ npm run dev
 
 ```bash
 npm test
+SUPPORTED_VERSIONS='2[6-9]' npm run gather
 npm run typecheck
 npm run build
 ```
 
+Run `gather` before `typecheck` and `build`. The theme imports
+`site/.vitepress/generated/site.json`, and `gather` writes that file.
+
 `npm test` fails when line, branch, or function coverage of `scripts/lib/`,
 `site/.vitepress/theme/switch.ts`, or `site/.vitepress/theme/html.ts` is below
-100%.
+100%. The coverage gate does not measure the other files:
+
+- `scripts/gather.ts` only reads the environment and calls `build()`, which the
+  gate measures.
+- `site/.vitepress/config.ts` and the rest of `site/.vitepress/theme/` only
+  connect the measured code to VitePress and Vue. The build runs them, so
+  `npm run build` fails when they break. Put new theme logic in a file that the
+  gate measures, and add that file to the `test` script in `package.json`.
 
 [valkyrja url]: https://valkyrja.io
 [vitepress url]: https://vitepress.dev
