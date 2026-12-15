@@ -104,17 +104,21 @@ export function pageFor<T>(pages: Map<string, T>, resolved: string): T | undefin
     return pages.get(resolved) ?? pages.get(posix.join(resolved, 'README.md'));
 }
 
+/** Stands for an encoded slash in a decoded target. No file name holds this private-use character. */
+export const ENCODED_SLASH = '\uE002';
+
 /**
  * URL-decode a link target, or return it as it is when it does not decode.
  *
- * An encoded slash stays encoded, because a browser does not split a path on it.
+ * An encoded slash becomes ENCODED_SLASH, because a browser does not split a path on it,
+ * and a decoded %2F would read the same as a file name that holds %2F.
  */
 export function decodeTarget(target: string): string {
     try {
         return target
             .split(/%2F/i)
             .map((part) => decodeURIComponent(part))
-            .join('%2F');
+            .join(ENCODED_SLASH);
     } catch {
         // A bare % does not decode, and a file can carry it in its name as it is.
         return target;

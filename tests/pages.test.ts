@@ -88,7 +88,8 @@ describe('resolveRelative', () => {
     it('keeps a target that does not decode as it is', () => {
         assert.equal(resolveRelative('README.md', '100%.md'), '100%.md');
         assert.equal(resolveRelative('README.md', 'a%23b.md'), 'a#b.md');
-        assert.equal(resolveRelative('Http/README.md', '..%2FREADME.md'), 'Http/..%2FREADME.md');
+        assert.equal(resolveRelative('Http/README.md', '..%2FREADME.md'), 'Http/..\uE002README.md');
+        assert.equal(resolveRelative('README.md', 'a%252Fb.md'), 'a%2Fb.md');
     });
 
     it('returns null for a target that leaves the docs root', () => {

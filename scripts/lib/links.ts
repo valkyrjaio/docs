@@ -9,7 +9,7 @@
 import { posix } from 'node:path';
 
 import { markLines } from './markdown.ts';
-import { decodeTarget, pageFor, resolveRelative } from './pages.ts';
+import { decodeTarget, ENCODED_SLASH, pageFor, resolveRelative } from './pages.ts';
 
 export type LinkContext = {
     /** The page's path relative to the docs root. */
@@ -33,6 +33,7 @@ const CODE_SPAN = /(?<!`)(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g;
 // Each code span and each image is set aside behind a private-use marker, so a link label
 // can hold either one and the link still matches.
 const HOLD = /\uE000(\d+)\uE001/g;
+const ENCODED_SLASH_ESCAPED = new RegExp(encodeURIComponent(ENCODED_SLASH), 'g');
 const REFERENCE_DEFINITION = /^(\s{0,3}\[(?!\^)[^\]]+\]:\s*)<?(\S+?)>?(\s+.*)?$/;
 
 /**
@@ -74,11 +75,11 @@ export function rewriteTarget(target: string, isImage: boolean, context: LinkCon
 
     // The path is decoded, so each segment is encoded again for the URL. A parenthesis is
     // encoded too, because a bare one ends or unbalances the Markdown link that holds the URL.
-    // decodeTarget keeps an encoded slash in its written form, so it is not encoded twice.
+    // An encoded slash comes back from decodeTarget as ENCODED_SLASH, and goes out as %2F.
     const encoded = normalized
         .split('/')
         .map((segment) =>
-            encodeURIComponent(segment).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/%252F/gi, '%2F'),
+            encodeURIComponent(segment).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(ENCODED_SLASH_ESCAPED, '%2F'),
         )
         .join('/');
 
