@@ -50,6 +50,18 @@ export type BuildOptions = {
     warn: (line: string) => void;
 };
 
+/**
+ * Read the version pattern and the repository base from the environment.
+ *
+ * `DOCS_REPO_BASE` replaces the GitHub organization URL, so a test can point the build at local repositories.
+ */
+export function environmentOptions(env: Record<string, string | undefined>, owner: string): Pick<BuildOptions, 'pattern' | 'repoBase'> {
+    return {
+        pattern: env.SUPPORTED_VERSIONS ?? '',
+        repoBase: env.DOCS_REPO_BASE ?? `https://github.com/${owner}`,
+    };
+}
+
 const HERO_IMAGE = 'https://raw.githubusercontent.com/valkyrjaio/art/26.x/full-logo/orange/default.png';
 
 function git(args: string[], cwd?: string): string {
@@ -142,7 +154,7 @@ function buildLanguage(options: BuildOptions, language: Language, branch: string
 }
 
 function homePage(data: SiteData): string {
-    const languages = data.languages.filter((language) => data.matrix[data.latest].includes(language.id));
+    const languages = data.languages.filter((language) => data.matrix[data.latest]!.includes(language.id));
 
     return [
         '---',
@@ -173,7 +185,7 @@ function homePage(data: SiteData): string {
 
 function versionPage(version: string, data: SiteData): string {
     const items = data.languages
-        .filter((language) => data.matrix[version].includes(language.id))
+        .filter((language) => data.matrix[version]!.includes(language.id))
         .map((language) => `- [${language.label}](/${version}/${language.id}/)`);
 
     return [`# Valkyrja ${version}`, '', 'Choose a language.', '', ...items, ''].join('\n');
@@ -222,7 +234,7 @@ export function build(options: BuildOptions): SiteData {
         throw new Error(`No supported version branch holds documentation (SUPPORTED_VERSIONS='${options.pattern}')`);
     }
 
-    data.latest = data.versions[0];
+    data.latest = data.versions[0]!;
 
     for (const version of data.versions) {
         writePage(join(options.siteDir, version, 'index.md'), versionPage(version, data));

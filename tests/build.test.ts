@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 
-import { build, type BuildOptions, type Sources } from '../scripts/lib/build.ts';
+import { build, type BuildOptions, environmentOptions, type Sources } from '../scripts/lib/build.ts';
 
 const sources: Sources = {
     owner: 'valkyrjaio',
@@ -197,5 +197,18 @@ describe('build', () => {
 
     it('throws when no supported version holds documentation', () => {
         assert.throws(() => build(options({ pattern: '3[0-9]' })), /No supported version branch holds documentation \(SUPPORTED_VERSIONS='3\[0-9\]'\)/);
+    });
+});
+
+describe('environmentOptions', () => {
+    it('reads the version pattern and the repository base from the environment', () => {
+        assert.deepEqual(environmentOptions({ SUPPORTED_VERSIONS: '2[6-9]', DOCS_REPO_BASE: '/tmp/repos' }, 'valkyrjaio'), {
+            pattern: '2[6-9]',
+            repoBase: '/tmp/repos',
+        });
+    });
+
+    it('uses an empty pattern and the GitHub organization when the environment sets neither', () => {
+        assert.deepEqual(environmentOptions({}, 'valkyrjaio'), { pattern: '', repoBase: 'https://github.com/valkyrjaio' });
     });
 });
