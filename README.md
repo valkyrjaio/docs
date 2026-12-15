@@ -10,6 +10,88 @@ The documentation site for the [Valkyrja][valkyrja url] framework, at
 This repository holds no documentation. Each language port keeps its own
 documentation as Markdown beside its code. This repository collects that
 Markdown from every supported version of every port, and builds one site from
-it.
+it with [VitePress][vitepress url].
+
+## How the site is built
+
+1. `scripts/gather.ts` reads `sources.json`, which lists each port, its
+   repository, and its docs root.
+2. For each port, the script lists the `??.x` branches. It keeps each branch
+   whose major version matches the `SUPPORTED_VERSIONS` variable, the same
+   pattern that the release sweep uses.
+3. The script checks out only the Markdown files of each branch, and writes
+   each page to `site/<version>/<language>/`.
+4. VitePress builds `site/` into static HTML, and the `Deploy` workflow
+   publishes it to GitHub Pages. The custom domain comes from the repository's
+   Pages settings, not from a file in this repository.
+
+The `Deploy` workflow runs every day, on each push to `26.x`, and on a
+`docs-updated` repository dispatch. A change to the documentation in a port
+therefore reaches the site within one day.
+
+## How a port's documentation becomes a page
+
+| In the port                         | On the site                             |
+| ----------------------------------- | --------------------------------------- |
+| `<root>/README.md` (the docs index) | `/<version>/<language>/`                |
+| `<root>/GETTING_STARTED.md`         | `/<version>/<language>/getting-started` |
+| `<root>/Http/README.md`             | `/<version>/<language>/http/`           |
+| `<root>/Type/Ulid/README.md`        | `/<version>/<language>/type/ulid/`      |
+
+- **The docs index sets the sidebar.** Each heading in the index starts a
+  sidebar group. Each list item that links to a docs page, or to a directory
+  that holds a `README.md`, becomes an entry in that group. A port with no docs index gets a sidebar of its guides and its
+  components, in order of title.
+- **Links between docs pages keep working.** A relative link to another docs
+  page becomes a link to that page on the site. A relative link to any other
+  file becomes a link to the file on GitHub, at the same branch.
+- **HTML in a page is sanitized.** Tags and attributes on the allowlist in
+  `site/.vitepress/theme/html.ts` stay, and every other tag shows as text. A
+  URL that is not absolute, a comment, and an event handler are dropped. A
+  centered diagram renders as it does on GitHub. Write emphasis and links in
+  Markdown, because inline HTML that wraps text loses its wrapping.
+- **A broken link is reported.** A link to a Markdown file or a directory that
+  has no docs page shows as a warning in the workflow log.
+- **The site skips files that are not documentation.** These are
+  `CHANGELOG.md`, `LICENSE.md`, `AGENTS.md`, and the other repository files,
+  and every file under a hidden, `vendor`, or `tests` directory.
+
+## Add a language
+
+Add the port to `sources.json`:
+
+```json
+{
+    "id": "kotlin",
+    "label": "Kotlin",
+    "repo": "valkyrja-kotlin",
+    "root": "src/main/kotlin/io/valkyrja",
+    "index": "README.md"
+}
+```
+
+Set `index` to `null` when the port has no docs index. Set `root` to `""` when
+the docs start at the repository root.
+
+## Run the site locally
+
+```bash
+npm ci
+SUPPORTED_VERSIONS='2[6-9]' npm run gather
+npm run dev
+```
+
+## Checks
+
+```bash
+npm test
+npm run typecheck
+npm run build
+```
+
+`npm test` fails when line, branch, or function coverage of `scripts/lib/`,
+`site/.vitepress/theme/switch.ts`, or `site/.vitepress/theme/html.ts` is below
+100%.
 
 [valkyrja url]: https://valkyrja.io
+[vitepress url]: https://vitepress.dev

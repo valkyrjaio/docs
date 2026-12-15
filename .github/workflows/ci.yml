@@ -58,3 +58,38 @@ jobs:
     secrets:
       VALKYRJA_GHA_APP_ID: ${{ secrets.VALKYRJA_GHA_APP_ID }}
       VALKYRJA_GHA_PRIVATE_KEY: ${{ secrets.VALKYRJA_GHA_PRIVATE_KEY }}
+
+  site-check:
+    name: Site Check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      # The theme imports the site data that this step generates, so it runs before the type check.
+      - name: Gather the docs
+        env:
+          SUPPORTED_VERSIONS: ${{ vars.SUPPORTED_VERSIONS }}
+        run: npm run gather
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build the site
+        run: npm run build
