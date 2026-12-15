@@ -106,6 +106,7 @@ before(() => {
         '26.x': {
             'README.md': '# Valkyrja for Go\n',
             'container/README.md': '# Container\n',
+            'result/README.md': '# `Result<T>`\n',
             '.github/README.md': '# Hidden\n',
         },
         '27.x': { 'container/README.md': '# Container\n' },
@@ -177,9 +178,19 @@ describe('build', () => {
     });
 
     it('writes an index for a port that has no docs index, and skips hidden directories', () => {
-        build(options());
+        const data = build(options());
 
-        assert.equal(read('26.x/go/index.md'), '# Go Documentation\n\n## Components\n\n- [Container](/26.x/go/container/)\n');
+        assert.equal(
+            read('26.x/go/index.md'),
+            '# Go Documentation\n\n## Components\n\n- [`Result<T>`](/26.x/go/result/)\n- [Container](/26.x/go/container/)\n',
+        );
+        assert.deepEqual(data.sidebars['/26.x/go/']!.find((group) => group.text === 'Components'), {
+            text: 'Components',
+            items: [
+                { text: '`Result&lt;T&gt;`', link: '/26.x/go/result/' },
+                { text: 'Container', link: '/26.x/go/container/' },
+            ],
+        });
         assert.equal(existsSync(join(workspace, 'site', '26.x', 'go', '.github')), false);
         assert.equal(existsSync(join(workspace, 'cache', 'go', '26.x', '.github', 'README.md')), true);
     });

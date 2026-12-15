@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { type Page, sidebarFromIndex, sidebarFromPages } from '../scripts/lib/sidebar.ts';
+import { escapeSidebar, type Page, sidebarFromIndex, sidebarFromPages } from '../scripts/lib/sidebar.ts';
 
 const pages: Page[] = [
     { file: 'README.md', url: '/26.x/php/', title: 'Documentation' },
@@ -61,28 +61,12 @@ describe('sidebarFromIndex', () => {
         ]);
     });
 
-    it('escapes HTML in a heading and a link label', () => {
-        const index = ['## <img src=x onerror=alert(1)>', '', "- [A & B's <b>](GETTING_STARTED.md)"].join('\n');
-
-        assert.deepEqual(sidebarFromIndex(index, 'README.md', byFile), [
-            {
-                text: '&lt;img src=x onerror=alert(1)&gt;',
-                items: [{ text: 'A &amp; B&#39;s &lt;b&gt;', link: '/26.x/php/getting-started' }],
-            },
-        ]);
-    });
-
     it('returns no groups when the index links to no page', () => {
         assert.deepEqual(sidebarFromIndex('# Documentation\n\nNothing yet.', 'README.md', byFile), []);
     });
 });
 
 describe('sidebarFromPages', () => {
-    it('escapes HTML in a page title', () => {
-        assert.deepEqual(sidebarFromPages([{ file: 'Http/README.md', url: '/26.x/php/http/', title: '<b>"HTTP"</b>' }]), [
-            { text: 'Components', items: [{ text: '&lt;b&gt;&quot;HTTP&quot;&lt;/b&gt;', link: '/26.x/php/http/' }] },
-        ]);
-    });
 
     it('lists guides, then components, each in order of title', () => {
         assert.deepEqual(sidebarFromPages(pages), [
@@ -111,6 +95,26 @@ describe('sidebarFromPages', () => {
                     { text: 'Container', link: '/26.x/php/container/' },
                     { text: 'HTTP', link: '/26.x/php/http/' },
                 ],
+            },
+        ]);
+    });
+});
+
+describe('escapeSidebar', () => {
+    it('escapes HTML in every group and item, and keeps an entity the author wrote', () => {
+        const groups = [
+            {
+                text: '<img src=x onerror=alert(1)>',
+                collapsed: true,
+                items: [{ text: "A & B's <b> &amp; &#38; &#x26;", link: '/26.x/php/getting-started' }],
+            },
+        ];
+
+        assert.deepEqual(escapeSidebar(groups), [
+            {
+                text: '&lt;img src=x onerror=alert(1)&gt;',
+                collapsed: true,
+                items: [{ text: 'A &amp; B&#39;s &lt;b&gt; &amp; &#38; &#x26;', link: '/26.x/php/getting-started' }],
             },
         ]);
     });

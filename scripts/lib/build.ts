@@ -12,7 +12,7 @@ import { dirname, join, posix, relative, sep } from 'node:path';
 
 import { rewriteLinks } from './links.ts';
 import { isDocPage, siteFileFor, titleOf, urlFor } from './pages.ts';
-import { type Page, type SidebarGroup, sidebarFromIndex, sidebarFromPages } from './sidebar.ts';
+import { escapeSidebar, type Page, type SidebarGroup, sidebarFromIndex, sidebarFromPages } from './sidebar.ts';
 import type { SiteData } from './site.ts';
 import { supportedBranches } from './versions.ts';
 
@@ -148,7 +148,7 @@ function buildLanguage(options: BuildOptions, language: Language, branch: string
         writePage(join(options.siteDir, branch, language.id, 'index.md'), indexPage(`${language.label} Documentation`, sidebar));
     }
 
-    data.sidebars[base] = [{ text: 'Overview', items: [{ text: 'Introduction', link: base }] }, ...sidebar];
+    data.sidebars[base] = escapeSidebar([{ text: 'Overview', items: [{ text: 'Introduction', link: base }] }, ...sidebar]);
 
     return true;
 }

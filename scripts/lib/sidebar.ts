@@ -11,9 +11,20 @@ import { pageFor, resolveRelative } from './pages.ts';
 
 const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
-// VitePress renders sidebar text as HTML, and this text comes from the ports.
+// An entity the author wrote stays as it is, so it is not escaped twice.
 function escapeHtml(text: string): string {
-    return text.replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]!);
+    return text.replace(/&(?!(?:[a-z][a-z\d]*|#\d+|#x[\da-f]+);)|[<>"']/gi, (character) => HTML_ESCAPES[character]!);
+}
+
+/**
+ * Escape the text of every group and item, because VitePress renders sidebar text as HTML.
+ */
+export function escapeSidebar(groups: SidebarGroup[]): SidebarGroup[] {
+    return groups.map((group) => ({
+        ...group,
+        text: escapeHtml(group.text),
+        items: group.items.map((item) => ({ ...item, text: escapeHtml(item.text) })),
+    }));
 }
 
 export type SidebarItem = {
@@ -58,7 +69,7 @@ export function sidebarFromIndex(indexMarkdown: string, indexFile: string, pages
         const heading = HEADING.exec(line);
 
         if (heading) {
-            current = { text: escapeHtml(heading[2]!), items: [] };
+            current = { text: heading[2]!, items: [] };
             groups.push(current);
             continue;
         }
@@ -87,7 +98,7 @@ export function sidebarFromIndex(indexMarkdown: string, indexFile: string, pages
             groups.push(current);
         }
 
-        current.items.push({ text: escapeHtml(link[1]!), link: page.url });
+        current.items.push({ text: link[1]!, link: page.url });
     }
 
     return groups.filter((group) => group.items.length > 0);
@@ -101,7 +112,7 @@ export function sidebarFromIndex(indexMarkdown: string, indexFile: string, pages
  */
 export function sidebarFromPages(pages: Page[]): SidebarGroup[] {
     const byTitle = (left: Page, right: Page): number => left.title.localeCompare(right.title);
-    const toItem = (page: Page): SidebarItem => ({ text: escapeHtml(page.title), link: page.url });
+    const toItem = (page: Page): SidebarItem => ({ text: page.title, link: page.url });
     const guides = pages.filter((page) => !page.file.includes('/') && page.file !== 'README.md');
     const components = pages.filter((page) => page.file.includes('/'));
 
