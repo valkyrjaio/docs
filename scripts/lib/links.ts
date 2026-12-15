@@ -9,7 +9,7 @@
 import { posix } from 'node:path';
 
 import { markLines } from './markdown.ts';
-import { pageFor, resolveRelative } from './pages.ts';
+import { decodeTarget, pageFor, resolveRelative } from './pages.ts';
 
 export type LinkContext = {
     /** The page's path relative to the docs root. */
@@ -65,18 +65,21 @@ export function rewriteTarget(target: string, isImage: boolean, context: LinkCon
         }
     }
 
-    const fromRepoRoot = repoPath ?? posix.join(context.root, posix.dirname(context.file), path);
+    const fromRepoRoot = repoPath ?? posix.join(context.root, posix.dirname(context.file), decodeTarget(path));
     const normalized = posix.normalize(fromRepoRoot);
 
     if (normalized.startsWith('../')) {
         return target;
     }
 
+    // The path is decoded, so each segment is encoded again for the URL.
+    const encoded = normalized.split('/').map(encodeURIComponent).join('/');
+
     if (isImage) {
-        return `${context.repoUrl.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/${context.branch}/${normalized}`;
+        return `${context.repoUrl.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/${context.branch}/${encoded}`;
     }
 
-    return `${context.repoUrl}/blob/${context.branch}/${normalized}${hash}`;
+    return `${context.repoUrl}/blob/${context.branch}/${encoded}${hash}`;
 }
 
 /**

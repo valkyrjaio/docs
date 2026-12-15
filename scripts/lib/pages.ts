@@ -105,21 +105,24 @@ export function pageFor<T>(pages: Map<string, T>, resolved: string): T | undefin
 }
 
 /**
+ * URL-decode a link target, or return it as it is when it does not decode.
+ */
+export function decodeTarget(target: string): string {
+    try {
+        return decodeURIComponent(target);
+    } catch {
+        // A bare % does not decode, and a file can carry it in its name as it is.
+        return target;
+    }
+}
+
+/**
  * Resolve a relative link target against the directory of the file that holds it.
  *
  * The target is URL-decoded first. Returns null when the target leaves the docs root.
  */
 export function resolveRelative(fromFile: string, target: string): string | null {
-    let decoded: string;
-
-    try {
-        decoded = decodeURI(target);
-    } catch {
-        // A bare % does not decode, and a file can carry it in its name as it is.
-        decoded = target;
-    }
-
-    const resolved = posix.normalize(posix.join(posix.dirname(fromFile), decoded));
+    const resolved = posix.normalize(posix.join(posix.dirname(fromFile), decodeTarget(target)));
 
     if (resolved.startsWith('../') || resolved === '..') {
         return null;

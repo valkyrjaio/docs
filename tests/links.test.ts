@@ -61,6 +61,21 @@ describe('rewriteTarget', () => {
         assert.equal(rewriteTarget('../../../../outside.md', false, context()), '../../../../outside.md');
     });
 
+    it('encodes a file name that holds a space, a percent sign, or a number sign', () => {
+        assert.equal(
+            rewriteTarget('Two%20Words.txt', false, context()),
+            'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/src/Valkyrja/Http/Two%20Words.txt',
+        );
+        assert.equal(
+            rewriteTarget('100%.png', true, context()),
+            'https://raw.githubusercontent.com/valkyrjaio/valkyrja-php/26.x/src/Valkyrja/Http/100%25.png',
+        );
+        assert.equal(
+            rewriteTarget('../../../a%23b.txt#top', false, context()),
+            'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/a%23b.txt#top',
+        );
+    });
+
     it('serves an image from raw GitHub content', () => {
         assert.equal(
             rewriteTarget('diagram.svg', true, context()),
