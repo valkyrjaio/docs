@@ -192,6 +192,15 @@ describe('rewriteLinks', () => {
         );
     });
 
+    it('rewrites a link whose text wraps onto the next line, and keeps every line', () => {
+        const source = ['See [the', 'app](../Application/README.md) here.', '', '`a', '', 'b` [c](../GETTING_STARTED.md)'].join('\n');
+
+        assert.equal(
+            rewriteLinks(source, context()),
+            ['See [the', 'app](/26.x/php/application/) here.', '', '`a', '', 'b` [c](/26.x/php/getting-started)'].join('\n'),
+        );
+    });
+
     it('rewrites a link whose label holds a code span', () => {
         assert.equal(
             rewriteLinks('See [`Application`](../Application/README.md) and ``a`b``.', context()),

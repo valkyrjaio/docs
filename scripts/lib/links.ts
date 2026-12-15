@@ -104,37 +104,53 @@ export function rewriteTarget(target: string, isImage: boolean, context: LinkCon
  * Code fences and inline code spans are left as they are.
  */
 export function rewriteLinks(markdown: string, context: LinkContext): string {
-    return markLines(markdown)
-        .map(({ text, inCode }) => {
-            if (inCode) {
-                return text;
-            }
+    const output: string[] = [];
+    let paragraph: string[] = [];
+    // A link's text can wrap onto the next line, so the lines of one paragraph are rewritten together.
+    const flush = (): void => {
+        if (paragraph.length > 0) {
+            output.push(rewriteInline(paragraph.join('\n'), context));
+            paragraph = [];
+        }
+    };
 
-            const definition = REFERENCE_DEFINITION.exec(text);
+    for (const { text, inCode } of markLines(markdown)) {
+        const definition = inCode ? null : REFERENCE_DEFINITION.exec(text);
 
-            if (definition) {
-                return `${definition[1]}${rewriteTarget(definition[2]!, false, context)}${definition[3] ?? ''}`;
-            }
+        if (inCode || definition || text.trim() === '') {
+            flush();
+            output.push(
+                definition ? `${definition[1]}${rewriteTarget(definition[2]!, false, context)}${definition[3] ?? ''}` : text,
+            );
+            continue;
+        }
 
-            const held: string[] = [];
-            const hold = (value: string): string => `\uE000${held.push(value) - 1}\uE001`;
-            const restore = (value: string): string =>
-                value.replace(HOLD, (match, index: string) => {
-                    const original = held[Number(index)];
+        paragraph.push(text);
+    }
 
-                    return original === undefined ? match : restore(original);
-                });
+    flush();
 
-            const rewritten = text
-                .replace(CODE_SPAN, (span) => hold(span))
-                .replace(IMAGE, (match, alt: string, target: string, title: string) =>
-                    hold(holdsCode(target) ? match : `![${alt}](${rewriteTarget(target, true, context)}${title})`),
-                )
-                .replace(LINK, (match, label: string, target: string, title: string) =>
-                    holdsCode(target) ? match : `[${label}](${rewriteTarget(target, false, context)}${title})`,
-                );
+    return output.join('\n');
+}
 
-            return restore(rewritten);
-        })
-        .join('\n');
+function rewriteInline(text: string, context: LinkContext): string {
+    const held: string[] = [];
+    const hold = (value: string): string => `\uE000${held.push(value) - 1}\uE001`;
+    const restore = (value: string): string =>
+        value.replace(HOLD, (match, index: string) => {
+            const original = held[Number(index)];
+
+            return original === undefined ? match : restore(original);
+        });
+
+    const rewritten = text
+        .replace(CODE_SPAN, (span) => hold(span))
+        .replace(IMAGE, (match, alt: string, target: string, title: string) =>
+            hold(holdsCode(target) ? match : `![${alt}](${rewriteTarget(target, true, context)}${title})`),
+        )
+        .replace(LINK, (match, label: string, target: string, title: string) =>
+            holdsCode(target) ? match : `[${label}](${rewriteTarget(target, false, context)}${title})`,
+        );
+
+    return restore(rewritten);
 }
