@@ -47,8 +47,9 @@ therefore reaches the site within one day.
   file becomes a link to the file on GitHub, at the same branch.
 - **HTML in a page is sanitized.** Tags and attributes on the allowlist in
   `site/.vitepress/theme/html.ts` stay, and every other tag shows as text. A
-  URL that is not absolute, a comment, and an event handler are dropped. A
-  centered diagram renders as it does on GitHub. Write emphasis and links in
+  comment, an event handler, and a relative URL are dropped. A link may still
+  point at an anchor on the same page. A centered diagram renders as it does on
+  GitHub. Write emphasis and links in
   Markdown, because inline HTML that wraps text loses its wrapping.
 - **A broken link is reported.** A link to a Markdown file or a directory that
   has no docs page shows as a warning in the workflow log.
