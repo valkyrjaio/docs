@@ -233,6 +233,10 @@ describe('rewriteLinks', () => {
         assert.equal(rewriteLinks('- [a\nb](../Application/README.md)', context()), '- [a\nb](/26.x/php/application/)');
     });
 
+    it('rewrites a reference definition after a thematic break', () => {
+        assert.equal(rewriteLinks('para\n---\n[a]: ../Application/README.md', context()), 'para\n---\n[a]: /26.x/php/application/');
+    });
+
     it('reads a definition-shaped line inside a paragraph as text', () => {
         assert.equal(rewriteLinks('para\n[a]: ../Application/README.md', context()), 'para\n[a]: ../Application/README.md');
     });

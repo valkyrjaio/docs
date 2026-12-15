@@ -38,7 +38,7 @@ const ENCODED_SLASH_ESCAPED = new RegExp(encodeURIComponent(ENCODED_SLASH), 'g')
 // A nested list item can sit at any indent, so only the list marker takes any indent.
 const BLOCK_START = /^(?:\s*(?:[-*+]|\d+[.)])(?:\s|$)| {0,3}(?:\||#{1,6}(?:\s|$)|(?:[-*_]\s*){3,}$))/;
 const QUOTE = /^ {0,3}>/;
-const ONE_LINE_BLOCK = /^ {0,3}(?:#{1,6}(?:\s|$)|=+\s*$)/;
+const ONE_LINE_BLOCK = /^ {0,3}(?:#{1,6}(?:\s|$)|=+\s*$|(?:[-*_]\s*){3,}$)/;
 const REFERENCE_DEFINITION = /^(\s{0,3}\[(?!\^)[^\]]+\]:\s*)<?(\S+?)>?(\s+.*)?$/;
 
 // A code span binds tighter than a link, so a target that holds one is not a link.
@@ -141,7 +141,7 @@ export function rewriteLinks(markdown: string, context: LinkContext): string {
 
         paragraph.push(text);
 
-        // A heading and a setext underline are one line, so the next line starts a new group.
+        // A heading, a setext underline, and a thematic break are one line, so the next line starts a new group.
         if (ONE_LINE_BLOCK.test(text)) {
             flush();
         }
