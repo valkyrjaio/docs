@@ -104,7 +104,7 @@ export function pageFor<T>(pages: Map<string, T>, resolved: string): T | undefin
     return pages.get(resolved) ?? pages.get(posix.join(resolved, 'README.md'));
 }
 
-/** Stands for an encoded slash in a decoded target. No file name holds this private-use character. */
+/** Stands for an encoded slash in a decoded target. A link that spells this private-use character reads as an encoded slash. */
 export const ENCODED_SLASH = '\uE002';
 
 /**

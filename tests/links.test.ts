@@ -181,6 +181,10 @@ describe('rewriteLinks', () => {
         );
     });
 
+    it('leaves a link or an image whose target holds a code span as it is', () => {
+        assert.equal(rewriteLinks('[x](`a`) and ![y](`b`)', context()), '[x](`a`) and ![y](`b`)');
+    });
+
     it('rewrites a link whose label holds a code span', () => {
         assert.equal(
             rewriteLinks('See [`Application`](../Application/README.md) and ``a`b``.', context()),

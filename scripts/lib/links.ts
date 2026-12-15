@@ -33,6 +33,11 @@ const CODE_SPAN = /(?<!`)(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g;
 // Each code span and each image is set aside behind a private-use marker, so a link label
 // can hold either one and the link still matches.
 const HOLD = /\uE000(\d+)\uE001/g;
+
+// A code span binds tighter than a link, so a target that holds one is not a link.
+function holdsCode(target: string): boolean {
+    return target.includes('\uE000');
+}
 const ENCODED_SLASH_ESCAPED = new RegExp(encodeURIComponent(ENCODED_SLASH), 'g');
 const REFERENCE_DEFINITION = /^(\s{0,3}\[(?!\^)[^\]]+\]:\s*)<?(\S+?)>?(\s+.*)?$/;
 
@@ -121,11 +126,11 @@ export function rewriteLinks(markdown: string, context: LinkContext): string {
 
             const rewritten = text
                 .replace(CODE_SPAN, (span) => hold(span))
-                .replace(IMAGE, (_match, alt: string, target: string, title: string) =>
-                    hold(`![${alt}](${rewriteTarget(target, true, context)}${title})`),
+                .replace(IMAGE, (match, alt: string, target: string, title: string) =>
+                    holdsCode(target) ? match : hold(`![${alt}](${rewriteTarget(target, true, context)}${title})`),
                 )
-                .replace(LINK, (_match, label: string, target: string, title: string) =>
-                    `[${label}](${rewriteTarget(target, false, context)}${title})`,
+                .replace(LINK, (match, label: string, target: string, title: string) =>
+                    holdsCode(target) ? match : `[${label}](${rewriteTarget(target, false, context)}${title})`,
                 );
 
             return restore(rewritten);
