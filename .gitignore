@@ -1,0 +1,10 @@
+/.cache
+/.idea
+/.worktrees
+/node_modules
+/site/.vitepress/cache
+/site/.vitepress/dist
+/site/.vitepress/generated
+/site/[0-9]*.x
+/site/index.md
+.DS_Store
