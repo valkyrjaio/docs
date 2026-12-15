@@ -34,12 +34,13 @@ const CODE_SPAN = /(?<!`)(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g;
 // can hold either one and the link still matches.
 const HOLD = /\uE000(\d+)\uE001/g;
 
+const ENCODED_SLASH_ESCAPED = new RegExp(encodeURIComponent(ENCODED_SLASH), 'g');
+const REFERENCE_DEFINITION = /^(\s{0,3}\[(?!\^)[^\]]+\]:\s*)<?(\S+?)>?(\s+.*)?$/;
+
 // A code span binds tighter than a link, so a target that holds one is not a link.
 function holdsCode(target: string): boolean {
     return target.includes('\uE000');
 }
-const ENCODED_SLASH_ESCAPED = new RegExp(encodeURIComponent(ENCODED_SLASH), 'g');
-const REFERENCE_DEFINITION = /^(\s{0,3}\[(?!\^)[^\]]+\]:\s*)<?(\S+?)>?(\s+.*)?$/;
 
 /**
  * Rewrite one link target so it works on the site.
@@ -127,7 +128,7 @@ export function rewriteLinks(markdown: string, context: LinkContext): string {
             const rewritten = text
                 .replace(CODE_SPAN, (span) => hold(span))
                 .replace(IMAGE, (match, alt: string, target: string, title: string) =>
-                    holdsCode(target) ? match : hold(`![${alt}](${rewriteTarget(target, true, context)}${title})`),
+                    hold(holdsCode(target) ? match : `![${alt}](${rewriteTarget(target, true, context)}${title})`),
                 )
                 .replace(LINK, (match, label: string, target: string, title: string) =>
                     holdsCode(target) ? match : `[${label}](${rewriteTarget(target, false, context)}${title})`,

@@ -185,6 +185,13 @@ describe('rewriteLinks', () => {
         assert.equal(rewriteLinks('[x](`a`) and ![y](`b`)', context()), '[x](`a`) and ![y](`b`)');
     });
 
+    it('rewrites a link around an image whose target holds a code span', () => {
+        assert.equal(
+            rewriteLinks('[![i](`a`)](b.txt)', context()),
+            '[![i](`a`)](https://github.com/valkyrjaio/valkyrja-php/blob/26.x/src/Valkyrja/Http/b.txt)',
+        );
+    });
+
     it('rewrites a link whose label holds a code span', () => {
         assert.equal(
             rewriteLinks('See [`Application`](../Application/README.md) and ``a`b``.', context()),
