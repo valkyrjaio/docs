@@ -63,6 +63,11 @@ export function sidebarFromIndex(indexMarkdown: string, indexFile: string, pages
         }
 
         const target = link[2].split('#')[0];
+
+        // An in-page anchor names no page, and an empty target would resolve to the index itself.
+        if (target === '') {
+            continue;
+        }
         const resolved = resolveRelative(indexFile, target);
         const page = resolved === null ? undefined : pageFor(pages, resolved);
 

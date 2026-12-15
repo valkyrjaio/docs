@@ -38,6 +38,7 @@ describe('sidebarFromIndex', () => {
             '- [Outside](https://example.com)',
             '- [Missing](Missing/README.md)',
             '- [Above](../composer.json)',
+            '- [Top](#top)',
             '',
             '## Empty',
             '',
