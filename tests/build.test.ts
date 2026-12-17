@@ -220,6 +220,11 @@ describe('environmentOptions', () => {
         );
     });
 
+    it('reads an empty DOCS_GIT as unset, and rejects a relative one', () => {
+        assert.equal(environmentOptions({ DOCS_GIT: '' }, 'valkyrjaio').git, '/usr/bin/git');
+        assert.throws(() => environmentOptions({ DOCS_GIT: 'git' }, 'valkyrjaio'), /DOCS_GIT must be an absolute path/);
+    });
+
     it('uses an empty pattern, the GitHub organization, and /usr/bin/git when the environment sets none', () => {
         assert.deepEqual(environmentOptions({}, 'valkyrjaio'), {
             pattern: '',

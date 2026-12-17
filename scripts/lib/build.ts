@@ -62,10 +62,17 @@ export function environmentOptions(
     env: Record<string, string | undefined>,
     owner: string,
 ): Pick<BuildOptions, 'pattern' | 'repoBase' | 'git'> {
+    // An empty value counts as unset, because `$(command -v git)` is empty where git is missing.
+    const git = env.DOCS_GIT || '/usr/bin/git';
+
+    if (!posix.isAbsolute(git)) {
+        throw new Error(`DOCS_GIT must be an absolute path, so PATH cannot choose git (DOCS_GIT='${git}')`);
+    }
+
     return {
         pattern: env.SUPPORTED_VERSIONS ?? '',
         repoBase: env.DOCS_REPO_BASE ?? `https://github.com/${owner}`,
-        git: env.DOCS_GIT ?? '/usr/bin/git',
+        git,
     };
 }
 
