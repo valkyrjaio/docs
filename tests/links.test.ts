@@ -47,6 +47,7 @@ describe('rewriteTarget', () => {
             'https://raw.githubusercontent.com/valkyrjaio/valkyrja-php/26.x/art/logo.png',
         );
         assert.equal(rewriteTarget('/', false, context()), 'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/');
+        assert.equal(rewriteTarget('/#top', false, context()), 'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/#top');
         assert.equal(rewriteTarget('../../../..', false, context()), '../../../..');
         assert.equal(
             rewriteTarget('/go.mod', false, context({ root: '', file: 'README.md' })),

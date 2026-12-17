@@ -60,10 +60,13 @@ export function rewriteTarget(target: string, isImage: boolean, context: LinkCon
     }
 
     if (target.startsWith('/')) {
+        const hashAt = target.indexOf('#');
+        const path = hashAt === -1 ? target : target.slice(0, hashAt);
+        const hash = hashAt === -1 ? '' : target.slice(hashAt);
         const fromDirectory = posix.join(context.root, posix.dirname(context.file));
-        const relative = posix.relative(fromDirectory, target.slice(1)) || '.';
+        const relative = posix.relative(fromDirectory, path.slice(1)) || '.';
 
-        return rewriteTarget(relative, isImage, context);
+        return rewriteTarget(relative + hash, isImage, context);
     }
 
     const hashAt = target.indexOf('#');
