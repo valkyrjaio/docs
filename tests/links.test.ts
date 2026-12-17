@@ -27,11 +27,31 @@ function context(overrides: Partial<LinkContext> = {}): LinkContext {
 }
 
 describe('rewriteTarget', () => {
-    it('leaves an absolute URL, an anchor, and a root-relative path alone', () => {
+    it('leaves an absolute URL, a protocol-relative URL, and an anchor alone', () => {
         assert.equal(rewriteTarget('https://example.com/a.md', false, context()), 'https://example.com/a.md');
         assert.equal(rewriteTarget('mailto:someone@example.com', false, context()), 'mailto:someone@example.com');
         assert.equal(rewriteTarget('#routing', false, context()), '#routing');
-        assert.equal(rewriteTarget('/absolute', false, context()), '/absolute');
+        assert.equal(rewriteTarget('//example.com/a.png', true, context()), '//example.com/a.png');
+    });
+
+    it('resolves a path that starts with a slash from the repository root', () => {
+        assert.equal(rewriteTarget('/src/Valkyrja/Application/README.md#boot', false, context()), '/26.x/php/application/#boot');
+        assert.equal(rewriteTarget('/src/Valkyrja/Http/README.md', false, context()), '/26.x/php/http/');
+        assert.equal(rewriteTarget('/src/Valkyrja/Http', false, context()), '/26.x/php/http/');
+        assert.equal(
+            rewriteTarget('/composer.json', false, context()),
+            'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/composer.json',
+        );
+        assert.equal(
+            rewriteTarget('/art/logo.png', true, context()),
+            'https://raw.githubusercontent.com/valkyrjaio/valkyrja-php/26.x/art/logo.png',
+        );
+        assert.equal(rewriteTarget('/', false, context()), 'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/');
+        assert.equal(rewriteTarget('../../../..', false, context()), '../../../..');
+        assert.equal(
+            rewriteTarget('/go.mod', false, context({ root: '', file: 'README.md' })),
+            'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/go.mod',
+        );
     });
 
     it('maps a docs page to its site URL and keeps the anchor', () => {

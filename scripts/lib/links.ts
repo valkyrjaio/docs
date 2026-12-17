@@ -50,12 +50,20 @@ function holdsCode(target: string): boolean {
  * Rewrite one link target so it works on the site.
  *
  * A target that names a docs page becomes that page's site URL. Any other relative target
- * becomes a link to the file on GitHub, because the site does not hold it. An absolute URL,
- * an in-page anchor, and a root-relative path stay as they are.
+ * becomes a link to the file on GitHub, because the site does not hold it. A path that starts
+ * with one slash starts at the repository root, as it does on GitHub. An absolute URL, a
+ * protocol-relative URL, and an in-page anchor stay as they are.
  */
 export function rewriteTarget(target: string, isImage: boolean, context: LinkContext): string {
-    if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('#') || target.startsWith('/')) {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('#') || target.startsWith('//')) {
         return target;
+    }
+
+    if (target.startsWith('/')) {
+        const fromDirectory = posix.join(context.root, posix.dirname(context.file));
+        const relative = posix.relative(fromDirectory, target.slice(1)) || '.';
+
+        return rewriteTarget(relative, isImage, context);
     }
 
     const hashAt = target.indexOf('#');
@@ -79,14 +87,14 @@ export function rewriteTarget(target: string, isImage: boolean, context: LinkCon
     const fromRepoRoot = repoPath ?? posix.join(context.root, posix.dirname(context.file), decodeTarget(path));
     const normalized = posix.normalize(fromRepoRoot);
 
-    if (normalized.startsWith('../')) {
+    if (normalized === '..' || normalized.startsWith('../')) {
         return target;
     }
 
     // The path is decoded, so each segment is encoded again for the URL. A parenthesis is
     // encoded too, because a bare one ends or unbalances the Markdown link that holds the URL.
     // An encoded slash comes back from decodeTarget as ENCODED_SLASH, and goes out as %2F.
-    const encoded = normalized
+    const encoded = (normalized === '.' ? '' : normalized)
         .split('/')
         .map((segment) =>
             encodeURIComponent(segment).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(ENCODED_SLASH_ESCAPED, '%2F'),
