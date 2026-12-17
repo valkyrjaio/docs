@@ -72,6 +72,7 @@ function options(overrides: Partial<BuildOptions> = {}): BuildOptions & { lines:
         sources,
         pattern: '2[6-9]',
         repoBase: `file://${join(workspace, 'remote')}`,
+        git: environmentOptions(process.env, 'valkyrjaio').git,
         siteDir: join(workspace, 'site'),
         cacheDir: join(workspace, 'cache'),
         log: (line) => lines.push(line),
@@ -212,14 +213,18 @@ describe('build', () => {
 });
 
 describe('environmentOptions', () => {
-    it('reads the version pattern and the repository base from the environment', () => {
-        assert.deepEqual(environmentOptions({ SUPPORTED_VERSIONS: '2[6-9]', DOCS_REPO_BASE: '/tmp/repos' }, 'valkyrjaio'), {
-            pattern: '2[6-9]',
-            repoBase: '/tmp/repos',
-        });
+    it('reads the version pattern, the repository base, and git from the environment', () => {
+        assert.deepEqual(
+            environmentOptions({ SUPPORTED_VERSIONS: '2[6-9]', DOCS_REPO_BASE: '/tmp/repos', DOCS_GIT: '/opt/git' }, 'valkyrjaio'),
+            { pattern: '2[6-9]', repoBase: '/tmp/repos', git: '/opt/git' },
+        );
     });
 
-    it('uses an empty pattern and the GitHub organization when the environment sets neither', () => {
-        assert.deepEqual(environmentOptions({}, 'valkyrjaio'), { pattern: '', repoBase: 'https://github.com/valkyrjaio' });
+    it('uses an empty pattern, the GitHub organization, and /usr/bin/git when the environment sets none', () => {
+        assert.deepEqual(environmentOptions({}, 'valkyrjaio'), {
+            pattern: '',
+            repoBase: 'https://github.com/valkyrjaio',
+            git: '/usr/bin/git',
+        });
     });
 });

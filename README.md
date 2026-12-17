@@ -82,6 +82,13 @@ SUPPORTED_VERSIONS='2[6-9]' npm run gather
 npm run dev
 ```
 
+The build runs git from `/usr/bin/git`, so a directory on `PATH` cannot replace
+it. Set `DOCS_GIT` to the absolute path of git when git is in another place:
+
+```bash
+DOCS_GIT="$(command -v git)" SUPPORTED_VERSIONS='2[6-9]' npm run gather
+```
+
 ## Checks
 
 ```bash

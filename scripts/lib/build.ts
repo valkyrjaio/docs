@@ -40,6 +40,8 @@ export type BuildOptions = {
     pattern: string;
     /** The URL or path that holds every repository, without a trailing slash. */
     repoBase: string;
+    /** The absolute path of the git executable. */
+    git: string;
     /** The VitePress source directory. */
     siteDir: string;
     /** The directory that holds the checkouts. */
@@ -51,29 +53,27 @@ export type BuildOptions = {
 };
 
 /**
- * Read the version pattern and the repository base from the environment.
+ * Read the version pattern, the repository base, and the git executable from the environment.
  *
  * `DOCS_REPO_BASE` replaces the GitHub organization URL, so a test can point the build at local repositories.
+ * `DOCS_GIT` replaces `/usr/bin/git` on a machine that keeps git elsewhere.
  */
-export function environmentOptions(env: Record<string, string | undefined>, owner: string): Pick<BuildOptions, 'pattern' | 'repoBase'> {
+export function environmentOptions(
+    env: Record<string, string | undefined>,
+    owner: string,
+): Pick<BuildOptions, 'pattern' | 'repoBase' | 'git'> {
     return {
         pattern: env.SUPPORTED_VERSIONS ?? '',
         repoBase: env.DOCS_REPO_BASE ?? `https://github.com/${owner}`,
+        git: env.DOCS_GIT ?? '/usr/bin/git',
     };
 }
 
 const HERO_IMAGE = 'https://raw.githubusercontent.com/valkyrjaio/art/26.x/full-logo/orange/default.png';
 
-// Git runs from the system directories only, so a writable directory on PATH cannot replace it.
-const GIT_PATH = '/usr/bin:/bin';
-
-function git(args: string[], cwd?: string): string {
-    return execFileSync('git', args, {
-        cwd,
-        encoding: 'utf8',
-        env: { ...process.env, PATH: GIT_PATH },
-        stdio: ['ignore', 'pipe', 'pipe'],
-    });
+// Git runs from an absolute path, so a directory on PATH cannot replace it.
+function git(executable: string, args: string[], cwd?: string): string {
+    return execFileSync(executable, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 }
 
 function listMarkdown(directory: string): string[] {
@@ -93,9 +93,9 @@ function checkout(options: BuildOptions, language: Language, branch: string): st
 
     rmSync(target, { recursive: true, force: true });
     mkdirSync(dirname(target), { recursive: true });
-    git(['clone', '--quiet', '--depth=1', '--filter=blob:none', '--no-checkout', `--branch=${branch}`, `${options.repoBase}/${language.repo}.git`, target]);
-    git(['sparse-checkout', 'set', '--no-cone', sparse], target);
-    git(['checkout', '--quiet', branch], target);
+    git(options.git, ['clone', '--quiet', '--depth=1', '--filter=blob:none', '--no-checkout', `--branch=${branch}`, `${options.repoBase}/${language.repo}.git`, target]);
+    git(options.git, ['sparse-checkout', 'set', '--no-cone', sparse], target);
+    git(options.git, ['checkout', '--quiet', branch], target);
 
     return join(target, ...language.root.split('/').filter(Boolean));
 }
@@ -224,7 +224,7 @@ export function build(options: BuildOptions): SiteData {
     }
 
     for (const language of options.sources.languages) {
-        const heads = git(['ls-remote', '--heads', `${options.repoBase}/${language.repo}.git`]);
+        const heads = git(options.git, ['ls-remote', '--heads', `${options.repoBase}/${language.repo}.git`]);
 
         for (const branch of supportedBranches(heads, options.pattern)) {
             if (buildLanguage(options, language, branch, data)) {
