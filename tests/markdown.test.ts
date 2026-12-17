@@ -44,8 +44,12 @@ describe('markLines', () => {
 
 describe('the coverage gate', () => {
     it('measures every library file, because a test imports each one', async () => {
-        for (const file of readdirSync(new URL('../scripts/lib/', import.meta.url))) {
-            await import(`../scripts/lib/${file}`);
+        const files = readdirSync(new URL('../scripts/lib/', import.meta.url));
+
+        for (const file of files) {
+            assert.equal(typeof (await import(`../scripts/lib/${file}`)), 'object');
         }
+
+        assert.ok(files.length > 0);
     });
 });
