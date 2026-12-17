@@ -64,8 +64,16 @@ export function environmentOptions(env: Record<string, string | undefined>, owne
 
 const HERO_IMAGE = 'https://raw.githubusercontent.com/valkyrjaio/art/26.x/full-logo/orange/default.png';
 
+// Git runs from the system directories only, so a writable directory on PATH cannot replace it.
+const GIT_PATH = '/usr/bin:/bin';
+
 function git(args: string[], cwd?: string): string {
-    return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    return execFileSync('git', args, {
+        cwd,
+        encoding: 'utf8',
+        env: { ...process.env, PATH: GIT_PATH },
+        stdio: ['ignore', 'pipe', 'pipe'],
+    });
 }
 
 function listMarkdown(directory: string): string[] {
