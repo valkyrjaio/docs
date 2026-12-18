@@ -11,7 +11,7 @@
         "build": "vitepress build site",
         "preview": "vitepress preview site",
         "typecheck": "tsc --noEmit",
-        "test": "node --test --experimental-test-coverage --test-coverage-include='scripts/lib/*.ts' --test-coverage-include='site/.vitepress/theme/switch.ts' --test-coverage-include='site/.vitepress/theme/html.ts' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.test.ts"
+        "test": "node --test --experimental-test-coverage --test-coverage-include='scripts/lib/*.ts' --test-coverage-include='site/.vitepress/theme/switch.ts' --test-coverage-include='site/.vitepress/theme/html.ts' --test-coverage-include='site/.vitepress/theme/outline.ts' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.test.ts"
     },
     "devDependencies": {
         "@types/node": "^24.0.0",
