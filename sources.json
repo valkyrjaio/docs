@@ -1,0 +1,40 @@
+{
+  "owner": "valkyrjaio",
+  "languages": [
+    {
+      "id": "php",
+      "label": "PHP",
+      "repo": "valkyrja-php",
+      "root": "src/Valkyrja",
+      "index": "README.md"
+    },
+    {
+      "id": "java",
+      "label": "Java",
+      "repo": "valkyrja-java",
+      "root": "src/main/java/io/valkyrja",
+      "index": "README.md"
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript",
+      "repo": "valkyrja-ts",
+      "root": "src/Valkyrja",
+      "index": "README.md"
+    },
+    {
+      "id": "go",
+      "label": "Go",
+      "repo": "valkyrja-go",
+      "root": "",
+      "index": null
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "repo": "valkyrja-python",
+      "root": "src/valkyrja",
+      "index": "README.md"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+    "name": "@valkyrjaio/docs",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "gather": "node scripts/gather.ts",
+        "dev": "vitepress dev site",
+        "build": "vitepress build site",
+        "preview": "vitepress preview site",
+        "typecheck": "tsc --noEmit",
+        "test": "node --test --experimental-test-coverage --test-coverage-include='scripts/lib/*.ts' --test-coverage-include='site/.vitepress/theme/switch.ts' --test-coverage-include='site/.vitepress/theme/html.ts' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.test.ts"
+    },
+    "devDependencies": {
+        "@types/node": "^24.0.0",
+        "@types/sanitize-html": "^2.16.2",
+        "sanitize-html": "^2.18.2",
+        "typescript": "^6.0.3",
+        "vitepress": "^1.6.4",
+        "vue": "^3.5.0"
+    }
+}
