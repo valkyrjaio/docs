@@ -64,9 +64,10 @@ export function highlightDefault(
 }
 
 /**
- * Decode a hash the way VitePress does to match it against a link, or return it unchanged when it is malformed.
+ * Decode a hash, or return it unchanged when it is malformed.
  */
 function decode(hash: string): string {
+    // VitePress decodes the hash the same way before it matches a link.
     try {
         return decodeURIComponent(hash);
     } catch {
