@@ -110,7 +110,8 @@ measure the other files:
   gate measures.
 - `site/.vitepress/config.ts` and the rest of `site/.vitepress/theme/` only
   pass the measured code to VitePress and Vue. For example, `index.ts` finds
-  the outline in the page and passes it to `highlightDefault` in `outline.ts`.
+  the outline in the page and passes it, with the page's size, to
+  `highlightDefault` in `outline.ts`.
   No test checks that they do, so keep every rule out of them. Put new theme
   logic in a file that the gate measures, and add that file to the `test`
   script in `package.json`.

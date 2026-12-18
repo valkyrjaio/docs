@@ -54,6 +54,9 @@ function marker(): OutlineMarker & { writes: number } {
     return fake;
 }
 
+const scrolls = { scrollHeight: 2000, clientHeight: 800 };
+const fits = { scrollHeight: 800, clientHeight: 800 };
+
 const active = (links: FakeLink[]): number[] =>
     links.flatMap((entry, index) => (entry.classes.has('active') ? [index] : []));
 
@@ -62,7 +65,7 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         const shown = marker();
 
-        highlightDefault(links, shown, '', true);
+        highlightDefault(links, shown, '', scrolls);
 
         assert.deepEqual(active(links), [0]);
         assert.equal(shown.style.top, '49px');
@@ -73,7 +76,7 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         const shown = marker();
 
-        highlightDefault(links, shown, '#two', false);
+        highlightDefault(links, shown, '#two', fits);
 
         assert.deepEqual(active(links), [1]);
         assert.equal(shown.style.top, '79px');
@@ -82,7 +85,7 @@ describe('highlightDefault', () => {
     it('ignores the hash on a page that can scroll', () => {
         const links = [link('#one', 10), link('#two', 40)];
 
-        highlightDefault(links, marker(), '#two', true);
+        highlightDefault(links, marker(), '#two', scrolls);
 
         assert.deepEqual(active(links), [0]);
     });
@@ -91,7 +94,7 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         links[1]!.classList.add('active');
 
-        highlightDefault(links, marker(), '', true);
+        highlightDefault(links, marker(), '', scrolls);
 
         assert.deepEqual(active(links), [1]);
     });
@@ -99,7 +102,7 @@ describe('highlightDefault', () => {
     it('decodes the hash before it matches a link', () => {
         const links = [link('#one', 10), link('#über', 40)];
 
-        highlightDefault(links, marker(), '#%C3%BCber', false);
+        highlightDefault(links, marker(), '#%C3%BCber', fits);
 
         assert.deepEqual(active(links), [1]);
     });
@@ -107,7 +110,7 @@ describe('highlightDefault', () => {
     it('falls back to the first link for a malformed hash', () => {
         const links = [link('#one', 10), link('#%E0', 40)];
 
-        highlightDefault(links, marker(), '#%E0%', false);
+        highlightDefault(links, marker(), '#%E0%', fits);
 
         assert.deepEqual(active(links), [0]);
     });
@@ -116,9 +119,9 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         const shown = marker();
 
-        highlightDefault(links, shown, '', true);
+        highlightDefault(links, shown, '', scrolls);
         links[1]!.classList.add('active');
-        highlightDefault(links, shown, '', true);
+        highlightDefault(links, shown, '', scrolls);
 
         assert.deepEqual(active(links), [1]);
         assert.equal(links[0]!.dataset['outlineDefault'], undefined);
@@ -128,12 +131,12 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         const shown = marker();
 
-        highlightDefault(links, shown, '', true);
+        highlightDefault(links, shown, '', scrolls);
         links[1]!.classList.add('active');
-        highlightDefault(links, shown, '', true);
+        highlightDefault(links, shown, '', scrolls);
         links[1]!.classList.remove('active');
         shown.style.opacity = '0';
-        highlightDefault(links, shown, '', true);
+        highlightDefault(links, shown, '', scrolls);
 
         assert.deepEqual(active(links), [0]);
         assert.equal(shown.style.opacity, '1');
@@ -142,8 +145,8 @@ describe('highlightDefault', () => {
     it('moves the default when the hash changes', () => {
         const links = [link('#one', 10), link('#two', 40)];
 
-        highlightDefault(links, marker(), '', false);
-        highlightDefault(links, marker(), '#two', false);
+        highlightDefault(links, marker(), '', fits);
+        highlightDefault(links, marker(), '#two', fits);
 
         assert.deepEqual(active(links), [1]);
         assert.equal(links[0]!.dataset['outlineDefault'], undefined);
@@ -153,9 +156,9 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         const shown = marker();
 
-        highlightDefault(links, shown, '', true);
+        highlightDefault(links, shown, '', scrolls);
         const before = { link: links[0]!.writes, marker: shown.writes };
-        highlightDefault(links, shown, '', true);
+        highlightDefault(links, shown, '', scrolls);
 
         assert.deepEqual({ link: links[0]!.writes, marker: shown.writes }, before);
     });
@@ -164,7 +167,7 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         links[0]!.classList.add('active');
 
-        highlightDefault(links, marker(), '', true);
+        highlightDefault(links, marker(), '', scrolls);
 
         assert.deepEqual(active(links), [0]);
     });
@@ -172,7 +175,7 @@ describe('highlightDefault', () => {
     it('does nothing without links', () => {
         const shown = marker();
 
-        highlightDefault([], shown, '', true);
+        highlightDefault([], shown, '', scrolls);
 
         assert.equal(shown.writes, 0);
     });
@@ -180,7 +183,23 @@ describe('highlightDefault', () => {
     it('highlights without a marker', () => {
         const links = [link('#one', 10)];
 
-        highlightDefault(links, null, '', true);
+        highlightDefault(links, null, '', scrolls);
+
+        assert.deepEqual(active(links), [0]);
+    });
+
+    it('treats a page exactly as tall as the window as one that cannot scroll', () => {
+        const links = [link('#one', 10), link('#two', 40)];
+
+        highlightDefault(links, marker(), '#two', fits);
+
+        assert.deepEqual(active(links), [1]);
+    });
+
+    it('treats a page one pixel taller than the window as one that can scroll', () => {
+        const links = [link('#one', 10), link('#two', 40)];
+
+        highlightDefault(links, marker(), '#two', { scrollHeight: 801, clientHeight: 800 });
 
         assert.deepEqual(active(links), [0]);
     });

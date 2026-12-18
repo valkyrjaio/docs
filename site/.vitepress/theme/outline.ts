@@ -32,14 +32,15 @@ const DEFAULT = 'outlineDefault';
  * @param links The outline's links, in page order.
  * @param marker The bar beside the highlighted link, or null when the outline has none.
  * @param hash The location's hash, as encoded in the address.
- * @param canScroll Whether the page is taller than the window.
+ * @param page The height of the page's content and of the area the window shows.
  */
 export function highlightDefault(
     links: readonly OutlineLink[],
     marker: OutlineMarker | null,
     hash: string,
-    canScroll: boolean,
+    page: { readonly scrollHeight: number; readonly clientHeight: number },
 ): void {
+    const canScroll = page.scrollHeight > page.clientHeight;
     const current = links.find((link) => link.dataset[DEFAULT] !== undefined);
     const chosenByVitePress = links.some((link) => link !== current && link.classList.contains(ACTIVE));
     const named = canScroll ? undefined : links.find((link) => link.getAttribute('href') === decode(hash));

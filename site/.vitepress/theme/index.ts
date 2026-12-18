@@ -25,7 +25,7 @@ function watchOutline(): void {
                 [...outline.querySelectorAll<HTMLAnchorElement>('a.outline-link')],
                 outline.querySelector<HTMLElement>('.outline-marker'),
                 location.hash,
-                document.documentElement.scrollHeight > window.innerHeight,
+                document.documentElement,
             );
         }
     };
@@ -37,6 +37,7 @@ function watchOutline(): void {
         attributeFilter: ['class', 'style'],
     });
     window.addEventListener('hashchange', sync);
+    window.addEventListener('load', sync);
     sync();
 }
 
