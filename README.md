@@ -102,8 +102,8 @@ Run `gather` before `typecheck` and `build`. The theme imports
 `site/.vitepress/generated/site.json`, and `gather` writes that file.
 
 `npm test` fails when line, branch, or function coverage of `scripts/lib/`,
-`site/.vitepress/theme/switch.ts`, or `site/.vitepress/theme/html.ts` is below
-100%. The coverage gate does not measure the other files:
+`site/.vitepress/theme/switch.ts`, `site/.vitepress/theme/html.ts`, or
+`site/.vitepress/theme/outline.ts` is below 100%. The coverage gate does not measure the other files:
 
 - `scripts/gather.ts` only reads the environment and calls `build()`, which the
   gate measures.
