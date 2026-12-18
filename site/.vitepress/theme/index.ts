@@ -25,6 +25,7 @@ function watchOutline(): void {
                 [...outline.querySelectorAll<HTMLAnchorElement>('a.outline-link')],
                 outline.querySelector<HTMLElement>('.outline-marker'),
                 location.hash,
+                document.documentElement.scrollHeight > window.innerHeight,
             );
         }
     };

@@ -62,17 +62,36 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         const shown = marker();
 
-        highlightDefault(links, shown, '');
+        highlightDefault(links, shown, '', true);
 
         assert.deepEqual(active(links), [0]);
         assert.equal(shown.style.top, '49px');
         assert.equal(shown.style.opacity, '1');
     });
 
-    it('highlights the link the hash names', () => {
+    it('highlights the link the hash names on a page that cannot scroll', () => {
+        const links = [link('#one', 10), link('#two', 40)];
+        const shown = marker();
+
+        highlightDefault(links, shown, '#two', false);
+
+        assert.deepEqual(active(links), [1]);
+        assert.equal(shown.style.top, '79px');
+    });
+
+    it('ignores the hash on a page that can scroll', () => {
         const links = [link('#one', 10), link('#two', 40)];
 
-        highlightDefault(links, marker(), '#two');
+        highlightDefault(links, marker(), '#two', true);
+
+        assert.deepEqual(active(links), [0]);
+    });
+
+    it('adds no default while VitePress already highlights a link', () => {
+        const links = [link('#one', 10), link('#two', 40)];
+        links[1]!.classList.add('active');
+
+        highlightDefault(links, marker(), '', true);
 
         assert.deepEqual(active(links), [1]);
     });
@@ -80,7 +99,7 @@ describe('highlightDefault', () => {
     it('decodes the hash before it matches a link', () => {
         const links = [link('#one', 10), link('#über', 40)];
 
-        highlightDefault(links, marker(), '#%C3%BCber');
+        highlightDefault(links, marker(), '#%C3%BCber', false);
 
         assert.deepEqual(active(links), [1]);
     });
@@ -88,7 +107,7 @@ describe('highlightDefault', () => {
     it('falls back to the first link for a malformed hash', () => {
         const links = [link('#one', 10), link('#%E0', 40)];
 
-        highlightDefault(links, marker(), '#%E0%');
+        highlightDefault(links, marker(), '#%E0%', false);
 
         assert.deepEqual(active(links), [0]);
     });
@@ -97,9 +116,9 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         const shown = marker();
 
-        highlightDefault(links, shown, '');
+        highlightDefault(links, shown, '', true);
         links[1]!.classList.add('active');
-        highlightDefault(links, shown, '');
+        highlightDefault(links, shown, '', true);
 
         assert.deepEqual(active(links), [1]);
         assert.equal(links[0]!.dataset['outlineDefault'], undefined);
@@ -109,12 +128,12 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         const shown = marker();
 
-        highlightDefault(links, shown, '');
+        highlightDefault(links, shown, '', true);
         links[1]!.classList.add('active');
-        highlightDefault(links, shown, '');
+        highlightDefault(links, shown, '', true);
         links[1]!.classList.remove('active');
         shown.style.opacity = '0';
-        highlightDefault(links, shown, '');
+        highlightDefault(links, shown, '', true);
 
         assert.deepEqual(active(links), [0]);
         assert.equal(shown.style.opacity, '1');
@@ -123,8 +142,8 @@ describe('highlightDefault', () => {
     it('moves the default when the hash changes', () => {
         const links = [link('#one', 10), link('#two', 40)];
 
-        highlightDefault(links, marker(), '');
-        highlightDefault(links, marker(), '#two');
+        highlightDefault(links, marker(), '', false);
+        highlightDefault(links, marker(), '#two', false);
 
         assert.deepEqual(active(links), [1]);
         assert.equal(links[0]!.dataset['outlineDefault'], undefined);
@@ -134,9 +153,9 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         const shown = marker();
 
-        highlightDefault(links, shown, '');
+        highlightDefault(links, shown, '', true);
         const before = { link: links[0]!.writes, marker: shown.writes };
-        highlightDefault(links, shown, '');
+        highlightDefault(links, shown, '', true);
 
         assert.deepEqual({ link: links[0]!.writes, marker: shown.writes }, before);
     });
@@ -145,7 +164,7 @@ describe('highlightDefault', () => {
         const links = [link('#one', 10), link('#two', 40)];
         links[0]!.classList.add('active');
 
-        highlightDefault(links, marker(), '');
+        highlightDefault(links, marker(), '', true);
 
         assert.deepEqual(active(links), [0]);
     });
@@ -153,7 +172,7 @@ describe('highlightDefault', () => {
     it('does nothing without links', () => {
         const shown = marker();
 
-        highlightDefault([], shown, '');
+        highlightDefault([], shown, '', true);
 
         assert.equal(shown.writes, 0);
     });
@@ -161,7 +180,7 @@ describe('highlightDefault', () => {
     it('highlights without a marker', () => {
         const links = [link('#one', 10)];
 
-        highlightDefault(links, null, '');
+        highlightDefault(links, null, '', true);
 
         assert.deepEqual(active(links), [0]);
     });

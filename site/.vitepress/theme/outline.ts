@@ -25,16 +25,25 @@ const DEFAULT = 'outlineDefault';
 /**
  * Highlight a default outline link while VitePress highlights none.
  *
- * VitePress highlights no link at the top of a page, above the first heading. The default is the link the hash names,
- * or the first link when the hash names none. Once VitePress highlights a link, the default gives way to it.
+ * VitePress highlights no link at the top of a page, above the first heading. The default is the first link. On a page
+ * too short to scroll, the default is the link the hash names, because the page cannot scroll to that heading.
+ * Once VitePress highlights a link, the default gives way to it.
  *
  * @param links The outline's links, in page order.
+ * @param marker The bar beside the highlighted link, or null when the outline has none.
  * @param hash The location's hash, as encoded in the address.
+ * @param canScroll Whether the page is taller than the window.
  */
-export function highlightDefault(links: readonly OutlineLink[], marker: OutlineMarker | null, hash: string): void {
+export function highlightDefault(
+    links: readonly OutlineLink[],
+    marker: OutlineMarker | null,
+    hash: string,
+    canScroll: boolean,
+): void {
     const current = links.find((link) => link.dataset[DEFAULT] !== undefined);
     const chosenByVitePress = links.some((link) => link !== current && link.classList.contains(ACTIVE));
-    const target = chosenByVitePress ? undefined : (links.find((link) => link.getAttribute('href') === decode(hash)) ?? links[0]);
+    const named = canScroll ? undefined : links.find((link) => link.getAttribute('href') === decode(hash));
+    const target = chosenByVitePress ? undefined : (named ?? links[0]);
 
     if (current !== undefined && current !== target) {
         current.classList.remove(ACTIVE);
@@ -68,7 +77,8 @@ function decode(hash: string): string {
 }
 
 /**
- * Set one style property only when it differs, so an observer of the marker sees no change it did not cause.
+ * Set one style property only when it differs, because each write wakes the body observer and an unconditional write
+ * would loop.
  */
 function setIfChanged(marker: OutlineMarker | null, property: 'top' | 'opacity', value: string): void {
     if (marker !== null && marker.style[property] !== value) {
