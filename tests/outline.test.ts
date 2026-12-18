@@ -72,7 +72,7 @@ describe('highlightDefault', () => {
         assert.equal(shown.style.opacity, '1');
     });
 
-    it('highlights the link the hash names on a page that cannot scroll', () => {
+    it('highlights the link the hash names on a page exactly as tall as the window', () => {
         const links = [link('#one', 10), link('#two', 40)];
         const shown = marker();
 
@@ -186,14 +186,6 @@ describe('highlightDefault', () => {
         highlightDefault(links, null, '', scrolls);
 
         assert.deepEqual(active(links), [0]);
-    });
-
-    it('treats a page exactly as tall as the window as one that cannot scroll', () => {
-        const links = [link('#one', 10), link('#two', 40)];
-
-        highlightDefault(links, marker(), '#two', fits);
-
-        assert.deepEqual(active(links), [1]);
     });
 
     it('treats a page one pixel taller than the window as one that can scroll', () => {
