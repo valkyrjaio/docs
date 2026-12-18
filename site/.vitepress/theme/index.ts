@@ -38,6 +38,7 @@ function watchOutline(): void {
     });
     window.addEventListener('hashchange', sync);
     window.addEventListener('load', sync);
+    window.addEventListener('resize', sync);
     sync();
 }
 
