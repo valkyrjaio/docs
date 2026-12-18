@@ -12,7 +12,7 @@
 export const style = `
 :root {
     --vp-c-brand-1: #8f6200;
-    --vp-c-brand-2: #9a6a00;
+    --vp-c-brand-2: #835a00;
     --vp-c-brand-3: #f9b713;
     --vp-c-brand-soft: rgba(249, 183, 19, 0.16);
     --vp-button-brand-text: #000000;
