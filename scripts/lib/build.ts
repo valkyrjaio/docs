@@ -177,7 +177,7 @@ function homePage(data: SiteData): string {
         'hero:',
         '  name: Valkyrja',
         '  text: Documentation',
-        '  tagline: A fast, light, and robust framework for web and console applications.',
+        '  tagline: A fast, light, and robust framework for web, console, gRPC, and queue applications.',
         '  image:',
         `    src: ${HERO_IMAGE}`,
         '    alt: Valkyrja',
