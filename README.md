@@ -29,6 +29,11 @@ The `Deploy` workflow runs every day, on each push to `26.x`, and on a
 `docs-updated` repository dispatch. A change to the documentation in a port
 therefore reaches the site within one day.
 
+A push that a merged pull request made reports its deploy on that pull request.
+One comment links the run, and the run edits that comment with the result. A
+newer run replaces a deploy that still waits for the one before it, so the
+replaced deploy posts no comment.
+
 ## How a port's documentation becomes a page
 
 | In the port                         | On the site                             |
