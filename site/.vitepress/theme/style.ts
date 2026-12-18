@@ -11,18 +11,23 @@
  */
 export const style = `
 :root {
-    --vp-c-brand-1: #e8590c;
-    --vp-c-brand-2: #f76707;
-    --vp-c-brand-3: #fd7e14;
-    --vp-c-brand-soft: rgba(247, 103, 7, 0.14);
+    --vp-c-brand-1: #8f6200;
+    --vp-c-brand-2: #9a6a00;
+    --vp-c-brand-3: #f9b713;
+    --vp-c-brand-soft: rgba(249, 183, 19, 0.16);
+    --vp-button-brand-text: #000000;
+    --vp-button-brand-hover-text: #000000;
+    --vp-button-brand-active-text: #000000;
+    --vp-button-brand-hover-bg: #d89f10;
+    --vp-button-brand-active-bg: #b37f00;
     --vp-home-hero-name-color: transparent;
-    --vp-home-hero-name-background: linear-gradient(120deg, #e8590c 30%, #fab005);
+    --vp-home-hero-name-background: linear-gradient(120deg, #b37f00 30%, #f9b713);
 }
 
 .dark {
-    --vp-c-brand-1: #ff922b;
-    --vp-c-brand-2: #fd7e14;
-    --vp-c-brand-3: #f76707;
+    --vp-c-brand-1: #f9b713;
+    --vp-c-brand-2: #d89f10;
+    --vp-home-hero-name-background: linear-gradient(120deg, #f9b713 30%, #fcd257);
 }
 
 .version-switcher {
