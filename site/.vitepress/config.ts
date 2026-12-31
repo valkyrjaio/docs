@@ -6,10 +6,12 @@
  * Released under the MIT License. See LICENSE.md for details.
  */
 
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 import { defineConfig } from 'vitepress';
 
+import { redirectPages } from '../../scripts/lib/redirects.ts';
 import { setEditLink, type SiteData } from '../../scripts/lib/site.ts';
 import { configureMarkdown } from './theme/html.ts';
 import { style } from './theme/style.ts';
@@ -32,6 +34,12 @@ export default defineConfig({
     },
     transformPageData(pageData) {
         setEditLink(data, pageData.relativePath, pageData.frontmatter);
+    },
+    buildEnd({ outDir, pages, site }) {
+        for (const { file, html } of redirectPages(data.redirects, pages, site.base)) {
+            mkdirSync(dirname(join(outDir, file)), { recursive: true });
+            writeFileSync(join(outDir, file), html);
+        }
     },
     themeConfig: {
         logo,

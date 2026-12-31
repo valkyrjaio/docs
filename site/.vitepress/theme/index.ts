@@ -11,7 +11,7 @@ import DefaultTheme from 'vitepress/theme';
 import { h, onMounted } from 'vue';
 
 import { highlightDefault } from './outline.ts';
-import VersionSwitcher from './VersionSwitcher.ts';
+import SubHeader from './SubHeader.ts';
 
 /**
  * Keep a default outline link highlighted while the outline or its highlight changes.
@@ -45,5 +45,5 @@ function watchOutline(): void {
 export default {
     extends: DefaultTheme,
     setup: () => onMounted(watchOutline),
-    Layout: () => h(DefaultTheme.Layout, null, { 'nav-bar-content-before': () => h(VersionSwitcher) }),
+    Layout: () => h(DefaultTheme.Layout, null, { 'layout-top': () => h(SubHeader) }),
 } satisfies Theme;

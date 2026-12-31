@@ -8,20 +8,52 @@
 
 import type { SidebarGroup } from './sidebar.ts';
 
-export type SiteData = {
+export type ProductData = {
+    /** The URL segment, for example `valkyrja`. */
+    id: string;
+    /** The name the site shows. */
+    label: string;
+    description: string;
     /** Every version that holds documentation, newest first. */
     versions: string[];
-    /** The newest version. */
-    latest: string;
-    /** Every language in the order the site lists them. */
-    languages: { id: string; label: string }[];
     /** The languages that hold documentation, keyed by version. */
     matrix: Record<string, string[]>;
-    /** The sidebar, keyed by the URL prefix of one version and language. */
-    sidebars: Record<string, SidebarGroup[]>;
-    /** The GitHub edit URL, keyed by the page's source file relative to the site root. */
-    editLinks: Record<string, string>;
 };
+
+export type SiteData = {
+    /** Every product that holds documentation, in the order the site lists them. */
+    products: ProductData[];
+    /** Every language in the order the site lists them. */
+    languages: { id: string; label: string }[];
+    /** The sidebar, keyed by the URL prefix of one product, version and language. */
+    sidebars: Record<string, SidebarGroup[]>;
+    /** The GitHub URLs of each page from a port, keyed by the page's file relative to the site root. */
+    pages: Record<string, { source: string; edit: string }>;
+    /** The directory each old directory became, keyed by the old one. */
+    redirects: Record<string, string>;
+};
+
+/**
+ * Return the languages that hold documentation for a version of a product, in site order.
+ */
+export function languagesOf(product: ProductData, version: string, site: SiteData): { id: string; label: string }[] {
+    return site.languages.filter((language) => product.matrix[version]!.includes(language.id));
+}
+
+/**
+ * Return the URL path of a site file, relative to the directory that holds it.
+ */
+export function urlFor(siteFile: string): string {
+    if (siteFile === 'index.md') {
+        return '';
+    }
+
+    if (siteFile.endsWith('/index.md')) {
+        return siteFile.slice(0, -'index.md'.length);
+    }
+
+    return siteFile.slice(0, -'.md'.length);
+}
 
 /**
  * Set the edit URL of a page in its frontmatter, and show the edit link only when the page has one.
@@ -29,7 +61,7 @@ export type SiteData = {
  * A page that sets `editLink` in its own frontmatter keeps that value.
  */
 export function setEditLink(site: SiteData, relativePath: string, frontmatter: Record<string, unknown>): void {
-    const editUrl = site.editLinks[relativePath];
+    const editUrl = site.pages[relativePath]?.edit;
 
     frontmatter.editUrl = editUrl;
     frontmatter.editLink ??= editUrl !== undefined;

@@ -7,7 +7,7 @@
  */
 
 /**
- * The site's brand colors and the version switcher's style, written into the head of every page.
+ * The site's brand colors, wide layout, and sub-header style, written into the head of every page.
  */
 export const style = `
 :root {
@@ -30,25 +30,92 @@ export const style = `
     --vp-home-hero-name-background: linear-gradient(120deg, #f9b713 30%, #fcd257);
 }
 
-.version-switcher {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-right: 12px;
+/* The sidebar sits at the left edge and the outline at the right edge, with the page centered between them. */
+:root {
+    --vp-layout-max-width: 100%;
 }
 
-.version-switcher select {
-    padding: 4px 8px;
+.sub-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 24px;
+    border-bottom: 1px solid var(--vp-c-gutter);
+    background: var(--vp-c-bg);
+}
+
+/* The sub-header comes before the header in the page, and shows below it. */
+.VPNav {
+    order: -1;
+}
+
+/* VitePress removes the arrow of a select, so the background draws one. */
+.sub-header select {
+    padding: 4px 26px 4px 10px;
     border: 1px solid var(--vp-c-divider);
     border-radius: 6px;
-    background: var(--vp-c-bg-soft);
+    background: var(--vp-c-bg-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center / 12px;
     color: var(--vp-c-text-1);
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
 }
 
-.version-switcher select:hover {
+.sub-header select:hover {
     border-color: var(--vp-c-brand-1);
+}
+
+.sub-header a {
+    margin-left: auto;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sub-header a:hover {
+    color: var(--vp-c-brand-1);
+}
+
+@media (min-width: 960px) {
+    /* VitePress moves everything below the header down by this height. */
+    :root:has(.sub-header) {
+        --vp-layout-top-height: 48px;
+    }
+
+    .VPNav.VPNav {
+        top: 0;
+    }
+
+    /* The sidebar starts below both bars, so its scrollbar does not show between them. */
+    .Layout .VPSidebar.VPSidebar {
+        top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px));
+        padding-top: 16px;
+    }
+
+    .Layout .VPSidebar .curtain.curtain {
+        display: none;
+    }
+
+    /* The background reaches behind the header, so the page does not show in a gap between the bars. */
+    .sub-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: var(--vp-z-index-nav);
+        flex-wrap: nowrap;
+        padding: var(--vp-nav-height) 32px 0;
+        width: 100%;
+        height: calc(var(--vp-nav-height) + var(--vp-layout-top-height));
+    }
+
+    /* The line below the header spans the whole width, because the sub-header does. */
+    .VPNavBar .title.title {
+        border-bottom-color: transparent;
+    }
+
+    .VPNavBar .divider.divider {
+        padding-left: 0;
+    }
 }
 `;

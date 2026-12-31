@@ -4,23 +4,23 @@
 
 # Valkyrja Docs
 
-The documentation site for the [Valkyrja][valkyrja url] framework, at
+The documentation site for the [Valkyrja][valkyrja url] products, at
 <https://docs.valkyrja.io>.
 
-This repository holds no documentation. Each language port keeps its own
-documentation as Markdown beside its code. This repository collects that
+This repository holds no documentation. Each product keeps the documentation of
+each language port as Markdown beside its code. This repository collects that
 Markdown from every supported version of every port, and builds one site from
 it with [VitePress][vitepress url].
 
 ## How the site is built
 
-1. `scripts/gather.ts` reads `sources.json`, which lists each port, its
-   repository, and its docs root.
+1. `scripts/gather.ts` reads `sources.json`, which lists each product, and the
+   repository and docs root of each of its ports.
 2. For each port, the script lists the `??.x` branches. It keeps each branch
    whose major version matches the `SUPPORTED_VERSIONS` variable, the same
    pattern that the release sweep uses.
 3. The script checks out only the Markdown files of each branch, and writes
-   each page to `site/<version>/<language>/`.
+   each page to `site/<product>/<version>/<language>/`.
 4. VitePress builds `site/` into static HTML, and the `Deploy` workflow
    publishes it to GitHub Pages. The custom domain comes from the repository's
    Pages settings, not from a file in this repository.
@@ -36,12 +36,12 @@ replaced deploy posts no comment.
 
 ## How a port's documentation becomes a page
 
-| In the port                         | On the site                             |
-| ----------------------------------- | --------------------------------------- |
-| `<root>/README.md` (the docs index) | `/<version>/<language>/`                |
-| `<root>/GETTING_STARTED.md`         | `/<version>/<language>/getting-started` |
-| `<root>/Http/README.md`             | `/<version>/<language>/http/`           |
-| `<root>/Type/Ulid/README.md`        | `/<version>/<language>/type/ulid/`      |
+| In the port                         | On the site                                       |
+| ----------------------------------- | ------------------------------------------------- |
+| `<root>/README.md` (the docs index) | `/<product>/<version>/<language>/`                |
+| `<root>/GETTING_STARTED.md`         | `/<product>/<version>/<language>/getting-started` |
+| `<root>/Http/README.md`             | `/<product>/<version>/<language>/http/`           |
+| `<root>/Type/Ulid/README.md`        | `/<product>/<version>/<language>/type/ulid/`      |
 
 - **The docs index sets the sidebar.** Each heading in the index starts a
   sidebar group. Each list item that links to a docs page, or to a directory
@@ -64,12 +64,17 @@ replaced deploy posts no comment.
 
 ## Add a language
 
-Add the port to `sources.json`:
+Add the language to `languages` in `sources.json`:
+
+```json
+{ "id": "kotlin", "label": "Kotlin" }
+```
+
+Then add a source to each product that has a port in that language:
 
 ```json
 {
-    "id": "kotlin",
-    "label": "Kotlin",
+    "language": "kotlin",
     "repo": "valkyrja-kotlin",
     "root": "src/main/kotlin/io/valkyrja",
     "index": "README.md"
@@ -78,6 +83,54 @@ Add the port to `sources.json`:
 
 Set `index` to `null` when the port has no docs index. Set `root` to `""` when
 the docs start at the repository root.
+
+## Add a product
+
+Add the product to `products` in `sources.json`:
+
+```json
+{
+    "id": "sindri",
+    "label": "Sindri",
+    "description": "The build tool that generates the cache.",
+    "sources": [
+        {
+            "language": "php",
+            "repo": "sindri-php",
+            "root": "src/Sindri",
+            "index": "README.md"
+        }
+    ]
+}
+```
+
+The product menu lists a product only when one of its supported versions holds
+documentation. The home page shows a card for each of those products. Its
+buttons open the first one.
+
+## Move the documentation of a port
+
+Add a second source for the same language, and set `since` to the first major
+version in the new place. The versions below it keep the first source:
+
+```json
+[
+    { "language": "php", "repo": "valkyrja-php", "root": "src/Valkyrja", "index": "README.md" },
+    { "language": "php", "since": 27, "repo": "valkyrja-php", "root": "src/New", "index": "README.md" }
+]
+```
+
+## Keep an old address working
+
+Add the old directory and the new one to `redirects` in `sources.json`:
+
+```json
+{ "26.x": "valkyrja/26.x" }
+```
+
+The build then writes a page at the old address of every page in the new
+directory, and that page sends the reader to the new address.
+`npm run dev` does not serve these pages.
 
 ## Run the site locally
 

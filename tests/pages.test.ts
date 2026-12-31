@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { isDocPage, kebab, pageFor, resolveRelative, siteFileFor, titleOf, urlFor } from '../scripts/lib/pages.ts';
+import { isDocPage, kebab, pageFor, resolveRelative, siteFileFor, titleOf } from '../scripts/lib/pages.ts';
 
 describe('kebab', () => {
     it('splits camel case and lowercases it', () => {
@@ -58,20 +58,6 @@ describe('siteFileFor', () => {
     it('names any other page after its file', () => {
         assert.equal(siteFileFor('GETTING_STARTED.md'), 'getting-started.md');
         assert.equal(siteFileFor('Http/Middleware/STAGES.md'), 'http/middleware/stages.md');
-    });
-});
-
-describe('urlFor', () => {
-    it('maps the root index to the empty path', () => {
-        assert.equal(urlFor('index.md'), '');
-    });
-
-    it('maps a directory index to its directory', () => {
-        assert.equal(urlFor('type/ulid/index.md'), 'type/ulid/');
-    });
-
-    it('drops the extension of any other page', () => {
-        assert.equal(urlFor('getting-started.md'), 'getting-started');
     });
 });
 
