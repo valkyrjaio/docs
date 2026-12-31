@@ -35,23 +35,37 @@ export const style = `
     --vp-layout-max-width: 100%;
 }
 
+/* The bar is part of the header in the page, so it follows the skip link and the logo in the tab order. */
 .sub-header {
+    position: absolute;
+    top: var(--vp-nav-height);
+    left: 0;
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
     align-items: center;
-    padding: 8px 24px;
+    padding: 0 24px;
     border-bottom: 1px solid var(--vp-c-gutter);
+    width: 100%;
+    height: 48px;
     background: var(--vp-c-bg);
+    pointer-events: auto;
 }
 
-/* The sub-header comes before the header in the page, and shows below it. */
-.VPNav {
-    order: -1;
+:root:has(.sub-header) .VPNav {
+    margin-bottom: 48px;
+}
+
+/* VitePress scrolls a heading to just below this element. It is as tall as the bars that stay at the top. */
+.scroll-offset {
+    position: fixed;
+    top: 0;
+    visibility: hidden;
+    height: 48px;
 }
 
 /* VitePress removes the arrow of a select, so the background draws one. */
 .sub-header select {
+    min-width: 0;
     padding: 4px 26px 4px 10px;
     border: 1px solid var(--vp-c-divider);
     border-radius: 6px;
@@ -68,6 +82,7 @@ export const style = `
 
 .sub-header a {
     margin-left: auto;
+    white-space: nowrap;
     color: var(--vp-c-text-2);
     font-size: 13px;
     font-weight: 500;
@@ -77,14 +92,31 @@ export const style = `
     color: var(--vp-c-brand-1);
 }
 
+@media (max-width: 639px) {
+    .sub-header {
+        gap: 6px;
+        padding: 0 16px;
+    }
+
+    .sub-header select {
+        padding: 4px 20px 4px 8px;
+        background-position: right 5px center;
+    }
+
+    .sub-header a span {
+        display: none;
+    }
+}
+
 @media (min-width: 960px) {
     /* VitePress moves everything below the header down by this height. */
     :root:has(.sub-header) {
         --vp-layout-top-height: 48px;
     }
 
-    .VPNav.VPNav {
+    :root:has(.sub-header) .VPNav {
         top: 0;
+        margin-bottom: 0;
     }
 
     /* The sidebar starts below both bars, so its scrollbar does not show between them. */
@@ -97,25 +129,39 @@ export const style = `
         display: none;
     }
 
-    /* The background reaches behind the header, so the page does not show in a gap between the bars. */
+    /*
+     * The background reaches behind the header, so the page does not show in a gap between the bars.
+     * It covers the header's own line, so it draws one.
+     */
     .sub-header {
         position: fixed;
         top: 0;
-        left: 0;
-        z-index: var(--vp-z-index-nav);
-        flex-wrap: nowrap;
+        z-index: -1;
         padding: var(--vp-nav-height) 32px 0;
-        width: 100%;
+        background: linear-gradient(var(--vp-c-gutter), var(--vp-c-gutter)) 0 var(--vp-nav-height) / 100% 1px no-repeat var(--vp-c-bg);
         height: calc(var(--vp-nav-height) + var(--vp-layout-top-height));
     }
 
-    /* The line below the header spans the whole width, because the sub-header does. */
-    .VPNavBar .title.title {
-        border-bottom-color: transparent;
+    .scroll-offset {
+        height: calc(var(--vp-nav-height) + var(--vp-layout-top-height) + 48px);
     }
 
-    .VPNavBar .divider.divider {
-        padding-left: 0;
+    /* VitePress places this menu from the top of its bar, which starts behind the sub-header. */
+    .VPLocalNav .VPLocalNavOutlineDropdown .items.items {
+        top: calc(40px + var(--vp-layout-top-height, 0px));
+        max-height: calc(100vh - var(--vp-nav-height) - var(--vp-layout-top-height, 0px) - 86px);
+    }
+
+    /* The sub-header's line spans the whole width, so the title draws none. */
+    .VPNavBar .title {
+        border-bottom-color: transparent !important;
+    }
+}
+
+/* The bar that holds the "On this page" menu is hidden from this width. */
+@media (min-width: 1280px) {
+    .scroll-offset {
+        height: calc(var(--vp-nav-height) + var(--vp-layout-top-height));
     }
 }
 `;

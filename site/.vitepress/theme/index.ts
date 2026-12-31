@@ -45,5 +45,5 @@ function watchOutline(): void {
 export default {
     extends: DefaultTheme,
     setup: () => onMounted(watchOutline),
-    Layout: () => h(DefaultTheme.Layout, null, { 'layout-top': () => h(SubHeader) }),
+    Layout: () => h(DefaultTheme.Layout, null, { 'nav-bar-content-after': () => h(SubHeader) }),
 } satisfies Theme;

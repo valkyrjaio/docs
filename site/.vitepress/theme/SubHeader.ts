@@ -56,7 +56,8 @@ export default defineComponent({
                 menu('Product', site.products, id, (value) => ({ product: value })),
                 menu('Version', product.versions.map((entry) => ({ id: entry, label: entry })), version, (value) => ({ version: value })),
                 menu('Language', languagesOf(product, version, site), language, (value) => ({ language: value })),
-                source === undefined ? null : h('a', { href: source, target: '_blank', rel: 'noreferrer' }, 'View source on GitHub'),
+                source === undefined ? null : h('a', { href: source, target: '_blank', rel: 'noreferrer' }, ['View source', h('span', ' on GitHub')]),
+                h('span', { class: 'scroll-offset', 'aria-hidden': 'true' }),
             ]);
         };
     },

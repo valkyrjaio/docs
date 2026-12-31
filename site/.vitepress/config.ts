@@ -25,6 +25,8 @@ export default defineConfig({
     base: process.env.DOCS_BASE ?? '/',
     cleanUrls: true,
     lastUpdated: false,
+    // The theme's style gives this element the height of the bars that cover the top of the page.
+    scrollOffset: { selector: '.scroll-offset', padding: 24 },
     head: [
         ['link', { rel: 'icon', type: 'image/png', href: logo }],
         ['style', {}, style],
