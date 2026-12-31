@@ -44,6 +44,7 @@ export const style = `
     gap: 8px;
     align-items: center;
     padding: 0 24px;
+    border-top: 1px solid var(--vp-c-gutter);
     border-bottom: 1px solid var(--vp-c-gutter);
     width: 100%;
     height: 48px;
@@ -138,6 +139,7 @@ export const style = `
         top: 0;
         z-index: -1;
         padding: var(--vp-nav-height) 32px 0;
+        border-top: 0;
         background: linear-gradient(var(--vp-c-gutter), var(--vp-c-gutter)) 0 var(--vp-nav-height) / 100% 1px no-repeat var(--vp-c-bg);
         height: calc(var(--vp-nav-height) + var(--vp-layout-top-height));
     }
