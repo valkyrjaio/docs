@@ -39,7 +39,6 @@ function redirectHtml(url: string): string {
 <head>
 <meta charset="utf-8">
 <title>Page moved</title>
-<meta name="robots" content="noindex">
 <link rel="canonical" href="${url}">
 <script>location.replace(${JSON.stringify(url)} + location.search + location.hash)</script>
 <noscript><meta http-equiv="refresh" content="0; url=${url}"></noscript>

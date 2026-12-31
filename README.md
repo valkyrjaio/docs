@@ -97,7 +97,7 @@ Add the product to `products` in `sources.json`:
         {
             "language": "php",
             "repo": "sindri-php",
-            "root": "src/Sindri",
+            "root": "",
             "index": "README.md"
         }
     ]
