@@ -18,10 +18,35 @@ import { build, type BuildOptions, environmentOptions, type Sources } from '../s
 const sources: Sources = {
     owner: 'valkyrjaio',
     languages: [
-        { id: 'php', label: 'PHP', repo: 'valkyrja-php', root: 'src/Valkyrja', index: 'README.md' },
-        { id: 'go', label: 'Go', repo: 'valkyrja-go', root: '', index: null },
-        { id: 'python', label: 'Python', repo: 'valkyrja-python', root: 'src/valkyrja', index: 'README.md' },
+        { id: 'php', label: 'PHP' },
+        { id: 'go', label: 'Go' },
+        { id: 'python', label: 'Python' },
     ],
+    products: [
+        {
+            id: 'valkyrja',
+            label: 'Valkyrja',
+            description: 'The framework: "fast".',
+            sources: [
+                { language: 'php', repo: 'valkyrja-php', root: 'src/Valkyrja', index: 'README.md' },
+                { language: 'go', repo: 'valkyrja-go', root: '', index: null },
+                { language: 'python', repo: 'valkyrja-python', root: 'src/valkyrja', index: 'README.md' },
+            ],
+        },
+        {
+            id: 'orm',
+            label: 'Orm',
+            description: 'The Orm.',
+            sources: [{ language: 'php', since: 27, repo: 'valkyrja-php', root: 'src/Orm', index: 'README.md' }],
+        },
+        {
+            id: 'planned',
+            label: 'Planned',
+            description: 'Holds nothing yet.',
+            sources: [{ language: 'php', since: 28, repo: 'valkyrja-php', root: 'src/Planned', index: null }],
+        },
+    ],
+    redirects: { '26.x': 'valkyrja/26.x' },
 };
 
 let workspace: string;
@@ -101,6 +126,7 @@ before(() => {
         '27.x': {
             'src/Valkyrja/README.md': 'An index with no heading and no links.\n',
             'src/Valkyrja/Http/README.md': '# HTTP\n',
+            'src/Orm/README.md': '# Orm\n',
         },
     });
     repository('valkyrja-go', {
@@ -130,13 +156,25 @@ describe('build', () => {
 
         const data = build(run);
 
-        assert.deepEqual(data.versions, ['27.x', '26.x']);
-        assert.equal(data.latest, '27.x');
-        assert.deepEqual(data.matrix, { '26.x': ['php', 'go'], '27.x': ['php', 'go'] });
-        assert.deepEqual(run.lines, ['PHP 27.x: built', 'PHP 26.x: built', 'Go 27.x: built', 'Go 26.x: built', 'Python 26.x: no documentation pages, skipped']);
+        assert.deepEqual(
+            data.products.map(({ id, versions, matrix }) => ({ id, versions, matrix })),
+            [
+                { id: 'valkyrja', versions: ['27.x', '26.x'], matrix: { '26.x': ['php', 'go'], '27.x': ['php', 'go'] } },
+                { id: 'orm', versions: ['27.x'], matrix: { '27.x': ['php'] } },
+            ],
+        );
+        assert.deepEqual(data.redirects, sources.redirects);
+        assert.deepEqual(run.lines, [
+            'Valkyrja PHP 27.x: built',
+            'Valkyrja PHP 26.x: built',
+            'Valkyrja Go 27.x: built',
+            'Valkyrja Go 26.x: built',
+            'Valkyrja Python 26.x: no documentation pages, skipped',
+            'Orm PHP 27.x: built',
+        ]);
         assert.equal(existsSync(join(run.siteDir, '24.x')), false);
         assert.equal(existsSync(join(run.siteDir, 'public')), true);
-        assert.equal(existsSync(join(run.siteDir, '25.x')), false);
+        assert.equal(existsSync(join(run.siteDir, 'valkyrja', '25.x')), false);
     });
 
     it('rewrites the links and reports the broken one', () => {
@@ -145,66 +183,108 @@ describe('build', () => {
         build(run);
 
         assert.equal(
-            read('26.x/php/http/index.md'),
-            '# HTTP\n\nSee [start](/26.x/php/getting-started), [gone](https://github.com/valkyrjaio/valkyrja-php/blob/26.x/src/Valkyrja/Missing.md), and [code](https://github.com/valkyrjaio/valkyrja-php/blob/26.x/src/Valkyrja/Http/Request.php).\n',
+            read('valkyrja/26.x/php/http/index.md'),
+            '# HTTP\n\nSee [start](/valkyrja/26.x/php/getting-started), [gone](https://github.com/valkyrjaio/valkyrja-php/blob/26.x/src/Valkyrja/Missing.md), and [code](https://github.com/valkyrjaio/valkyrja-php/blob/26.x/src/Valkyrja/Http/Request.php).\n',
         );
-        assert.equal(read('26.x/php/getting-started.md'), 'No heading here.\n');
+        assert.equal(read('valkyrja/26.x/php/getting-started.md'), 'No heading here.\n');
         assert.deepEqual(run.warnings, ['::warning file=valkyrja-php/src/Valkyrja/Http/README.md::Broken docs link (26.x): ../Missing.md']);
     });
 
     it('builds the sidebar from the docs index', () => {
         const data = build(options());
 
-        assert.deepEqual(data.sidebars['/26.x/php/'], [
-            { text: 'Overview', items: [{ text: 'Introduction', link: '/26.x/php/' }] },
+        assert.deepEqual(data.sidebars['/valkyrja/26.x/php/'], [
+            { text: 'Overview', items: [{ text: 'Introduction', link: '/valkyrja/26.x/php/' }] },
             {
                 text: 'Basics',
                 items: [
-                    { text: 'Start', link: '/26.x/php/getting-started' },
-                    { text: 'HTTP', link: '/26.x/php/http/' },
+                    { text: 'Start', link: '/valkyrja/26.x/php/getting-started' },
+                    { text: 'HTTP', link: '/valkyrja/26.x/php/http/' },
                 ],
             },
         ]);
-        assert.equal(data.editLinks['26.x/php/http/index.md'], 'https://github.com/valkyrjaio/valkyrja-php/edit/26.x/src/Valkyrja/Http/README.md');
+        assert.deepEqual(data.pages['valkyrja/26.x/php/http/index.md'], {
+            source: 'https://github.com/valkyrjaio/valkyrja-php/blob/26.x/src/Valkyrja/Http/README.md',
+            edit: 'https://github.com/valkyrjaio/valkyrja-php/edit/26.x/src/Valkyrja/Http/README.md',
+        });
     });
 
     it('falls back to the page list when the docs index links to no page', () => {
         const data = build(options());
 
-        assert.deepEqual(data.sidebars['/27.x/php/'], [
-            { text: 'Overview', items: [{ text: 'Introduction', link: '/27.x/php/' }] },
-            { text: 'Components', items: [{ text: 'HTTP', link: '/27.x/php/http/' }] },
+        assert.deepEqual(data.sidebars['/valkyrja/27.x/php/'], [
+            { text: 'Overview', items: [{ text: 'Introduction', link: '/valkyrja/27.x/php/' }] },
+            { text: 'Components', items: [{ text: 'HTTP', link: '/valkyrja/27.x/php/http/' }] },
         ]);
-        assert.equal(read('27.x/php/index.md'), 'An index with no heading and no links.\n');
+        assert.equal(read('valkyrja/27.x/php/index.md'), 'An index with no heading and no links.\n');
     });
 
     it('writes an index for a port that has no docs index, and skips hidden directories', () => {
         const data = build(options());
 
         assert.equal(
-            read('26.x/go/index.md'),
-            '# Go Documentation\n\n## Components\n\n- [`Result<T>`](/26.x/go/result/)\n- [Container](/26.x/go/container/)\n',
+            read('valkyrja/26.x/go/index.md'),
+            '# Go Documentation\n\n## Components\n\n- [`Result<T>`](/valkyrja/26.x/go/result/)\n- [Container](/valkyrja/26.x/go/container/)\n',
         );
-        assert.deepEqual(data.sidebars['/26.x/go/']!.find((group) => group.text === 'Components'), {
+        assert.deepEqual(data.sidebars['/valkyrja/26.x/go/']!.find((group) => group.text === 'Components'), {
             text: 'Components',
             items: [
-                { text: '`Result&lt;T&gt;`', link: '/26.x/go/result/' },
-                { text: 'Container', link: '/26.x/go/container/' },
+                { text: '`Result&lt;T&gt;`', link: '/valkyrja/26.x/go/result/' },
+                { text: 'Container', link: '/valkyrja/26.x/go/container/' },
             ],
         });
-        assert.equal(existsSync(join(workspace, 'site', '26.x', 'go', '.github')), false);
-        assert.equal(existsSync(join(workspace, 'cache', 'go', '26.x', '.github', 'README.md')), true);
+        assert.equal(existsSync(join(workspace, 'site', 'valkyrja', '26.x', 'go', '.github')), false);
+        assert.equal(existsSync(join(workspace, 'cache', 'valkyrja', 'go', '26.x', '.github', 'README.md')), true);
     });
 
     it('writes the home page, a landing page for each version, and the site data', () => {
         const data = build(options());
 
         assert.match(read('index.md'), /^---\nlayout: home\n/);
-        assert.match(read('index.md'), /    - theme: brand\n      text: PHP\n      link: \/27\.x\/php\/\n/);
-        assert.match(read('index.md'), /    - theme: alt\n      text: Go\n      link: \/27\.x\/go\/\n/);
+        assert.match(read('index.md'), /    - theme: brand\n      text: PHP\n      link: \/valkyrja\/27\.x\/php\/\n/);
+        assert.match(read('index.md'), /    - theme: alt\n      text: Go\n      link: \/valkyrja\/27\.x\/go\/\n/);
         assert.doesNotMatch(read('index.md'), /Python/);
-        assert.equal(read('26.x/index.md'), '# Valkyrja 26.x\n\nChoose a language.\n\n- [PHP](/26.x/php/)\n- [Go](/26.x/go/)\n');
+        assert.equal(read('valkyrja/26.x/index.md'), '# Valkyrja 26.x\n\nChoose a language.\n\n- [PHP](/valkyrja/26.x/php/)\n- [Go](/valkyrja/26.x/go/)\n');
         assert.deepEqual(JSON.parse(read('.vitepress/generated/site.json')), data);
+    });
+
+    it('writes a card and a landing page for each product', () => {
+        build(options());
+
+        assert.match(read('index.md'), /  tagline: "The framework: \\"fast\\"\."\n/);
+        assert.match(read('index.md'), /  - title: "Orm"\n    details: "The Orm\."\n    link: \/orm\/\n/);
+        assert.doesNotMatch(read('index.md'), /Planned/);
+        assert.equal(
+            read('valkyrja/index.md'),
+            '# Valkyrja\n\nThe framework: "fast".\n\n## 27.x\n\n- [PHP](/valkyrja/27.x/php/)\n- [Go](/valkyrja/27.x/go/)\n\n## 26.x\n\n- [PHP](/valkyrja/26.x/php/)\n- [Go](/valkyrja/26.x/go/)\n',
+        );
+    });
+
+    it('takes each version from the newest source that holds it', () => {
+        const moved: Sources = {
+            ...sources,
+            products: [
+                {
+                    ...sources.products[0]!,
+                    sources: [
+                        { language: 'php', repo: 'valkyrja-php', root: 'src/Valkyrja', index: 'README.md' },
+                        { language: 'php', since: 27, repo: 'valkyrja-php', root: 'src/Orm', index: 'README.md' },
+                    ],
+                },
+            ],
+        };
+        const data = build(options({ sources: moved }));
+
+        assert.deepEqual(data.products[0]!.matrix, { '26.x': ['php'], '27.x': ['php'] });
+        assert.match(data.pages['valkyrja/26.x/php/index.md']!.source, /src\/Valkyrja\/README\.md$/);
+        assert.match(data.pages['valkyrja/27.x/php/index.md']!.source, /src\/Orm\/README\.md$/);
+    });
+
+    it('throws when a source names an unknown language', () => {
+        const [product] = sources.products;
+        const wrong: Sources = { ...sources, products: [{ ...product!, sources: [{ ...product!.sources[0]!, language: 'phq' }] }] };
+
+        assert.throws(() => build(options({ sources: wrong })), /Valkyrja names an unknown language: phq/);
     });
 
     it('throws when no supported version holds documentation', () => {

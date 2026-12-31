@@ -1,40 +1,27 @@
 {
   "owner": "valkyrjaio",
   "languages": [
+    { "id": "php", "label": "PHP" },
+    { "id": "java", "label": "Java" },
+    { "id": "typescript", "label": "TypeScript" },
+    { "id": "go", "label": "Go" },
+    { "id": "python", "label": "Python" }
+  ],
+  "products": [
     {
-      "id": "php",
-      "label": "PHP",
-      "repo": "valkyrja-php",
-      "root": "src/Valkyrja",
-      "index": "README.md"
-    },
-    {
-      "id": "java",
-      "label": "Java",
-      "repo": "valkyrja-java",
-      "root": "src/main/java/io/valkyrja",
-      "index": "README.md"
-    },
-    {
-      "id": "typescript",
-      "label": "TypeScript",
-      "repo": "valkyrja-ts",
-      "root": "src/Valkyrja",
-      "index": "README.md"
-    },
-    {
-      "id": "go",
-      "label": "Go",
-      "repo": "valkyrja-go",
-      "root": "",
-      "index": null
-    },
-    {
-      "id": "python",
-      "label": "Python",
-      "repo": "valkyrja-python",
-      "root": "src/valkyrja",
-      "index": "README.md"
+      "id": "valkyrja",
+      "label": "Valkyrja",
+      "description": "A fast, light, and robust framework for web, console, gRPC, and queue applications.",
+      "sources": [
+        { "language": "php", "repo": "valkyrja-php", "root": "src/Valkyrja", "index": "README.md" },
+        { "language": "java", "repo": "valkyrja-java", "root": "src/main/java/io/valkyrja", "index": "README.md" },
+        { "language": "typescript", "repo": "valkyrja-ts", "root": "src/Valkyrja", "index": "README.md" },
+        { "language": "go", "repo": "valkyrja-go", "root": "", "index": null },
+        { "language": "python", "repo": "valkyrja-python", "root": "src/valkyrja", "index": "README.md" }
+      ]
     }
-  ]
+  ],
+  "redirects": {
+    "26.x": "valkyrja/26.x"
+  }
 }

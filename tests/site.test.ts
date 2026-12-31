@@ -9,22 +9,51 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { type SiteData, setEditLink } from '../scripts/lib/site.ts';
+import { languagesOf, type SiteData, setEditLink, urlFor } from '../scripts/lib/site.ts';
 
+const REPO = 'https://github.com/valkyrjaio/valkyrja-php';
 const site: SiteData = {
-    versions: ['26.x'],
-    latest: '26.x',
-    languages: [{ id: 'php', label: 'PHP' }],
-    matrix: { '26.x': ['php'] },
+    products: [{ id: 'valkyrja', label: 'Valkyrja', description: '', versions: ['27.x', '26.x'], matrix: { '26.x': ['go', 'php'], '27.x': ['php'] } }],
+    languages: [
+        { id: 'php', label: 'PHP' },
+        { id: 'go', label: 'Go' },
+    ],
     sidebars: {},
-    editLinks: { '26.x/php/http/index.md': 'https://github.com/valkyrjaio/valkyrja-php/edit/26.x/src/Valkyrja/Http/README.md' },
+    pages: {
+        'valkyrja/26.x/php/http/index.md': {
+            source: `${REPO}/blob/26.x/src/Valkyrja/Http/README.md`,
+            edit: `${REPO}/edit/26.x/src/Valkyrja/Http/README.md`,
+        },
+    },
+    redirects: {},
 };
+
+describe('languagesOf', () => {
+    it('lists the languages a version holds, in site order', () => {
+        assert.deepEqual(languagesOf(site.products[0]!, '26.x', site), site.languages);
+        assert.deepEqual(languagesOf(site.products[0]!, '27.x', site), [{ id: 'php', label: 'PHP' }]);
+    });
+});
+
+describe('urlFor', () => {
+    it('maps the root index to the empty path', () => {
+        assert.equal(urlFor('index.md'), '');
+    });
+
+    it('maps a directory index to its directory', () => {
+        assert.equal(urlFor('type/ulid/index.md'), 'type/ulid/');
+    });
+
+    it('drops the extension of any other page', () => {
+        assert.equal(urlFor('getting-started.md'), 'getting-started');
+    });
+});
 
 describe('setEditLink', () => {
     it('sets the edit URL and shows the edit link for a page from a port', () => {
         const frontmatter: Record<string, unknown> = {};
 
-        setEditLink(site, '26.x/php/http/index.md', frontmatter);
+        setEditLink(site, 'valkyrja/26.x/php/http/index.md', frontmatter);
 
         assert.deepEqual(frontmatter, {
             editUrl: 'https://github.com/valkyrjaio/valkyrja-php/edit/26.x/src/Valkyrja/Http/README.md',
@@ -35,7 +64,7 @@ describe('setEditLink', () => {
     it('hides the edit link for a page the build generates', () => {
         const frontmatter: Record<string, unknown> = {};
 
-        setEditLink(site, '26.x/index.md', frontmatter);
+        setEditLink(site, 'valkyrja/26.x/index.md', frontmatter);
 
         assert.deepEqual(frontmatter, { editUrl: undefined, editLink: false });
     });
@@ -43,7 +72,7 @@ describe('setEditLink', () => {
     it('keeps the edit link setting of the page itself', () => {
         const frontmatter: Record<string, unknown> = { editLink: false };
 
-        setEditLink(site, '26.x/php/http/index.md', frontmatter);
+        setEditLink(site, 'valkyrja/26.x/php/http/index.md', frontmatter);
 
         assert.equal(frontmatter.editLink, false);
     });

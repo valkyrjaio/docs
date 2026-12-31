@@ -7,7 +7,7 @@
  */
 
 /**
- * The site's brand colors and the version switcher's style, written into the head of every page.
+ * The site's brand colors, wide layout, and sub-header style, written into the head of every page.
  */
 export const style = `
 :root {
@@ -30,25 +30,140 @@ export const style = `
     --vp-home-hero-name-background: linear-gradient(120deg, #f9b713 30%, #fcd257);
 }
 
-.version-switcher {
+/* The sidebar sits at the left edge and the outline at the right edge, with the page centered between them. */
+:root {
+    --vp-layout-max-width: 100%;
+}
+
+/* The bar is part of the header in the page, so it follows the skip link and the logo in the tab order. */
+.sub-header {
+    position: absolute;
+    top: var(--vp-nav-height);
+    left: 0;
     display: flex;
     gap: 8px;
     align-items: center;
-    margin-right: 12px;
+    padding: 0 24px;
+    border-top: 1px solid var(--vp-c-gutter);
+    border-bottom: 1px solid var(--vp-c-gutter);
+    width: 100%;
+    height: 48px;
+    background: var(--vp-c-bg);
+    pointer-events: auto;
 }
 
-.version-switcher select {
-    padding: 4px 8px;
+:root:has(.sub-header) .VPNav {
+    margin-bottom: 48px;
+}
+
+/* VitePress scrolls a heading to just below this element. It is as tall as the bars that stay at the top. */
+.scroll-offset {
+    position: fixed;
+    top: 0;
+    visibility: hidden;
+    height: 48px;
+}
+
+/* VitePress removes the arrow of a select, so the background draws one. */
+.sub-header select {
+    min-width: 0;
+    padding: 4px 26px 4px 10px;
     border: 1px solid var(--vp-c-divider);
     border-radius: 6px;
-    background: var(--vp-c-bg-soft);
+    background: var(--vp-c-bg-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center / 12px;
     color: var(--vp-c-text-1);
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
 }
 
-.version-switcher select:hover {
+.sub-header select:hover {
     border-color: var(--vp-c-brand-1);
+}
+
+.sub-header a {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sub-header a:hover {
+    color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 639px) {
+    .sub-header {
+        gap: 6px;
+        padding: 0 16px;
+    }
+
+    .sub-header select {
+        padding: 4px 20px 4px 8px;
+        background-position: right 5px center;
+    }
+
+    .sub-header a span {
+        display: none;
+    }
+}
+
+@media (min-width: 960px) {
+    /* VitePress moves everything below the header down by this height. */
+    :root:has(.sub-header) {
+        --vp-layout-top-height: 48px;
+    }
+
+    :root:has(.sub-header) .VPNav {
+        top: 0;
+        margin-bottom: 0;
+    }
+
+    /* The sidebar starts below both bars, so its scrollbar does not show between them. */
+    .Layout .VPSidebar.VPSidebar {
+        top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px));
+        padding-top: 16px;
+    }
+
+    .Layout .VPSidebar .curtain.curtain {
+        display: none;
+    }
+
+    /*
+     * The background reaches behind the header, so the page does not show in a gap between the bars.
+     * It covers the header's own line, so it draws one.
+     */
+    .sub-header {
+        position: fixed;
+        top: 0;
+        z-index: -1;
+        padding: var(--vp-nav-height) 32px 0;
+        border-top: 0;
+        background: linear-gradient(var(--vp-c-gutter), var(--vp-c-gutter)) 0 var(--vp-nav-height) / 100% 1px no-repeat var(--vp-c-bg);
+        height: calc(var(--vp-nav-height) + var(--vp-layout-top-height));
+    }
+
+    .scroll-offset {
+        height: calc(var(--vp-nav-height) + var(--vp-layout-top-height) + 48px);
+    }
+
+    /* VitePress places this menu from the top of its bar, which starts behind the sub-header. */
+    .VPLocalNav .VPLocalNavOutlineDropdown .items.items {
+        top: calc(40px + var(--vp-layout-top-height, 0px));
+        max-height: calc(100vh - var(--vp-nav-height) - var(--vp-layout-top-height, 0px) - 86px);
+    }
+
+    /* The sub-header's line spans the whole width, so the title draws none. */
+    .VPNavBar .title {
+        border-bottom-color: transparent !important;
+    }
+}
+
+/* The bar that holds the "On this page" menu is hidden from this width. */
+@media (min-width: 1280px) {
+    .scroll-offset {
+        height: calc(var(--vp-nav-height) + var(--vp-layout-top-height));
+    }
 }
 `;
