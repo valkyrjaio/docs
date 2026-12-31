@@ -82,21 +82,6 @@ export function siteFileFor(relativePath: string): string {
 }
 
 /**
- * Return the URL path of a site file, relative to its language directory.
- */
-export function urlFor(siteFile: string): string {
-    if (siteFile === 'index.md') {
-        return '';
-    }
-
-    if (siteFile.endsWith('/index.md')) {
-        return siteFile.slice(0, -'index.md'.length);
-    }
-
-    return siteFile.slice(0, -'.md'.length);
-}
-
-/**
  * Return the page a resolved link target names: the file itself, or the README.md of the
  * directory it names.
  */
