@@ -56,12 +56,18 @@ export const style = `
     margin-bottom: 48px;
 }
 
+/* The browser jumps to a heading by itself when a page loads, and it lands under the bars without this padding. */
+:root {
+    --bars-height: 48px;
+    scroll-padding-top: calc(var(--bars-height) + 24px);
+}
+
 /* VitePress scrolls a heading to just below this element. It is as tall as the bars that stay at the top. */
 .scroll-offset {
     position: fixed;
     top: 0;
     visibility: hidden;
-    height: 48px;
+    height: var(--bars-height);
 }
 
 /* VitePress removes the arrow of a select, so the background draws one. */
@@ -144,8 +150,8 @@ export const style = `
         height: calc(var(--vp-nav-height) + var(--vp-layout-top-height));
     }
 
-    .scroll-offset {
-        height: calc(var(--vp-nav-height) + var(--vp-layout-top-height) + 48px);
+    :root {
+        --bars-height: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 48px);
     }
 
     /* VitePress places this menu from the top of its bar, which starts behind the sub-header. */
@@ -162,8 +168,8 @@ export const style = `
 
 /* The bar that holds the "On this page" menu is hidden from this width. */
 @media (min-width: 1280px) {
-    .scroll-offset {
-        height: calc(var(--vp-nav-height) + var(--vp-layout-top-height));
+    :root {
+        --bars-height: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px));
     }
 }
 `;
