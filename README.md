@@ -18,7 +18,8 @@ A page that introduces a product uses the `LandingPage` layout, as
 layout. Write the words of such a page in its frontmatter, and its code
 examples in its Markdown. The layout in `site/.vitepress/theme/` lists the fields, and
 `blocks.ts` beside it lists the fields that the layouts share. Every field is
-required except the `text` of a section and the `primary` of an action.
+required except the `note` of the hero, the `text` of a section, and the `primary`
+of an action.
 
 This repository holds no documentation. Each product keeps the documentation of
 each language port as Markdown beside its code. This repository collects that
@@ -107,6 +108,7 @@ Add the product to `products` in `sources.json`:
     "label": "Sindri",
     "description": "The build tool that generates the cache.",
     "components": [],
+    "notes": {},
     "sources": [
         {
             "language": "php",
@@ -130,6 +132,14 @@ a component that no version documents:
 
 ```json
 { "id": "http", "label": "HTTP", "description": "Routes, requests, and responses." }
+```
+
+`notes` holds what a reader must know about one version, keyed by version. The
+page of that version shows the note, and so does the page of the product while
+that version is the newest:
+
+```json
+{ "26.x": "Version 26 is supported in PHP." }
 ```
 
 ## Move the documentation of a port
