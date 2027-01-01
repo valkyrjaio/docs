@@ -9,7 +9,10 @@
 import { withBase } from 'vitepress';
 import { h, type VNode } from 'vue';
 
-export type Hero = { title: string; text: string; note?: string; actions: { text: string; link: string; primary?: boolean }[] };
+type Action = { text: string; link: string; primary?: boolean };
+export type Hero = { title: string; text: string; note?: string; actions: Action[] };
+export type Image = { src: string; width: number; height: number };
+export type Product = { title: string; text: string; image: Image; actions: Action[] };
 export type Section = { title: string; text?: string; items: { title: string; text: string }[] };
 
 /**
@@ -20,17 +23,41 @@ export function heading(title: string, text?: string): VNode[] {
 }
 
 /**
+ * Return a row of buttons.
+ */
+function buttons(actions: Action[]): VNode {
+    return h(
+        'div',
+        { class: 'hero-actions' },
+        actions.map(({ text, link, primary }) => h('a', { key: text, class: ['action', { primary }], href: withBase(link) }, text)),
+    );
+}
+
+/**
+ * Return the artwork of a product.
+ */
+export function artwork({ src, width, height }: Image): VNode {
+    return h('img', { class: 'hero-image', src: withBase(src), width, height, alt: '' });
+}
+
+/**
+ * Return a section that introduces a product beside its artwork.
+ */
+export function productSection({ title, text, image, actions }: Product): VNode {
+    return h('section', { key: title, class: 'product' }, [
+        artwork(image),
+        h('div', [...heading(title, text), buttons(actions)]),
+    ]);
+}
+
+/**
  * Return the headline of a page, with its text and its buttons.
  */
 export function headline({ title, text, actions, note }: Hero): VNode[] {
     return [
         h('h1', title),
         h('p', { class: 'hero-text' }, text),
-        h(
-            'div',
-            { class: 'hero-actions' },
-            actions.map((action) => h('a', { key: action.text, class: ['action', { primary: action.primary }], href: withBase(action.link) }, action.text)),
-        ),
+        buttons(actions),
         ...(note === undefined ? [] : [h('p', { class: 'hero-note' }, note)]),
     ];
 }

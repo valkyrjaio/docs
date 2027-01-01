@@ -9,13 +9,14 @@
 import { Content, useData, withBase } from 'vitepress';
 import { defineComponent, h } from 'vue';
 
-import { featureSection, heading, headline, type Hero, type Section } from './blocks.ts';
+import { featureSection, heading, headline, type Hero, type Product, productSection, type Section } from './blocks.ts';
 import { languageCards } from './LanguageCards.ts';
 
 type Link = { label: string; link: string };
 type Home = {
     hero: Hero;
     sections: Section[];
+    products: Product[];
     start: { title: string; text: string; languages: Link[] };
     cards: { title: string; items: { title: string; text: string; links: Link[] }[] };
 };
@@ -29,7 +30,7 @@ export default defineComponent({
         const { frontmatter } = useData();
 
         return () => {
-            const { hero, sections, start, cards } = frontmatter.value as Home;
+            const { hero, sections, products, start, cards } = frontmatter.value as Home;
 
             return h('main', { class: 'landing' }, [
                 h('section', { class: 'landing-hero two-columns' }, [
@@ -37,6 +38,7 @@ export default defineComponent({
                     h('div', { class: 'landing-code vp-doc' }, h(Content)),
                 ]),
                 ...sections.map(featureSection),
+                ...products.map(productSection),
                 h('section', [...heading(start.title, start.text), languageCards(start.languages)]),
                 h('section', [
                     ...heading(cards.title),
@@ -51,7 +53,7 @@ export default defineComponent({
                                     'ul',
                                     { class: 'text-links' },
                                     links.map(({ label, link }) =>
-                                        h('li', { key: link }, h('a', { href: withBase(link), 'aria-label': links.length > 1 ? `${title} for ${label}` : label }, label)),
+                                        h('li', { key: link }, h('a', { href: withBase(link), 'aria-label': `${title} for ${label}` }, label)),
                                     ),
                                 ),
                             ]),
