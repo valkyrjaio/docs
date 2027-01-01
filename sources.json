@@ -11,7 +11,7 @@
     {
       "id": "valkyrja",
       "label": "Valkyrja",
-      "description": "A fast, light, and robust framework for web, console, gRPC, and queue applications.",
+      "description": "A fast, light and robust framework for web, console, gRPC and queue applications.",
       "components": [
         { "id": "http", "label": "HTTP", "description": "Routes, requests, responses, and middleware at every stage." },
         { "id": "cli", "label": "CLI", "description": "Commands with arguments, options, and formatted output." },
