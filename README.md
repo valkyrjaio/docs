@@ -111,8 +111,8 @@ Add the product to `products` in `sources.json`:
 ```
 
 The product menu lists a product only when one of its supported versions holds
-documentation. The home page of the documentation shows a card for each of
-those products. Its buttons open the first one.
+documentation. The home page of the documentation lists each of those products
+with its description, and a card for each language of its newest version.
 
 ## Move the documentation of a port
 

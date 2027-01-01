@@ -44,6 +44,33 @@ export function languagesOf(product: ProductData, version: string, site: SiteDat
 }
 
 /**
+ * Return the languages that hold documentation for a version of a product, each with the address that opens it.
+ *
+ * @param version The version, or the product's newest one when it is left out.
+ */
+export function languageLinks(product: ProductData, site: SiteData, version: string = product.versions[0]!): { label: string; link: string }[] {
+    return languagesOf(product, version, site).map(({ id, label }) => ({
+        label,
+        link: `/${DOCS_DIRECTORY}/${product.id}/${version}/${id}/`,
+    }));
+}
+
+/**
+ * Return the versions of a product to choose from, each with the address that opens it. A single version is no choice.
+ *
+ * @param open The version that the reader has open.
+ */
+export function versionLinks(product: ProductData, open: string): { label: string; link: string; current: boolean }[] {
+    return product.versions.length === 1
+        ? []
+        : product.versions.map((version) => ({
+              label: version,
+              link: `/${DOCS_DIRECTORY}/${product.id}/${version}/`,
+              current: version === open,
+          }));
+}
+
+/**
  * Return the URL path of a site file, relative to the directory that holds it.
  */
 export function urlFor(siteFile: string): string {
