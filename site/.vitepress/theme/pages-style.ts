@@ -18,7 +18,6 @@ export const pagesStyle = `
 
 .landing section {
     margin-top: 88px;
-    scroll-margin-top: calc(var(--bars-height) + 24px);
 }
 
 .landing h1 {
@@ -122,7 +121,11 @@ export const pagesStyle = `
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 16px;
+    margin-top: 32px;
+}
+
+.landing .versions:empty {
+    display: none;
 }
 
 .landing .versions a {

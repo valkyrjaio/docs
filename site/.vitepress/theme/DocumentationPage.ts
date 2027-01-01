@@ -9,7 +9,7 @@
 import { useData, withBase } from 'vitepress';
 import { defineComponent, h } from 'vue';
 
-import { DOCS_DIRECTORY, languageLinks, type SiteData } from '../../../scripts/lib/site.ts';
+import { DOCS_DIRECTORY, languageLinks, type SiteData, versionLinks } from '../../../scripts/lib/site.ts';
 import json from '../generated/site.json' with { type: 'json' };
 import { languageCards } from './LanguageCards.ts';
 import { isProductDocumentation, productOf, selectionOf } from './switch.ts';
@@ -26,7 +26,7 @@ export default defineComponent({
 
         return () => {
             if (!isProductDocumentation(page.value.relativePath)) {
-                return h('div', { class: 'landing docs-page' }, [
+                return h('main', { class: 'landing docs-page' }, [
                     h('h1', 'Documentation'),
                     h('p', { class: 'hero-text' }, 'Choose a language to start reading.'),
                     ...site.products.map((product) =>
@@ -42,22 +42,15 @@ export default defineComponent({
             const { product: id, version } = selectionOf(page.value.relativePath, site);
             const product = productOf(id, site);
 
-            return h('div', { class: 'landing docs-page' }, [
+            return h('main', { class: 'landing docs-page' }, [
                 h('h1', [product.label, ' ', h('span', { class: 'version' }, version)]),
                 h('p', { class: 'hero-text' }, product.description),
                 h('section', [h('h2', 'Choose a language'), languageCards(languageLinks(product, site, version))]),
-                product.versions.length === 1
-                    ? null
-                    : h('section', [
-                          h('h2', 'Versions'),
-                          h(
-                              'ul',
-                              { class: 'versions' },
-                              product.versions.map((entry) =>
-                                  h('li', { key: entry }, h('a', { href: withBase(`/${DOCS_DIRECTORY}/${product.id}/${entry}/`) }, entry)),
-                              ),
-                          ),
-                      ]),
+                h(
+                    'ul',
+                    { class: 'versions' },
+                    versionLinks(product).map(({ label, link }) => h('li', { key: link }, h('a', { href: withBase(link) }, label))),
+                ),
             ]);
         };
     },

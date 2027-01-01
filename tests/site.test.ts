@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { languageLinks, languagesOf, type SiteData, setEditLink, urlFor } from '../scripts/lib/site.ts';
+import { languageLinks, languagesOf, type SiteData, setEditLink, urlFor, versionLinks } from '../scripts/lib/site.ts';
 
 const REPO = 'https://github.com/valkyrjaio/valkyrja-php';
 const site: SiteData = {
@@ -45,6 +45,18 @@ describe('languageLinks', () => {
 
     it('opens the newest version when none is named', () => {
         assert.deepEqual(languageLinks(site.products[0]!, site), [{ label: 'PHP', link: '/docs/valkyrja/27.x/php/' }]);
+    });
+});
+
+describe('versionLinks', () => {
+    it('opens each version, and offers no choice when there is one version', () => {
+        const product = site.products[0]!;
+
+        assert.deepEqual(versionLinks(product), [
+            { label: '27.x', link: '/docs/valkyrja/27.x/' },
+            { label: '26.x', link: '/docs/valkyrja/26.x/' },
+        ]);
+        assert.deepEqual(versionLinks({ ...product, versions: ['26.x'] }), []);
     });
 });
 

@@ -56,6 +56,15 @@ export function languageLinks(product: ProductData, site: SiteData, version: str
 }
 
 /**
+ * Return the versions of a product to choose from, each with the address that opens it. A single version is no choice.
+ */
+export function versionLinks(product: ProductData): { label: string; link: string }[] {
+    return product.versions.length === 1
+        ? []
+        : product.versions.map((version) => ({ label: version, link: `/${DOCS_DIRECTORY}/${product.id}/${version}/` }));
+}
+
+/**
  * Return the URL path of a site file, relative to the directory that holds it.
  */
 export function urlFor(siteFile: string): string {
