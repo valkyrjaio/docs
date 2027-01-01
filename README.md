@@ -13,6 +13,11 @@ HTML of every page and shows Vue syntax as text, so a page written by hand
 holds only Markdown and the HTML on the allowlist in
 `site/.vitepress/theme/html.ts`.
 
+A page that introduces a product uses the `LandingPage` layout, as
+`site/valkyrja.md` does. Write its words in the frontmatter, and its install
+commands in the Markdown. `site/.vitepress/theme/LandingPage.ts` lists the
+fields, and every one of them is required except the `text` of a section.
+
 This repository holds no documentation. Each product keeps the documentation of
 each language port as Markdown beside its code. This repository collects that
 Markdown from every supported version of every port, and builds the site with
