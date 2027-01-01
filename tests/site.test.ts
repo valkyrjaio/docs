@@ -1,5 +1,5 @@
 /*
- * This file is part of the Valkyrja Docs package.
+ * This file is part of the Valkyrja Site package.
  *
  * Copyright (c) 2016-present Melech Mizrachi
  *
@@ -20,7 +20,7 @@ const site: SiteData = {
     ],
     sidebars: {},
     pages: {
-        'valkyrja/26.x/php/http/index.md': {
+        'docs/valkyrja/26.x/php/http/index.md': {
             source: `${REPO}/blob/26.x/src/Valkyrja/Http/README.md`,
             edit: `${REPO}/edit/26.x/src/Valkyrja/Http/README.md`,
         },
@@ -53,7 +53,7 @@ describe('setEditLink', () => {
     it('sets the edit URL and shows the edit link for a page from a port', () => {
         const frontmatter: Record<string, unknown> = {};
 
-        setEditLink(site, 'valkyrja/26.x/php/http/index.md', frontmatter);
+        setEditLink(site, 'docs/valkyrja/26.x/php/http/index.md', frontmatter);
 
         assert.deepEqual(frontmatter, {
             editUrl: 'https://github.com/valkyrjaio/valkyrja-php/edit/26.x/src/Valkyrja/Http/README.md',
@@ -64,7 +64,7 @@ describe('setEditLink', () => {
     it('hides the edit link for a page the build generates', () => {
         const frontmatter: Record<string, unknown> = {};
 
-        setEditLink(site, 'valkyrja/26.x/index.md', frontmatter);
+        setEditLink(site, 'docs/valkyrja/26.x/index.md', frontmatter);
 
         assert.deepEqual(frontmatter, { editUrl: undefined, editLink: false });
     });
@@ -72,7 +72,7 @@ describe('setEditLink', () => {
     it('keeps the edit link setting of the page itself', () => {
         const frontmatter: Record<string, unknown> = { editLink: false };
 
-        setEditLink(site, 'valkyrja/26.x/php/http/index.md', frontmatter);
+        setEditLink(site, 'docs/valkyrja/26.x/php/http/index.md', frontmatter);
 
         assert.equal(frontmatter.editLink, false);
     });

@@ -1,5 +1,5 @@
 /*
- * This file is part of the Valkyrja Docs package.
+ * This file is part of the Valkyrja Site package.
  *
  * Copyright (c) 2016-present Melech Mizrachi
  *
@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import type { SiteData } from '../scripts/lib/site.ts';
-import { productOf, selectionOf, switchTarget } from '../site/.vitepress/theme/switch.ts';
+import { isDocumentation, productOf, selectionOf, switchTarget } from '../site/.vitepress/theme/switch.ts';
 
 const page = { source: '', edit: '' };
 const site: SiteData = {
@@ -30,14 +30,23 @@ const site: SiteData = {
     ],
     sidebars: {},
     pages: {
-        'valkyrja/26.x/php/index.md': page,
-        'valkyrja/26.x/php/http/index.md': page,
-        'valkyrja/26.x/php/getting-started.md': page,
-        'valkyrja/27.x/php/http/index.md': page,
-        'sindri/27.x/php/getting-started.md': page,
+        'docs/valkyrja/26.x/php/index.md': page,
+        'docs/valkyrja/26.x/php/http/index.md': page,
+        'docs/valkyrja/26.x/php/getting-started.md': page,
+        'docs/valkyrja/27.x/php/http/index.md': page,
+        'docs/sindri/27.x/php/getting-started.md': page,
     },
     redirects: {},
 };
+
+describe('isDocumentation', () => {
+    it('separates the documentation from every other page of the site', () => {
+        assert.equal(isDocumentation('docs/valkyrja/26.x/php/index.md'), true);
+        assert.equal(isDocumentation('docs/index.md'), true);
+        assert.equal(isDocumentation('index.md'), false);
+        assert.equal(isDocumentation('docsearch.md'), false);
+    });
+});
 
 describe('productOf', () => {
     it('finds a product, and gives an unknown id the first product', () => {
@@ -48,54 +57,54 @@ describe('productOf', () => {
 
 describe('selectionOf', () => {
     it('reads the product, the version and the language from the page path', () => {
-        assert.deepEqual(selectionOf('valkyrja/26.x/go/index.md', site), { product: 'valkyrja', version: '26.x', language: 'go' });
+        assert.deepEqual(selectionOf('docs/valkyrja/26.x/go/index.md', site), { product: 'valkyrja', version: '26.x', language: 'go' });
     });
 
     it('gives a version landing page no language', () => {
-        assert.deepEqual(selectionOf('valkyrja/26.x/index.md', site), { product: 'valkyrja', version: '26.x', language: null });
+        assert.deepEqual(selectionOf('docs/valkyrja/26.x/index.md', site), { product: 'valkyrja', version: '26.x', language: null });
     });
 
     it('gives a product landing page the newest version', () => {
-        assert.deepEqual(selectionOf('sindri/index.md', site), { product: 'sindri', version: '27.x', language: null });
+        assert.deepEqual(selectionOf('docs/sindri/index.md', site), { product: 'sindri', version: '27.x', language: null });
     });
 
     it('gives a page outside any product the first product and its newest version', () => {
-        assert.deepEqual(selectionOf('index.md', site), { product: 'valkyrja', version: '27.x', language: null });
-        assert.deepEqual(selectionOf('missing/26.x/php/index.md', site), { product: 'valkyrja', version: '27.x', language: null });
+        assert.deepEqual(selectionOf('docs/index.md', site), { product: 'valkyrja', version: '27.x', language: null });
+        assert.deepEqual(selectionOf('docs/missing/26.x/php/index.md', site), { product: 'valkyrja', version: '27.x', language: null });
     });
 });
 
 describe('switchTarget', () => {
     it('opens the version landing page when no language is chosen', () => {
-        assert.equal(switchTarget('valkyrja/index.md', { product: 'valkyrja', version: '26.x', language: null }, site), '/valkyrja/26.x/');
+        assert.equal(switchTarget('docs/valkyrja/index.md', { product: 'valkyrja', version: '26.x', language: null }, site), '/docs/valkyrja/26.x/');
     });
 
     it('opens the version landing page when the version does not hold the language', () => {
-        assert.equal(switchTarget('valkyrja/26.x/go/index.md', { product: 'valkyrja', version: '27.x', language: 'go' }, site), '/valkyrja/27.x/');
+        assert.equal(switchTarget('docs/valkyrja/26.x/go/index.md', { product: 'valkyrja', version: '27.x', language: 'go' }, site), '/docs/valkyrja/27.x/');
     });
 
     it('stays on the same page when the target holds it', () => {
         assert.equal(
-            switchTarget('valkyrja/26.x/php/http/index.md', { product: 'valkyrja', version: '27.x', language: 'php' }, site),
-            '/valkyrja/27.x/php/http/',
+            switchTarget('docs/valkyrja/26.x/php/http/index.md', { product: 'valkyrja', version: '27.x', language: 'php' }, site),
+            '/docs/valkyrja/27.x/php/http/',
         );
     });
 
     it('opens the language index when the target does not hold the page', () => {
         assert.equal(
-            switchTarget('valkyrja/26.x/php/http/index.md', { product: 'valkyrja', version: '26.x', language: 'go' }, site),
-            '/valkyrja/26.x/go/',
+            switchTarget('docs/valkyrja/26.x/php/http/index.md', { product: 'valkyrja', version: '26.x', language: 'go' }, site),
+            '/docs/valkyrja/26.x/go/',
         );
     });
 
     it('opens the language index from a page outside any language', () => {
-        assert.equal(switchTarget('valkyrja/26.x/index.md', { product: 'valkyrja', version: '26.x', language: 'php' }, site), '/valkyrja/26.x/php/');
+        assert.equal(switchTarget('docs/valkyrja/26.x/index.md', { product: 'valkyrja', version: '26.x', language: 'php' }, site), '/docs/valkyrja/26.x/php/');
     });
 
     it('opens the newest version of a product that does not hold the current one', () => {
         assert.equal(
-            switchTarget('valkyrja/26.x/php/getting-started.md', { product: 'sindri', version: '26.x', language: 'php' }, site),
-            '/sindri/27.x/php/getting-started',
+            switchTarget('docs/valkyrja/26.x/php/getting-started.md', { product: 'sindri', version: '26.x', language: 'php' }, site),
+            '/docs/sindri/27.x/php/getting-started',
         );
     });
 });

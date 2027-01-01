@@ -1,12 +1,12 @@
 /*
- * This file is part of the Valkyrja Docs package.
+ * This file is part of the Valkyrja Site package.
  *
  * Copyright (c) 2016-present Melech Mizrachi
  *
  * Released under the MIT License. See LICENSE.md for details.
  */
 
-import { type ProductData, type SiteData, urlFor } from '../../../scripts/lib/site.ts';
+import { DOCS_DIRECTORY, type ProductData, type SiteData, urlFor } from '../../../scripts/lib/site.ts';
 
 export type Selection = {
     product: string;
@@ -16,6 +16,15 @@ export type Selection = {
 };
 
 /**
+ * Return whether a page belongs to the documentation.
+ *
+ * @param relativePath The page's source file, relative to the site root.
+ */
+export function isDocumentation(relativePath: string): boolean {
+    return relativePath.startsWith(`${DOCS_DIRECTORY}/`);
+}
+
+/**
  * Return the product with an id, or the first product when the site holds none with that id.
  */
 export function productOf(id: string, site: SiteData): ProductData {
@@ -23,7 +32,7 @@ export function productOf(id: string, site: SiteData): ProductData {
 }
 
 /**
- * Return the product, the version and the language of a page.
+ * Return the product, the version and the language of a documentation page.
  *
  * A page outside any product belongs to the first product, and a page outside any version
  * belongs to its product's newest version.
@@ -31,7 +40,7 @@ export function productOf(id: string, site: SiteData): ProductData {
  * @param relativePath The page's source file, relative to the site root.
  */
 export function selectionOf(relativePath: string, site: SiteData): Selection {
-    const [id, version, language] = relativePath.split('/') as [string, string, string];
+    const [, id, version, language] = relativePath.split('/') as [string, string, string, string];
     const product = productOf(id, site);
     const known = product.id === id && product.versions.includes(version);
 
@@ -57,11 +66,11 @@ export function switchTarget(relativePath: string, target: Selection, site: Site
     const { language } = target;
 
     if (language === null || !product.matrix[version]!.includes(language)) {
-        return `/${product.id}/${version}/`;
+        return `/${DOCS_DIRECTORY}/${product.id}/${version}/`;
     }
 
-    const directory = `${product.id}/${version}/${language}`;
-    const candidate = `${directory}/${relativePath.split('/').slice(3).join('/')}`;
+    const directory = `${DOCS_DIRECTORY}/${product.id}/${version}/${language}`;
+    const candidate = `${directory}/${relativePath.split('/').slice(4).join('/')}`;
 
     return site.pages[candidate] === undefined ? `/${directory}/` : `/${urlFor(candidate)}`;
 }

@@ -1,5 +1,5 @@
 {
-    "name": "@valkyrjaio/docs",
+    "name": "@valkyrjaio/site",
     "private": true,
     "type": "module",
     "engines": {

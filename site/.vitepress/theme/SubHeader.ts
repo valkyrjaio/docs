@@ -1,5 +1,5 @@
 /*
- * This file is part of the Valkyrja Docs package.
+ * This file is part of the Valkyrja Site package.
  *
  * Copyright (c) 2016-present Melech Mizrachi
  *
@@ -11,14 +11,14 @@ import { computed, defineComponent, h } from 'vue';
 
 import { languagesOf, type SiteData } from '../../../scripts/lib/site.ts';
 import json from '../generated/site.json' with { type: 'json' };
-import { productOf, type Selection, selectionOf, switchTarget } from './switch.ts';
+import { isDocumentation, productOf, type Selection, selectionOf, switchTarget } from './switch.ts';
 
 const site = json as SiteData;
 
 type Option = { id: string; label: string };
 
 /**
- * The bar below the header: the product, version and language menus, and the page's source on GitHub.
+ * The bar below the header of a documentation page: the product, version and language menus, and the page's source on GitHub.
  */
 export default defineComponent({
     name: 'SubHeader',
@@ -44,7 +44,7 @@ export default defineComponent({
         };
 
         return () => {
-            if (frontmatter.value.layout === 'home') {
+            if (frontmatter.value.layout === 'home' || !isDocumentation(page.value.relativePath)) {
                 return null;
             }
 
