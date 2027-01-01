@@ -1,5 +1,5 @@
 /*
- * This file is part of the Valkyrja Docs package.
+ * This file is part of the Valkyrja Site package.
  *
  * Copyright (c) 2016-present Melech Mizrachi
  *
@@ -77,7 +77,7 @@ export function safeHtml(content: string): string {
 }
 
 /**
- * Set up a Markdown renderer for pages that come from the ports.
+ * Set up the Markdown renderer for every page of the site.
  *
  * Every raw HTML block and inline tag goes through safeHtml, and the rendered page is wrapped
  * in a v-pre element, so Vue does not read template syntax such as {{ name }} in the prose.

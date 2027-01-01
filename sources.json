@@ -21,7 +21,5 @@
       ]
     }
   ],
-  "redirects": {
-    "26.x": "valkyrja/26.x"
-  }
+  "redirects": {}
 }

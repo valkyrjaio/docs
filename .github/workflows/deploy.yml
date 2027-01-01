@@ -82,7 +82,7 @@ jobs:
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      # The base path is empty on a custom domain, and `/docs` on the default Pages host.
+      # The base path is empty on a custom domain, and the repository's name on the default Pages host.
       - name: Build the site
         env:
           DOCS_BASE: ${{ steps.pages.outputs.base_path }}/
