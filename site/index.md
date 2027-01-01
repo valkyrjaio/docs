@@ -81,7 +81,9 @@ public final class HelloController {
     public static ResponseContract hello(
             ContainerContract container, RouteContract route) {
         return new TextResponse(
-                "Hello from Valkyrja!", StatusCode.OK, new HeaderCollection());
+                "Hello from Valkyrja!",
+                StatusCode.OK,
+                new HeaderCollection());
     }
 }
 ```
@@ -97,6 +99,55 @@ export class HelloController {
         return new TextResponse('Hello from Valkyrja!');
     }
 }
+```
+
+```go [Go]
+// Preview: coming with version 27
+type HelloProvider struct{}
+
+func (p *HelloProvider) GetRoutes() []contract.RouteContract {
+	return []contract.RouteContract{
+		&data.Route{
+			Path:    "/hello",
+			Name:    "hello",
+			Handler: p.Hello,
+		},
+	}
+}
+
+func (p *HelloProvider) Hello(
+	c ctnContract.ContainerContract,
+	route contract.RouteContract,
+) (msgContract.ResponseContract, error) {
+	return response.NewTextResponse(
+		"Hello from Valkyrja!",
+		constant.StatusCodeOK,
+		header.NewHeaderCollection(),
+	), nil
+}
+```
+
+```python [Python]
+# Preview: coming with version 27
+class HelloProvider(HttpRouteProviderContract):
+    def get_controller_classes(self) -> list[type]:
+        return []
+
+    def get_routes(self) -> list[RouteContract]:
+        return [
+            Route(
+                path='/hello',
+                name='hello',
+                handler=HelloProvider.hello,
+            ),
+        ]
+
+    @staticmethod
+    def hello(
+        container: ContainerContract,
+        route: RouteContract,
+    ) -> ResponseContract:
+        return TextResponse('Hello from Valkyrja!')
 ```
 
 :::
