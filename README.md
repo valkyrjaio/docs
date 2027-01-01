@@ -14,10 +14,11 @@ holds only Markdown and the HTML on the allowlist in
 `site/.vitepress/theme/html.ts`.
 
 A page that introduces a product uses the `LandingPage` layout, as
-`site/valkyrja.md` does. Write its words in the frontmatter, and its install
-commands in the Markdown. `site/.vitepress/theme/LandingPage.ts` lists the
-fields, and every one of them is required except the `text` of a
-section and the `primary` of an action.
+`site/valkyrja.md` does. The home page, `site/index.md`, uses the `HomePage`
+layout. Write the words of such a page in its frontmatter, and its code
+examples in its Markdown. The layout in `site/.vitepress/theme/` lists the fields, and
+`blocks.ts` beside it lists the fields that the layouts share. Every field is
+required except the `text` of a section and the `primary` of an action.
 
 This repository holds no documentation. Each product keeps the documentation of
 each language port as Markdown beside its code. This repository collects that
