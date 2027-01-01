@@ -27,12 +27,12 @@ sections:
             text: Every port follows one definition. The container and the events have the same names and the same shape.
 start:
     title: Start your first application
-    text: Choose your language, and follow its steps to install Valkyrja and begin.
+    text: Choose your language to see how to install Valkyrja.
     languages:
         - { label: PHP, link: /docs/valkyrja/26.x/php/getting-started }
         - { label: Java, link: 'https://github.com/valkyrjaio/valkyrja-java#installation' }
         - { label: TypeScript, link: 'https://github.com/valkyrjaio/valkyrja-ts#installation' }
-        - { label: Go, link: 'https://github.com/valkyrjaio/valkyrja-go#installation' }
+        - { label: Go, link: 'https://github.com/valkyrjaio/valkyrja-go#add-to-an-existing-project' }
 cards:
     title: Explore
     items:
