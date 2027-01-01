@@ -20,10 +20,11 @@ const site: SiteData = {
             label: 'Valkyrja',
             description: '',
             components: [{ id: 'http', label: 'HTTP', description: 'Routes.' }],
+            notes: { '26.x': 'Supported in PHP.' },
             versions: ['27.x', '26.x'],
             matrix: { '26.x': ['php', 'go'], '27.x': ['php'] },
         },
-        { id: 'sindri', label: 'Sindri', description: '', components: [], versions: ['27.x'], matrix: { '27.x': ['php'] } },
+        { id: 'sindri', label: 'Sindri', description: '', components: [], notes: {}, versions: ['27.x'], matrix: { '27.x': ['php'] } },
     ],
     languages: [
         { id: 'php', label: 'PHP' },
@@ -129,6 +130,7 @@ describe('entryOf', () => {
             title: 'Valkyrja',
             version: '26.x',
             text: '',
+            note: 'Supported in PHP.',
             sections: [
                 {
                     title: 'Choose a language',
@@ -148,5 +150,10 @@ describe('entryOf', () => {
 
     it('shows the newest version on the page of a product', () => {
         assert.equal(entryOf('docs/valkyrja/index.md', site).version, '27.x');
+    });
+
+    it('shows a note only for the version that it belongs to', () => {
+        assert.equal(entryOf('docs/valkyrja/26.x/index.md', site).note, 'Supported in PHP.');
+        assert.equal(entryOf('docs/valkyrja/index.md', site).note, undefined);
     });
 });

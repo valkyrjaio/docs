@@ -9,7 +9,6 @@ hero:
     actions:
         - { text: Read the docs, link: /docs/, primary: true }
         - { text: Meet Valkyrja, link: /valkyrja }
-    note: Version 26 is supported in PHP. Java, TypeScript and Go are previews, and the documentation of each one lists its components.
 sections:
     - title: Why Valkyrja
       items:

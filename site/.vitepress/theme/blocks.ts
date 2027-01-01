@@ -9,7 +9,7 @@
 import { withBase } from 'vitepress';
 import { h, type VNode } from 'vue';
 
-export type Hero = { title: string; text: string; note: string; actions: { text: string; link: string; primary?: boolean }[] };
+export type Hero = { title: string; text: string; note?: string; actions: { text: string; link: string; primary?: boolean }[] };
 export type Section = { title: string; text?: string; items: { title: string; text: string }[] };
 
 /**
@@ -31,7 +31,7 @@ export function headline({ title, text, actions, note }: Hero): VNode[] {
             { class: 'hero-actions' },
             actions.map((action) => h('a', { key: action.text, class: ['action', { primary: action.primary }], href: withBase(action.link) }, action.text)),
         ),
-        h('p', { class: 'hero-note' }, note),
+        ...(note === undefined ? [] : [h('p', { class: 'hero-note' }, note)]),
     ];
 }
 

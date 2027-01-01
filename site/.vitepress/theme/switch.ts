@@ -82,6 +82,7 @@ export type Entry = {
     title: string;
     version?: string;
     text: string;
+    note?: string | undefined;
     sections: EntrySection[];
     components: ReturnType<typeof componentLinks>;
     versions: ReturnType<typeof versionLinks>;
@@ -113,6 +114,7 @@ export function entryOf(relativePath: string, site: SiteData): Entry {
         title: product.label,
         version,
         text: product.description,
+        note: product.notes[version],
         sections: [{ title: 'Choose a language', languages: languageLinks(product, site, version) }],
         components: componentLinks(product, site, version),
         versions: versionLinks(product, version),
