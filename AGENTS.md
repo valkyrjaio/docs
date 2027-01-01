@@ -1,7 +1,7 @@
 # AGENTS.md
 
-**valkyrja `docs`** — the documentation site for Valkyrja. The site builds
-from the Markdown in each language port. `README.md` tells how.
+**valkyrja `site`** — the Valkyrja website. Its documentation, under `/docs`,
+builds from the Markdown in each language port. `README.md` tells how.
 
 This is **not** a framework code repo, so only part of the canonical guide
 applies.
@@ -31,7 +31,9 @@ It governs the parts that **do** apply here:
 ## Where a fix goes
 
 **Fix a documentation page in the port that holds it, never here.** This repo
-holds no page. A page here is overwritten on the next build.
+holds no documentation page. The next build overwrites a page in `site/docs/`.
+
+Fix any other page in `site/`.
 
 Fix the build here: how the site collects the pages, how it rewrites links,
 how it builds the sidebar, and how it looks.
@@ -45,8 +47,8 @@ message check. `deploy.yml` builds and publishes the site.
 
 ## Roots
 
-Most relevant here: `[Site]`, `[Gather]`, `[Sidebar]`, `[Link]`, `[Theme]`,
-`[Workflow]`, `[GitHub]`, and `[Dependency]`.
+Most relevant here: `[Docs]`, `[Home]`, `[Gather]`, `[Sidebar]`, `[Link]`,
+`[Theme]`, `[Workflow]`, `[GitHub]`, and `[Dependency]`.
 
-**`[Docs]` is not a root in this repo.** A root is never the repo's own
-identity. Name the part of the build instead.
+**`[Site]` is not a root in this repo.** A root is never the repo's own
+identity. Name the part of the site instead.

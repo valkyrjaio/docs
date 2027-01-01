@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# This file is part of the Valkyrja Docs package.
+# This file is part of the Valkyrja Site package.
 #
 # Copyright (c) 2016-present Melech Mizrachi
 #
@@ -25,7 +25,7 @@
 # result of the deploy, so each call that can fail reports the failure and the script exits 0.
 set -e
 
-TAG='<!-- workflow-id: docs-deploy -->'
+TAG='<!-- workflow-id: site-deploy -->'
 
 PR_NUMBER=$(gh api "repos/$GH_REPO/commits/$COMMIT_SHA/pulls" \
   --jq '[.[] | select(.merged_at != null)][0].number // empty' 2>/dev/null) || {
@@ -46,7 +46,7 @@ case "$STATE" in
   *) RESULT="Ended as $STATE" ;;
 esac
 
-BODY="### Docs deploy
+BODY="### Site deploy
 
 | Run | Result |
 | --- | ------ |

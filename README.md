@@ -2,15 +2,21 @@
     <img src="https://raw.githubusercontent.com/valkyrjaio/art/refs/heads/26.x/long-banner/orange/default.png" width="100%">
 </a></p>
 
-# Valkyrja Docs
+# Valkyrja Site
 
-The documentation site for the [Valkyrja][valkyrja url] products, at
-<https://docs.valkyrja.io>.
+The [Valkyrja][valkyrja url] website, with the documentation of each Valkyrja
+product at <https://valkyrja.io/docs>.
+
+A page written by hand goes in `site/`, for example `site/index.md`. The build
+owns `site/docs/`, and git ignores that directory. The renderer sanitizes the
+HTML of every page and shows Vue syntax as text, so a page written by hand
+holds only Markdown and the HTML on the allowlist in
+`site/.vitepress/theme/html.ts`.
 
 This repository holds no documentation. Each product keeps the documentation of
 each language port as Markdown beside its code. This repository collects that
-Markdown from every supported version of every port, and builds one site from
-it with [VitePress][vitepress url].
+Markdown from every supported version of every port, and builds the site with
+[VitePress][vitepress url].
 
 ## How the site is built
 
@@ -20,7 +26,7 @@ it with [VitePress][vitepress url].
    whose major version matches the `SUPPORTED_VERSIONS` variable, the same
    pattern that the release sweep uses.
 3. The script checks out only the Markdown files of each branch, and writes
-   each page to `site/<product>/<version>/<language>/`.
+   each page to `site/docs/<product>/<version>/<language>/`.
 4. VitePress builds `site/` into static HTML, and the `Deploy` workflow
    publishes it to GitHub Pages. The custom domain comes from the repository's
    Pages settings, not from a file in this repository.
@@ -36,12 +42,12 @@ replaced deploy posts no comment.
 
 ## How a port's documentation becomes a page
 
-| In the port                         | On the site                                       |
-| ----------------------------------- | ------------------------------------------------- |
-| `<root>/README.md` (the docs index) | `/<product>/<version>/<language>/`                |
-| `<root>/GETTING_STARTED.md`         | `/<product>/<version>/<language>/getting-started` |
-| `<root>/Http/README.md`             | `/<product>/<version>/<language>/http/`           |
-| `<root>/Type/Ulid/README.md`        | `/<product>/<version>/<language>/type/ulid/`      |
+| In the port                         | On the site                                            |
+| ----------------------------------- | ------------------------------------------------------ |
+| `<root>/README.md` (the docs index) | `/docs/<product>/<version>/<language>/`                |
+| `<root>/GETTING_STARTED.md`         | `/docs/<product>/<version>/<language>/getting-started` |
+| `<root>/Http/README.md`             | `/docs/<product>/<version>/<language>/http/`           |
+| `<root>/Type/Ulid/README.md`        | `/docs/<product>/<version>/<language>/type/ulid/`      |
 
 - **The docs index sets the sidebar.** Each heading in the index starts a
   sidebar group. Each list item that links to a docs page, or to a directory
@@ -105,8 +111,8 @@ Add the product to `products` in `sources.json`:
 ```
 
 The product menu lists a product only when one of its supported versions holds
-documentation. The home page shows a card for each of those products. Its
-buttons open the first one.
+documentation. The home page of the documentation shows a card for each of
+those products. Its buttons open the first one.
 
 ## Move the documentation of a port
 
@@ -125,7 +131,7 @@ version in the new place. The versions below it keep the first source:
 Add the old directory and the new one to `redirects` in `sources.json`:
 
 ```json
-{ "26.x": "valkyrja/26.x" }
+{ "docs/orm/26.x": "docs/valkyrja/26.x" }
 ```
 
 The build then writes a page at the old address of every page in the new

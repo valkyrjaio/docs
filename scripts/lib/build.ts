@@ -1,5 +1,5 @@
 /*
- * This file is part of the Valkyrja Docs package.
+ * This file is part of the Valkyrja Site package.
  *
  * Copyright (c) 2016-present Melech Mizrachi
  *
@@ -13,7 +13,7 @@ import { dirname, join, posix, relative, sep } from 'node:path';
 import { rewriteLinks } from './links.ts';
 import { isDocPage, siteFileFor, titleOf } from './pages.ts';
 import { escapeSidebar, type Page, type SidebarGroup, sidebarFromIndex, sidebarFromPages } from './sidebar.ts';
-import { languagesOf, type ProductData, type SiteData, urlFor } from './site.ts';
+import { DOCS_DIRECTORY, languagesOf, type ProductData, type SiteData, urlFor } from './site.ts';
 import { supportedBranches } from './versions.ts';
 
 export type Source = {
@@ -34,7 +34,7 @@ export type Product = {
     id: string;
     /** The name the site shows, for example `Valkyrja`. */
     label: string;
-    /** One sentence for the home page. */
+    /** One sentence for the home page of the documentation. */
     description: string;
     sources: Source[];
 };
@@ -150,7 +150,7 @@ function buildSource(options: BuildOptions, product: Product, source: Source, la
         return false;
     }
 
-    const directory = posix.join(product.id, branch, source.language);
+    const directory = posix.join(DOCS_DIRECTORY, product.id, branch, source.language);
     const base = `/${directory}/`;
     const repoUrl = `https://github.com/${options.sources.owner}/${source.repo}`;
     const urls = new Map(files.map((file) => [file, base + urlFor(siteFileFor(file))]));
@@ -227,7 +227,7 @@ function buildProduct(options: BuildOptions, product: Product, data: SiteData): 
     };
 }
 
-/** The home page picks a product. Its buttons open the first product, the framework itself. */
+/** The home page of the documentation picks a product. Its buttons open the first product, the framework itself. */
 function homePage(data: SiteData): string {
     const main = data.products[0]!;
     const latest = main.versions[0]!;
@@ -246,13 +246,13 @@ function homePage(data: SiteData): string {
         ...languagesOf(main, latest, data).flatMap((language, position) => [
             `    - theme: ${position === 0 ? 'brand' : 'alt'}`,
             `      text: ${language.label}`,
-            `      link: /${main.id}/${latest}/${language.id}/`,
+            `      link: /${DOCS_DIRECTORY}/${main.id}/${latest}/${language.id}/`,
         ]),
         'features:',
         ...data.products.flatMap((product) => [
             `  - title: ${JSON.stringify(product.label)}`,
             `    details: ${JSON.stringify(product.description)}`,
-            `    link: /${product.id}/`,
+            `    link: /${DOCS_DIRECTORY}/${product.id}/`,
             '    linkText: Choose a version',
         ]),
         '---',
@@ -261,7 +261,7 @@ function homePage(data: SiteData): string {
 }
 
 function languageList(product: ProductData, version: string, data: SiteData): string[] {
-    return languagesOf(product, version, data).map((language) => `- [${language.label}](/${product.id}/${version}/${language.id}/)`);
+    return languagesOf(product, version, data).map((language) => `- [${language.label}](/${DOCS_DIRECTORY}/${product.id}/${version}/${language.id}/)`);
 }
 
 function productPage(product: ProductData, data: SiteData): string {
@@ -277,9 +277,9 @@ function versionPage(product: ProductData, version: string, data: SiteData): str
 /**
  * Check out the docs of every supported version of every product, and write them as site pages.
  *
- * Writes one directory per product into the site directory, the home page, and the site data
- * that the VitePress config reads. A product that holds no documentation is left out. Throws
- * when no product holds any.
+ * Writes the documentation directory of the site, with a home page and one directory per product,
+ * and the site data that the VitePress config reads. Leaves every other page of the site alone.
+ * A product that holds no documentation is left out. Throws when no product holds any.
  */
 export function build(options: BuildOptions): SiteData {
     const data: SiteData = {
@@ -290,14 +290,10 @@ export function build(options: BuildOptions): SiteData {
         redirects: options.sources.redirects,
     };
 
-    mkdirSync(options.siteDir, { recursive: true });
+    const docsDir = join(options.siteDir, DOCS_DIRECTORY);
 
-    // Every other entry is a page from an earlier build, which would stay on the site.
-    for (const entry of readdirSync(options.siteDir)) {
-        if (entry !== '.vitepress' && entry !== 'public') {
-            rmSync(join(options.siteDir, entry), { recursive: true, force: true });
-        }
-    }
+    // A page from an earlier build would stay on the site.
+    rmSync(docsDir, { recursive: true, force: true });
 
     data.products = options.sources.products
         .map((product) => buildProduct(options, product, data))
@@ -308,14 +304,14 @@ export function build(options: BuildOptions): SiteData {
     }
 
     for (const product of data.products) {
-        writePage(join(options.siteDir, product.id, 'index.md'), productPage(product, data));
+        writePage(join(docsDir, product.id, 'index.md'), productPage(product, data));
 
         for (const version of product.versions) {
-            writePage(join(options.siteDir, product.id, version, 'index.md'), versionPage(product, version, data));
+            writePage(join(docsDir, product.id, version, 'index.md'), versionPage(product, version, data));
         }
     }
 
-    writePage(join(options.siteDir, 'index.md'), homePage(data));
+    writePage(join(docsDir, 'index.md'), homePage(data));
     writePage(join(options.siteDir, '.vitepress', 'generated', 'site.json'), JSON.stringify(data, null, 4));
 
     return data;

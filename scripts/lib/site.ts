@@ -1,5 +1,5 @@
 /*
- * This file is part of the Valkyrja Docs package.
+ * This file is part of the Valkyrja Site package.
  *
  * Copyright (c) 2016-present Melech Mizrachi
  *
@@ -7,6 +7,9 @@
  */
 
 import type { SidebarGroup } from './sidebar.ts';
+
+/** The directory of the site that holds the documentation. Each build replaces it. */
+export const DOCS_DIRECTORY = 'docs';
 
 export type ProductData = {
     /** The URL segment, for example `valkyrja`. */

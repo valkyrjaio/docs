@@ -1,5 +1,5 @@
 /*
- * This file is part of the Valkyrja Docs package.
+ * This file is part of the Valkyrja Site package.
  *
  * Copyright (c) 2016-present Melech Mizrachi
  *
@@ -12,17 +12,18 @@ import { dirname, join } from 'node:path';
 import { defineConfig } from 'vitepress';
 
 import { redirectPages } from '../../scripts/lib/redirects.ts';
-import { setEditLink, type SiteData } from '../../scripts/lib/site.ts';
+import { DOCS_DIRECTORY, setEditLink, type SiteData } from '../../scripts/lib/site.ts';
 import { configureMarkdown } from './theme/html.ts';
 import { style } from './theme/style.ts';
 
 const data = JSON.parse(readFileSync(new URL('./generated/site.json', import.meta.url), 'utf8')) as SiteData;
+const base = process.env.DOCS_BASE ?? '/';
 const logo = 'https://raw.githubusercontent.com/valkyrjaio/art/26.x/thumbnail-logo/orange/default.png';
 
 export default defineConfig({
     title: 'Valkyrja',
     description: 'Documentation for the Valkyrja framework.',
-    base: process.env.DOCS_BASE ?? '/',
+    base,
     cleanUrls: true,
     lastUpdated: false,
     // The theme's style gives this element the height of the bars that cover the top of the page.
@@ -45,6 +46,8 @@ export default defineConfig({
     },
     themeConfig: {
         logo,
+        // VitePress uses this link as it is, without the base path.
+        logoLink: `${base}${DOCS_DIRECTORY}/`,
         siteTitle: 'Valkyrja',
         sidebar: data.sidebars,
         search: { provider: 'local' },
