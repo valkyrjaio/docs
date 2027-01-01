@@ -11,6 +11,7 @@ import DefaultTheme from 'vitepress/theme';
 import { h, onMounted } from 'vue';
 
 import DocumentationPage from './DocumentationPage.ts';
+import HomePage from './HomePage.ts';
 import LandingPage from './LandingPage.ts';
 import { highlightDefault } from './outline.ts';
 import SubHeader from './SubHeader.ts';
@@ -49,6 +50,7 @@ export default {
     enhanceApp({ app }) {
         // A page names one of these components as the layout in its frontmatter.
         app.component('DocumentationPage', DocumentationPage);
+        app.component('HomePage', HomePage);
         app.component('LandingPage', LandingPage);
     },
     setup: () => onMounted(watchOutline),

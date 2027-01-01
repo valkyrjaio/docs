@@ -144,7 +144,8 @@ export const pagesStyle = `
     margin-top: 32px;
 }
 
-.landing .feature p {
+.landing .feature p,
+.landing .card p {
     margin-top: 8px;
     color: var(--vp-c-text-2);
     font-size: 15px;
@@ -168,6 +169,41 @@ export const pagesStyle = `
 .landing a:focus-visible {
     outline: 2px solid var(--vp-c-brand-1);
     outline-offset: 3px;
+}
+
+.landing .command {
+    margin-top: 24px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    padding: 18px 24px;
+    overflow-x: auto;
+    background: var(--vp-code-block-bg);
+    font-family: var(--vp-font-family-mono);
+    font-size: 15px;
+}
+
+.landing .text-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--vp-c-brand-1);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.landing .text-link:hover {
+    text-decoration: underline;
+}
+
+.landing .cards {
+    gap: 20px;
+}
+
+.landing .card-link {
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--vp-c-brand-1);
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .landing .language-cards {
@@ -263,6 +299,7 @@ export const pagesStyle = `
     }
 }
 
+/* A line of the code example is cut off when two columns share a narrower page. */
 @media (min-width: 1152px) {
     .landing .landing-hero.two-columns {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
