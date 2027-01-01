@@ -107,6 +107,7 @@ Add the product to `products` in `sources.json`:
     "label": "Sindri",
     "description": "The build tool that generates the cache.",
     "components": [],
+    "notes": {},
     "sources": [
         {
             "language": "php",
@@ -130,6 +131,14 @@ a component that no version documents:
 
 ```json
 { "id": "http", "label": "HTTP", "description": "Routes, requests, and responses." }
+```
+
+`notes` holds what a reader must know about one version, keyed by version. The
+page of that version shows the note, and so does the page of the product while
+that version is the newest:
+
+```json
+{ "26.x": "Version 26 is supported in PHP." }
 ```
 
 ## Move the documentation of a port

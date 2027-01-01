@@ -37,6 +37,9 @@
         { "id": "jwt", "label": "JWT", "description": "JSON Web Tokens, encoded and decoded." },
         { "id": "throwable", "label": "Throwable", "description": "The base errors of the framework, each with a trace code." }
       ],
+      "notes": {
+        "26.x": "Version 26 is supported in PHP. Java, TypeScript and Go are previews, and the documentation of each one lists its components."
+      },
       "sources": [
         { "language": "php", "repo": "valkyrja-php", "root": "src/Valkyrja", "index": "README.md" },
         { "language": "java", "repo": "valkyrja-java", "root": "src/main/java/io/valkyrja", "index": "README.md" },

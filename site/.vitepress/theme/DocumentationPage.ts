@@ -25,11 +25,12 @@ export default defineComponent({
         const { page } = useData();
 
         return () => {
-            const { title, version, text, sections, components, versions } = entryOf(page.value.relativePath, site);
+            const { title, version, text, note, sections, components, versions } = entryOf(page.value.relativePath, site);
 
             return h('main', { class: 'landing docs-page' }, [
                 h('h1', [title, version && [' ', h('span', { class: 'version' }, version)]]),
                 h('p', { class: 'hero-text' }, text),
+                note && h('p', { class: 'hero-note' }, note),
                 ...sections.map((section) =>
                     h('section', { key: section.title }, [
                         h('h2', section.link ? h('a', { href: withBase(section.link) }, section.title) : section.title),

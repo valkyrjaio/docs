@@ -26,6 +26,8 @@ export type ProductData = {
     label: string;
     description: string;
     components: ComponentData[];
+    /** What a reader must know about a version, keyed by version. */
+    notes: Record<string, string>;
     /** Every version that holds documentation, newest first. */
     versions: string[];
     /** The languages that hold documentation, keyed by version. */
