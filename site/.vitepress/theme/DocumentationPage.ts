@@ -48,8 +48,10 @@ export default defineComponent({
                 h('section', [h('h2', 'Choose a language'), languageCards(languageLinks(product, site, version))]),
                 h(
                     'ul',
-                    { class: 'versions' },
-                    versionLinks(product).map(({ label, link }) => h('li', { key: link }, h('a', { href: withBase(link) }, label))),
+                    { class: 'versions', 'aria-label': 'Versions' },
+                    versionLinks(product).map(({ label, link }) =>
+                        h('li', { key: link }, h('a', { href: withBase(link), 'aria-current': label === version ? 'page' : undefined }, label)),
+                    ),
                 ),
             ]);
         };
