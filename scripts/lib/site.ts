@@ -11,12 +11,21 @@ import type { SidebarGroup } from './sidebar.ts';
 /** The directory of the site that holds the documentation. Each build replaces it. */
 export const DOCS_DIRECTORY = 'docs';
 
+export type ComponentData = {
+    /** The URL segment, which is the directory of the component's page, for example `http`. */
+    id: string;
+    /** The name the site shows. */
+    label: string;
+    description: string;
+};
+
 export type ProductData = {
     /** The URL segment, for example `valkyrja`. */
     id: string;
     /** The name the site shows. */
     label: string;
     description: string;
+    components: ComponentData[];
     /** Every version that holds documentation, newest first. */
     versions: string[];
     /** The languages that hold documentation, keyed by version. */
@@ -53,6 +62,20 @@ export function languageLinks(product: ProductData, site: SiteData, version: str
         label,
         link: `/${DOCS_DIRECTORY}/${product.id}/${version}/${id}/`,
     }));
+}
+
+/**
+ * Return the components that a version of a product documents, each with the address of its page in every language.
+ */
+export function componentLinks(product: ProductData, site: SiteData, version: string): (ComponentData & { languages: { label: string; link: string }[] })[] {
+    return product.components
+        .map((component) => ({
+            ...component,
+            languages: languageLinks(product, site, version)
+                .map(({ label, link }) => ({ label, link: `${link}${component.id}/` }))
+                .filter(({ link }) => `${link.slice(1)}index.md` in site.pages),
+        }))
+        .filter(({ languages }) => languages.length > 0);
 }
 
 /**

@@ -6,7 +6,7 @@
  * Released under the MIT License. See LICENSE.md for details.
  */
 
-import { DOCS_DIRECTORY, languageLinks, type ProductData, type SiteData, urlFor, versionLinks } from '../../../scripts/lib/site.ts';
+import { componentLinks, DOCS_DIRECTORY, languageLinks, type ProductData, type SiteData, urlFor, versionLinks } from '../../../scripts/lib/site.ts';
 
 export type Selection = {
     product: string;
@@ -78,7 +78,14 @@ export function switchTarget(relativePath: string, target: Selection, site: Site
 type EntrySection = { title: string; link?: string; text?: string; languages: ReturnType<typeof languageLinks> };
 
 /** What a page that opens documentation shows. */
-export type Entry = { title: string; version?: string; text: string; sections: EntrySection[]; versions: ReturnType<typeof versionLinks> };
+export type Entry = {
+    title: string;
+    version?: string;
+    text: string;
+    sections: EntrySection[];
+    components: ReturnType<typeof componentLinks>;
+    versions: ReturnType<typeof versionLinks>;
+};
 
 /**
  * Return what a page that opens documentation shows: every product, or one version of one product.
@@ -94,6 +101,7 @@ export function entryOf(relativePath: string, site: SiteData): Entry {
                 text: product.description,
                 languages: languageLinks(product, site),
             })),
+            components: [],
             versions: [],
         };
     }
@@ -106,6 +114,7 @@ export function entryOf(relativePath: string, site: SiteData): Entry {
         version,
         text: product.description,
         sections: [{ title: 'Choose a language', languages: languageLinks(product, site, version) }],
+        components: componentLinks(product, site, version),
         versions: versionLinks(product, version),
     };
 }

@@ -213,6 +213,27 @@ export const pagesStyle = `
     color: var(--vp-c-brand-1);
 }
 
+.landing .components:not(:has(.feature)) {
+    display: none;
+}
+
+.landing .component-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 10px;
+}
+
+.landing .component-links a {
+    color: var(--vp-c-brand-1);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.landing .component-links a:hover {
+    text-decoration: underline;
+}
+
 .landing .version {
     margin-left: 4px;
     color: var(--vp-c-text-2);
