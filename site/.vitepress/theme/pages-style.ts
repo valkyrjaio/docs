@@ -122,6 +122,7 @@ export const pagesStyle = `
     border-radius: 12px;
     width: 100%;
     max-width: 480px;
+    height: auto;
 }
 
 .landing section > .landing-code {
@@ -227,6 +228,12 @@ export const pagesStyle = `
     display: none;
 }
 
+.landing .product {
+    display: grid;
+    align-items: center;
+    gap: 32px;
+}
+
 .landing .text-links {
     display: flex;
     flex-wrap: wrap;
@@ -289,6 +296,15 @@ export const pagesStyle = `
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .landing .product {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 48px;
+    }
+
+    .landing .feature-grid.cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .landing .landing-hero {
         padding-top: 96px;
     }
@@ -298,6 +314,11 @@ export const pagesStyle = `
 @media (min-width: 1152px) {
     .landing .landing-hero.two-columns {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+
+    .landing .product {
+        grid-template-columns: 480px minmax(0, 1fr);
+        gap: 72px;
     }
 }
 `;

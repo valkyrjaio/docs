@@ -9,7 +9,7 @@ hero:
     actions:
         - { text: Read the docs, link: '#documentation', primary: true }
         - { text: View on GitHub, link: 'https://github.com/valkyrjaio' }
-    image: https://raw.githubusercontent.com/valkyrjaio/art/26.x/full-logo/orange/default.png
+    image: { src: https://raw.githubusercontent.com/valkyrjaio/art/26.x/full-logo/orange/default.png, width: 1856, height: 1082 }
     note: Version 26 is supported in PHP. Java, TypeScript and Go are previews.
 sections:
     - title: What version 26 includes for PHP
