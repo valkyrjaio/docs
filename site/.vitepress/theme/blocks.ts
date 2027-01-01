@@ -33,11 +33,18 @@ function buttons(actions: Action[]): VNode {
 }
 
 /**
+ * Return the artwork of a product. The size keeps its place while it loads, and every artwork of `full-logo` has it.
+ */
+export function artwork(image: string): VNode {
+    return h('img', { class: 'hero-image', src: withBase(image), alt: '', width: 1856, height: 1082 });
+}
+
+/**
  * Return a section that introduces a product beside its artwork.
  */
 export function productSection({ title, text, image, actions }: Product): VNode {
     return h('section', { key: title, class: 'product' }, [
-        h('img', { class: 'hero-image', src: withBase(image), alt: '' }),
+        artwork(image),
         h('div', [...heading(title, text), buttons(actions)]),
     ]);
 }

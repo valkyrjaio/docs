@@ -6,12 +6,12 @@
  * Released under the MIT License. See LICENSE.md for details.
  */
 
-import { Content, useData, withBase } from 'vitepress';
+import { Content, useData } from 'vitepress';
 import { defineComponent, h } from 'vue';
 
 import { languageLinks, type SiteData } from '../../../scripts/lib/site.ts';
 import json from '../generated/site.json' with { type: 'json' };
-import { featureSection, heading, headline, type Hero, type Section } from './blocks.ts';
+import { artwork, featureSection, heading, headline, type Hero, type Section } from './blocks.ts';
 import { languageCards } from './LanguageCards.ts';
 import { productOf } from './switch.ts';
 
@@ -39,7 +39,7 @@ export default defineComponent({
             return h('main', { class: 'landing' }, [
                 h('section', { class: 'landing-hero two-columns' }, [
                     h('div', { class: 'hero-words' }, [h('p', { class: 'eyebrow' }, hero.eyebrow), ...headline(hero)]),
-                    h('img', { class: 'hero-image', src: withBase(hero.image), alt: '' }),
+                    artwork(hero.image),
                 ]),
                 ...sections.map(featureSection),
                 h('section', [...heading(content.title, content.text), h('div', { class: 'landing-code vp-doc' }, h(Content))]),

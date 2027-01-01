@@ -122,6 +122,7 @@ export const pagesStyle = `
     border-radius: 12px;
     width: 100%;
     max-width: 480px;
+    height: auto;
 }
 
 .landing section > .landing-code {
@@ -293,6 +294,11 @@ export const pagesStyle = `
 @media (min-width: 960px) {
     .landing .feature-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .landing .product {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 48px;
     }
 
     .landing .feature-grid.cards {
