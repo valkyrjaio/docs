@@ -11,6 +11,7 @@ import DefaultTheme from 'vitepress/theme';
 import { h, onMounted } from 'vue';
 
 import DocumentationPage from './DocumentationPage.ts';
+import LandingPage from './LandingPage.ts';
 import { highlightDefault } from './outline.ts';
 import SubHeader from './SubHeader.ts';
 
@@ -46,8 +47,9 @@ function watchOutline(): void {
 export default {
     extends: DefaultTheme,
     enhanceApp({ app }) {
-        // A page names this component as the layout in its frontmatter.
+        // A page names one of these components as the layout in its frontmatter.
         app.component('DocumentationPage', DocumentationPage);
+        app.component('LandingPage', LandingPage);
     },
     setup: () => onMounted(watchOutline),
     Layout: () => h(DefaultTheme.Layout, null, { 'nav-bar-content-after': () => h(SubHeader) }),
