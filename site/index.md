@@ -24,13 +24,19 @@ sections:
           - title: Ready for long-running servers
             text: Use FrankenPHP, OpenSwoole or RoadRunner with PHP, and Jetty, Netty or Tomcat with Java.
           - title: Familiar in every language
-            text: Every port follows one definition. The container, the router and the events have the same names and the same shape.
+            text: Every port follows one definition. The container and the events have the same names and the same shape.
+start:
+    title: Start your first application
+    text: This command creates a working PHP application from the starter app, ready for your own routes.
+    command: composer create-project valkyrja/application your-project
+    link: /valkyrja
+    linkText: See every way to install it
 cards:
     title: Explore
     items:
         - { title: Valkyrja, text: The framework. See what it includes and how to install it., link: /valkyrja, linkText: Meet Valkyrja }
-        - { title: Sindri, text: The build tool that generates the cache. Your application needs it only in development., link: 'https://github.com/orgs/valkyrjaio/repositories?q=sindri', linkText: View on GitHub }
-        - { title: Starter app, text: 'A working application in PHP, Java or TypeScript, as a GitHub template.', link: 'https://github.com/orgs/valkyrjaio/repositories?q=starter-app', linkText: View on GitHub }
+        - { title: Sindri, text: The build tool that generates the cache. Your application needs it only in development., link: 'https://github.com/valkyrjaio/sindri-php', linkText: View on GitHub }
+        - { title: Starter app, text: 'A working PHP application to build on, as a GitHub template.', link: 'https://github.com/valkyrjaio/valkyrja-starter-app-php', linkText: View on GitHub }
 ---
 
 ::: code-group
@@ -53,7 +59,9 @@ final class HelloController
 public final class HelloController {
 
     @Route(path = "/hello", name = "hello")
-    @Handler(handlerClass = HelloController.class, handlerMethod = "hello")
+    @Handler(
+            handlerClass = HelloController.class,
+            handlerMethod = "hello")
     public static ResponseContract hello(
             ContainerContract container, RouteContract route) {
         return new TextResponse(

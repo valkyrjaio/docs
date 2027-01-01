@@ -171,6 +171,29 @@ export const pagesStyle = `
     outline-offset: 3px;
 }
 
+.landing .command {
+    margin-top: 24px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    padding: 18px 24px;
+    overflow-x: auto;
+    background: var(--vp-code-block-bg);
+    font-family: var(--vp-font-family-mono);
+    font-size: 15px;
+}
+
+.landing .text-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--vp-c-brand-1);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.landing .text-link:hover {
+    text-decoration: underline;
+}
+
 .landing .cards {
     gap: 20px;
 }

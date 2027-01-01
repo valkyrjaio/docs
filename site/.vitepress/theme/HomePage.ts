@@ -14,6 +14,7 @@ import { featureSection, heading, headline, type Hero, type Section } from './bl
 type Home = {
     hero: Hero;
     sections: Section[];
+    start: { title: string; text: string; command: string; link: string; linkText: string };
     cards: { title: string; items: { title: string; text: string; link: string; linkText: string }[] };
 };
 
@@ -26,7 +27,7 @@ export default defineComponent({
         const { frontmatter } = useData();
 
         return () => {
-            const { hero, sections, cards } = frontmatter.value as Home;
+            const { hero, sections, start, cards } = frontmatter.value as Home;
 
             return h('main', { class: 'landing' }, [
                 h('section', { class: 'landing-hero two-columns' }, [
@@ -34,6 +35,11 @@ export default defineComponent({
                     h('div', { class: 'landing-code vp-doc' }, h(Content)),
                 ]),
                 ...sections.map(featureSection),
+                h('section', [
+                    ...heading(start.title, start.text),
+                    h('pre', { class: 'command', tabindex: 0 }, h('code', start.command)),
+                    h('a', { class: 'text-link', href: withBase(start.link) }, start.linkText),
+                ]),
                 h('section', [
                     ...heading(cards.title),
                     h(
