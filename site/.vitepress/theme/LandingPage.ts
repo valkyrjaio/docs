@@ -11,14 +11,14 @@ import { defineComponent, h } from 'vue';
 
 import { languageLinks, type SiteData } from '../../../scripts/lib/site.ts';
 import json from '../generated/site.json' with { type: 'json' };
-import { artwork, featureSection, heading, headline, type Hero, type Section } from './blocks.ts';
+import { artwork, featureSection, heading, headline, type Hero, type Image, type Section } from './blocks.ts';
 import { languageCards } from './LanguageCards.ts';
 import { productOf } from './switch.ts';
 
 const site = json as SiteData;
 
 type Landing = {
-    hero: Hero & { eyebrow: string; image: string };
+    hero: Hero & { eyebrow: string; image: Image };
     sections: Section[];
     /** The heading above the Markdown of the page. */
     content: { title: string; text: string };

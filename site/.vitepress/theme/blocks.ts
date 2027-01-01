@@ -11,7 +11,8 @@ import { h, type VNode } from 'vue';
 
 type Action = { text: string; link: string; primary?: boolean };
 export type Hero = { title: string; text: string; note?: string; actions: Action[] };
-export type Product = { title: string; text: string; image: string; actions: Action[] };
+export type Image = { src: string; width: number; height: number };
+export type Product = { title: string; text: string; image: Image; actions: Action[] };
 export type Section = { title: string; text?: string; items: { title: string; text: string }[] };
 
 /**
@@ -33,10 +34,10 @@ function buttons(actions: Action[]): VNode {
 }
 
 /**
- * Return the artwork of a product. The size keeps its place while it loads, and every artwork of `full-logo` has it.
+ * Return the artwork of a product.
  */
-export function artwork(image: string): VNode {
-    return h('img', { class: 'hero-image', src: withBase(image), alt: '', width: 1856, height: 1082 });
+export function artwork({ src, width, height }: Image): VNode {
+    return h('img', { class: 'hero-image', src: withBase(src), width, height, alt: '' });
 }
 
 /**

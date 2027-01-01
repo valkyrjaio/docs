@@ -27,7 +27,7 @@ sections:
 products:
     - title: Meet Valkyrja
       text: Valkyrja guides your application from a request to a response. It does the heavy lifting, so you can focus on your application.
-      image: https://raw.githubusercontent.com/valkyrjaio/art/26.x/full-logo/orange/default.png
+      image: { src: https://raw.githubusercontent.com/valkyrjaio/art/26.x/full-logo/orange/default.png, width: 1856, height: 1082 }
       actions:
           - { text: See what it includes, link: /valkyrja }
 start:
