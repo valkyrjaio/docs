@@ -79,7 +79,8 @@ public final class HelloController {
             handlerClass = HelloController.class,
             handlerMethod = "hello")
     public static ResponseContract hello(
-            ContainerContract container, RouteContract route) {
+            ContainerContract container,
+            RouteContract route) {
         return new TextResponse(
                 "Hello from Valkyrja!",
                 StatusCode.OK,
@@ -121,7 +122,7 @@ func (p *HelloProvider) Hello(
 ) (msgContract.ResponseContract, error) {
 	return response.NewTextResponse(
 		"Hello from Valkyrja!",
-		constant.StatusCodeOK,
+		constant.StatusCodeOk,
 		header.NewHeaderCollection(),
 	), nil
 }
