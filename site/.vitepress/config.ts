@@ -46,6 +46,10 @@ export default defineConfig({
         }
     },
     themeConfig: {
+        nav: [
+            { text: 'Framework', link: '/valkyrja' },
+            { text: 'Docs', link: `/${DOCS_DIRECTORY}/`, activeMatch: `^/${DOCS_DIRECTORY}/` },
+        ],
         logo,
         // VitePress uses this link as it is, without the base path.
         logoLink: `${base}${DOCS_DIRECTORY}/`,
