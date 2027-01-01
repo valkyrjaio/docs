@@ -227,7 +227,7 @@ function buildProduct(options: BuildOptions, product: Product, data: SiteData): 
 
 /** Return a page that opens documentation. The layout reads the product and the version from the address of the page. */
 function documentationPage(title: string): string {
-    return ['---', `title: ${JSON.stringify(title)}`, 'layout: DocumentationPage', '---', ''].join('\n');
+    return ['---', `title: ${JSON.stringify(title)}`, 'layout: DocumentationPage', 'search: false', '---', ''].join('\n');
 }
 
 /**

@@ -240,10 +240,10 @@ describe('build', () => {
     it('writes the home page, a landing page for each version, and the site data', () => {
         const data = build(options());
 
-        assert.equal(read('docs/index.md'), '---\ntitle: "Documentation"\nlayout: DocumentationPage\n---\n');
+        assert.equal(read('docs/index.md'), '---\ntitle: "Documentation"\nlayout: DocumentationPage\nsearch: false\n---\n');
         assert.equal(
             read('docs/valkyrja/26.x/index.md'),
-            '---\ntitle: "Valkyrja 26.x documentation"\nlayout: DocumentationPage\n---\n',
+            '---\ntitle: "Valkyrja 26.x documentation"\nlayout: DocumentationPage\nsearch: false\n---\n',
         );
         assert.deepEqual(JSON.parse(read('.vitepress/generated/site.json')), data);
     });
@@ -251,8 +251,8 @@ describe('build', () => {
     it('writes a landing page for each product that holds documentation', () => {
         build(options());
 
-        assert.equal(read('docs/valkyrja/index.md'), '---\ntitle: "Valkyrja documentation"\nlayout: DocumentationPage\n---\n');
-        assert.equal(read('docs/orm/index.md'), '---\ntitle: "Orm documentation"\nlayout: DocumentationPage\n---\n');
+        assert.equal(read('docs/valkyrja/index.md'), '---\ntitle: "Valkyrja documentation"\nlayout: DocumentationPage\nsearch: false\n---\n');
+        assert.equal(read('docs/orm/index.md'), '---\ntitle: "Orm documentation"\nlayout: DocumentationPage\nsearch: false\n---\n');
         assert.equal(existsSync(join(workspace, 'site', 'docs', 'planned')), false);
     });
 
