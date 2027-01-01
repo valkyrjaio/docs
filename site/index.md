@@ -26,16 +26,31 @@ sections:
             text: Every port follows one definition. The container and the events have the same names and the same shape.
 start:
     title: Start your first application
-    text: This command creates a working PHP application from the starter app, ready for your own routes.
-    command: composer create-project valkyrja/application your-project
-    link: /valkyrja
-    linkText: See every way to install it
+    text: Choose your language to see how to install Valkyrja.
+    languages:
+        - { label: PHP, link: /docs/valkyrja/26.x/php/getting-started }
+        - { label: Java, link: 'https://github.com/valkyrjaio/valkyrja-java#installation' }
+        - { label: TypeScript, link: 'https://github.com/valkyrjaio/valkyrja-ts#installation' }
+        - { label: Go, link: 'https://github.com/valkyrjaio/valkyrja-go#add-to-an-existing-project' }
 cards:
     title: Explore
     items:
-        - { title: Valkyrja, text: The framework. See what it includes and how to install it., link: /valkyrja, linkText: Meet Valkyrja }
-        - { title: Sindri, text: The build tool that generates the cache. Your application needs it only in development., link: 'https://github.com/valkyrjaio/sindri-php', linkText: View on GitHub }
-        - { title: Starter app, text: 'A working PHP application to build on, as a GitHub template.', link: 'https://github.com/valkyrjaio/valkyrja-starter-app-php', linkText: View on GitHub }
+        - title: Valkyrja
+          text: The framework. See what it includes and how to install it.
+          links:
+              - { label: Meet Valkyrja, link: /valkyrja }
+        - title: Sindri
+          text: The build tool that generates the cache. Your application needs it only in development.
+          links:
+              - { label: PHP, link: 'https://github.com/valkyrjaio/sindri-php' }
+              - { label: Java, link: 'https://github.com/valkyrjaio/sindri-java' }
+              - { label: TypeScript, link: 'https://github.com/valkyrjaio/sindri-ts' }
+        - title: Starter app
+          text: An application to build on, as a GitHub template.
+          links:
+              - { label: PHP, link: 'https://github.com/valkyrjaio/valkyrja-starter-app-php' }
+              - { label: Java, link: 'https://github.com/valkyrjaio/valkyrja-starter-app-java' }
+              - { label: TypeScript, link: 'https://github.com/valkyrjaio/valkyrja-starter-app-ts' }
 ---
 
 ::: code-group
