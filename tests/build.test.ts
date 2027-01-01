@@ -27,6 +27,7 @@ const sources: Sources = {
             id: 'valkyrja',
             label: 'Valkyrja',
             description: 'The framework: "fast".',
+            components: [{ id: 'http', label: 'HTTP', description: 'Routes.' }],
             sources: [
                 { language: 'php', repo: 'valkyrja-php', root: 'src/Valkyrja', index: 'README.md' },
                 { language: 'go', repo: 'valkyrja-go', root: '', index: null },
@@ -37,12 +38,14 @@ const sources: Sources = {
             id: 'orm',
             label: 'Orm',
             description: 'The Orm.',
+            components: [],
             sources: [{ language: 'php', since: 27, repo: 'valkyrja-php', root: 'src/Orm', index: 'README.md' }],
         },
         {
             id: 'planned',
             label: 'Planned',
             description: 'Holds nothing yet.',
+            components: [],
             sources: [{ language: 'php', since: 28, repo: 'valkyrja-php', root: 'src/Planned', index: null }],
         },
     ],

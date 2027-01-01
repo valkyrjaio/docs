@@ -25,7 +25,7 @@ export default defineComponent({
         const { page } = useData();
 
         return () => {
-            const { title, version, text, sections, versions } = entryOf(page.value.relativePath, site);
+            const { title, version, text, sections, components, versions } = entryOf(page.value.relativePath, site);
 
             return h('main', { class: 'landing docs-page' }, [
                 h('h1', [title, version && [' ', h('span', { class: 'version' }, version)]]),
@@ -37,6 +37,31 @@ export default defineComponent({
                         languageCards(section.languages),
                     ]),
                 ),
+                h('section', { class: 'components' }, [
+                    h('h2', 'Go to a component'),
+                    h('p', { class: 'section-text' }, 'A language can hold a part of a component. The page of the component says what it holds.'),
+                    h(
+                        'div',
+                        { class: 'feature-grid' },
+                        components.map(({ id, label, description, languages }) =>
+                            h('div', { key: id, class: 'feature' }, [
+                                h('h3', label),
+                                h('p', description),
+                                h(
+                                    'ul',
+                                    { class: 'component-links' },
+                                    languages.map((language) =>
+                                        h(
+                                            'li',
+                                            { key: language.link },
+                                            h('a', { href: withBase(language.link), 'aria-label': `${label} in ${language.label}` }, language.label),
+                                        ),
+                                    ),
+                                ),
+                            ]),
+                        ),
+                    ),
+                ]),
                 h(
                     'ul',
                     { class: 'versions', 'aria-label': 'Versions' },

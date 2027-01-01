@@ -13,7 +13,7 @@ import { dirname, join, posix, relative, sep } from 'node:path';
 import { rewriteLinks } from './links.ts';
 import { isDocPage, siteFileFor, titleOf } from './pages.ts';
 import { escapeSidebar, type Page, type SidebarGroup, sidebarFromIndex, sidebarFromPages } from './sidebar.ts';
-import { DOCS_DIRECTORY, type ProductData, type SiteData, urlFor } from './site.ts';
+import { type ComponentData, DOCS_DIRECTORY, type ProductData, type SiteData, urlFor } from './site.ts';
 import { supportedBranches } from './versions.ts';
 
 export type Source = {
@@ -36,6 +36,8 @@ export type Product = {
     label: string;
     /** One sentence for the home page of the documentation. */
     description: string;
+    /** The components that the page of the product lists, in that order. */
+    components: ComponentData[];
     sources: Source[];
 };
 
@@ -220,6 +222,7 @@ function buildProduct(options: BuildOptions, product: Product, data: SiteData): 
         id: product.id,
         label: product.label,
         description: product.description,
+        components: product.components,
         versions: Object.keys(matrix).sort((left, right) => parseInt(right) - parseInt(left)),
         matrix,
     };

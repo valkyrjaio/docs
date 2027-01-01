@@ -9,11 +9,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { languageLinks, languagesOf, type SiteData, setEditLink, urlFor, versionLinks } from '../scripts/lib/site.ts';
+import { componentLinks, languageLinks, languagesOf, type SiteData, setEditLink, urlFor, versionLinks } from '../scripts/lib/site.ts';
 
 const REPO = 'https://github.com/valkyrjaio/valkyrja-php';
 const site: SiteData = {
-    products: [{ id: 'valkyrja', label: 'Valkyrja', description: '', versions: ['27.x', '26.x'], matrix: { '26.x': ['go', 'php'], '27.x': ['php'] } }],
+    products: [{ id: 'valkyrja', label: 'Valkyrja', description: '', components: [], versions: ['27.x', '26.x'], matrix: { '26.x': ['go', 'php'], '27.x': ['php'] } }],
     languages: [
         { id: 'php', label: 'PHP' },
         { id: 'go', label: 'Go' },
@@ -45,6 +45,15 @@ describe('languageLinks', () => {
 
     it('opens the newest version when none is named', () => {
         assert.deepEqual(languageLinks(site.products[0]!, site), [{ label: 'PHP', link: '/docs/valkyrja/27.x/php/' }]);
+    });
+});
+
+describe('componentLinks', () => {
+    it('opens a component in each language that documents it, and leaves out every other component', () => {
+        const http = { id: 'http', label: 'HTTP', description: 'Routes.' };
+        const product = { ...site.products[0]!, components: [http, { id: 'mail', label: 'Mail', description: 'Messages.' }] };
+
+        assert.deepEqual(componentLinks(product, site, '26.x'), [{ ...http, languages: [{ label: 'PHP', link: '/docs/valkyrja/26.x/php/http/' }] }]);
     });
 });
 
