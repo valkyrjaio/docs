@@ -133,6 +133,10 @@ export const pagesStyle = `
     margin: 0;
 }
 
+.landing .landing-hero .landing-code [class*='language-'] code {
+    font-size: 13px;
+}
+
 .landing .landing-code .vp-code-group .tabs,
 .landing .landing-code .vp-code-group div[class*='language-'] {
     margin-right: 0;
