@@ -38,6 +38,8 @@ export type Product = {
     description: string;
     /** The components that the page of the product lists, in that order. */
     components: ComponentData[];
+    /** What a reader must know about a version, keyed by version. */
+    notes: Record<string, string>;
     sources: Source[];
 };
 
@@ -223,6 +225,7 @@ function buildProduct(options: BuildOptions, product: Product, data: SiteData): 
         label: product.label,
         description: product.description,
         components: product.components,
+        notes: product.notes,
         versions: Object.keys(matrix).sort((left, right) => parseInt(right) - parseInt(left)),
         matrix,
     };

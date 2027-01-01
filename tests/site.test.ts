@@ -13,7 +13,7 @@ import { componentLinks, languageLinks, languagesOf, type SiteData, setEditLink,
 
 const REPO = 'https://github.com/valkyrjaio/valkyrja-php';
 const site: SiteData = {
-    products: [{ id: 'valkyrja', label: 'Valkyrja', description: '', components: [], versions: ['27.x', '26.x'], matrix: { '26.x': ['go', 'php'], '27.x': ['php'] } }],
+    products: [{ id: 'valkyrja', label: 'Valkyrja', description: '', components: [], notes: {}, versions: ['27.x', '26.x'], matrix: { '26.x': ['go', 'php'], '27.x': ['php'] } }],
     languages: [
         { id: 'php', label: 'PHP' },
         { id: 'go', label: 'Go' },
