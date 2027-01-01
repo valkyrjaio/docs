@@ -19,10 +19,11 @@ const site: SiteData = {
             id: 'valkyrja',
             label: 'Valkyrja',
             description: '',
+            components: [{ id: 'http', label: 'HTTP', description: 'Routes.' }],
             versions: ['27.x', '26.x'],
             matrix: { '26.x': ['php', 'go'], '27.x': ['php'] },
         },
-        { id: 'sindri', label: 'Sindri', description: '', versions: ['27.x'], matrix: { '27.x': ['php'] } },
+        { id: 'sindri', label: 'Sindri', description: '', components: [], versions: ['27.x'], matrix: { '27.x': ['php'] } },
     ],
     languages: [
         { id: 'php', label: 'PHP' },
@@ -118,6 +119,7 @@ describe('entryOf', () => {
                 { title: 'Valkyrja', link: '/docs/valkyrja/', text: '', languages: [{ label: 'PHP', link: '/docs/valkyrja/27.x/php/' }] },
                 { title: 'Sindri', link: '/docs/sindri/', text: '', languages: [{ label: 'PHP', link: '/docs/sindri/27.x/php/' }] },
             ],
+            components: [],
             versions: [],
         });
     });
@@ -136,6 +138,7 @@ describe('entryOf', () => {
                     ],
                 },
             ],
+            components: [{ id: 'http', label: 'HTTP', description: 'Routes.', languages: [{ label: 'PHP', link: '/docs/valkyrja/26.x/php/http/' }] }],
             versions: [
                 { label: '27.x', link: '/docs/valkyrja/27.x/', current: false },
                 { label: '26.x', link: '/docs/valkyrja/26.x/', current: true },

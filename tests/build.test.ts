@@ -27,6 +27,7 @@ const sources: Sources = {
             id: 'valkyrja',
             label: 'Valkyrja',
             description: 'The framework: "fast".',
+            components: [{ id: 'http', label: 'HTTP', description: 'Routes.' }],
             sources: [
                 { language: 'php', repo: 'valkyrja-php', root: 'src/Valkyrja', index: 'README.md' },
                 { language: 'go', repo: 'valkyrja-go', root: '', index: null },
@@ -37,12 +38,14 @@ const sources: Sources = {
             id: 'orm',
             label: 'Orm',
             description: 'The Orm.',
+            components: [],
             sources: [{ language: 'php', since: 27, repo: 'valkyrja-php', root: 'src/Orm', index: 'README.md' }],
         },
         {
             id: 'planned',
             label: 'Planned',
             description: 'Holds nothing yet.',
+            components: [],
             sources: [{ language: 'php', since: 28, repo: 'valkyrja-php', root: 'src/Planned', index: null }],
         },
     ],
@@ -274,6 +277,18 @@ describe('build', () => {
         assert.deepEqual(data.products[0]!.matrix, { '26.x': ['php'], '27.x': ['php'] });
         assert.match(data.pages['docs/valkyrja/26.x/php/index.md']!.source, /src\/Valkyrja\/README\.md$/);
         assert.match(data.pages['docs/valkyrja/27.x/php/index.md']!.source, /src\/Orm\/README\.md$/);
+    });
+
+    it('warns about a component that no version documents', () => {
+        const product = { ...sources.products[0]!, components: [...sources.products[0]!.components, { id: 'htpt', label: 'HTTP', description: 'Routes.' }] };
+        const run = options({ sources: { ...sources, products: [product] } });
+
+        build(run);
+
+        assert.deepEqual(
+            run.warnings.filter((line) => line.includes('sources.json')),
+            ['::warning file=sources.json::No version of Valkyrja documents the component: htpt'],
+        );
     });
 
     it('throws when a source names an unknown language', () => {
