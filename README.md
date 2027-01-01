@@ -18,7 +18,8 @@ A page that introduces a product uses the `LandingPage` layout, as
 layout. Write the words of such a page in its frontmatter, and its code
 examples in its Markdown. The layout in `site/.vitepress/theme/` lists the fields, and
 `blocks.ts` beside it lists the fields that the layouts share. Every field is
-required except the `text` of a section and the `primary` of an action.
+required except the `note` of the hero, the `text` of a section, and the `primary`
+of an action.
 
 This repository holds no documentation. Each product keeps the documentation of
 each language port as Markdown beside its code. This repository collects that
