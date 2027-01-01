@@ -16,18 +16,12 @@ export const style = `
     --vp-c-brand-3: #f9b713;
     --vp-c-brand-soft: rgba(249, 183, 19, 0.16);
     --vp-button-brand-text: #000000;
-    --vp-button-brand-hover-text: #000000;
-    --vp-button-brand-active-text: #000000;
     --vp-button-brand-hover-bg: #d89f10;
-    --vp-button-brand-active-bg: #b37f00;
-    --vp-home-hero-name-color: transparent;
-    --vp-home-hero-name-background: linear-gradient(120deg, #b37f00 30%, #f9b713);
 }
 
 .dark {
     --vp-c-brand-1: #f9b713;
     --vp-c-brand-2: #d89f10;
-    --vp-home-hero-name-background: linear-gradient(120deg, #f9b713 30%, #fcd257);
 }
 
 /* The sidebar sits at the left edge and the outline at the right edge, with the page centered between them. */

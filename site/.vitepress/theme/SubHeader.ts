@@ -11,7 +11,7 @@ import { computed, defineComponent, h } from 'vue';
 
 import { languagesOf, type SiteData } from '../../../scripts/lib/site.ts';
 import json from '../generated/site.json' with { type: 'json' };
-import { isDocumentation, productOf, type Selection, selectionOf, switchTarget } from './switch.ts';
+import { isProductDocumentation, productOf, type Selection, selectionOf, switchTarget } from './switch.ts';
 
 const site = json as SiteData;
 
@@ -23,7 +23,7 @@ type Option = { id: string; label: string };
 export default defineComponent({
     name: 'SubHeader',
     setup() {
-        const { page, frontmatter } = useData();
+        const { page } = useData();
         const router = useRouter();
         const current = computed(() => selectionOf(page.value.relativePath, site));
 
@@ -44,7 +44,7 @@ export default defineComponent({
         };
 
         return () => {
-            if (frontmatter.value.layout === 'home' || !isDocumentation(page.value.relativePath)) {
+            if (!isProductDocumentation(page.value.relativePath)) {
                 return null;
             }
 
