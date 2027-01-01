@@ -16,12 +16,12 @@ export type Selection = {
 };
 
 /**
- * Return whether a page belongs to the documentation.
+ * Return whether a page belongs to the documentation of one product, so it shows the menus.
  *
  * @param relativePath The page's source file, relative to the site root.
  */
-export function isDocumentation(relativePath: string): boolean {
-    return relativePath.startsWith(`${DOCS_DIRECTORY}/`);
+export function isProductDocumentation(relativePath: string): boolean {
+    return relativePath.startsWith(`${DOCS_DIRECTORY}/`) && relativePath !== `${DOCS_DIRECTORY}/index.md`;
 }
 
 /**

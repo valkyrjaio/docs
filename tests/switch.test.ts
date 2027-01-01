@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import type { SiteData } from '../scripts/lib/site.ts';
-import { isDocumentation, productOf, selectionOf, switchTarget } from '../site/.vitepress/theme/switch.ts';
+import { isProductDocumentation, productOf, selectionOf, switchTarget } from '../site/.vitepress/theme/switch.ts';
 
 const page = { source: '', edit: '' };
 const site: SiteData = {
@@ -39,12 +39,12 @@ const site: SiteData = {
     redirects: {},
 };
 
-describe('isDocumentation', () => {
-    it('separates the documentation from every other page of the site', () => {
-        assert.equal(isDocumentation('docs/valkyrja/26.x/php/index.md'), true);
-        assert.equal(isDocumentation('docs/index.md'), true);
-        assert.equal(isDocumentation('index.md'), false);
-        assert.equal(isDocumentation('docsearch.md'), false);
+describe('isProductDocumentation', () => {
+    it('separates the documentation of a product from the overview and every other page', () => {
+        assert.equal(isProductDocumentation('docs/valkyrja/26.x/php/index.md'), true);
+        assert.equal(isProductDocumentation('docs/index.md'), false);
+        assert.equal(isProductDocumentation('index.md'), false);
+        assert.equal(isProductDocumentation('docsearch.md'), false);
     });
 });
 

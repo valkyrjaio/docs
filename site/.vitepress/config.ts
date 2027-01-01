@@ -14,6 +14,7 @@ import { defineConfig } from 'vitepress';
 import { redirectPages } from '../../scripts/lib/redirects.ts';
 import { DOCS_DIRECTORY, setEditLink, type SiteData } from '../../scripts/lib/site.ts';
 import { configureMarkdown } from './theme/html.ts';
+import { pagesStyle } from './theme/pages-style.ts';
 import { style } from './theme/style.ts';
 
 const data = JSON.parse(readFileSync(new URL('./generated/site.json', import.meta.url), 'utf8')) as SiteData;
@@ -30,7 +31,7 @@ export default defineConfig({
     scrollOffset: { selector: '.scroll-offset', padding: 24 },
     head: [
         ['link', { rel: 'icon', type: 'image/png', href: logo }],
-        ['style', {}, style],
+        ['style', {}, style + pagesStyle],
     ],
     markdown: {
         config: configureMarkdown,

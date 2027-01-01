@@ -240,24 +240,20 @@ describe('build', () => {
     it('writes the home page, a landing page for each version, and the site data', () => {
         const data = build(options());
 
-        assert.match(read('docs/index.md'), /^---\nlayout: home\n/);
-        assert.match(read('docs/index.md'), /    - theme: brand\n      text: PHP\n      link: \/docs\/valkyrja\/27\.x\/php\/\n/);
-        assert.match(read('docs/index.md'), /    - theme: alt\n      text: Go\n      link: \/docs\/valkyrja\/27\.x\/go\/\n/);
-        assert.doesNotMatch(read('docs/index.md'), /Python/);
-        assert.equal(read('docs/valkyrja/26.x/index.md'), '# Valkyrja 26.x\n\nChoose a language.\n\n- [PHP](/docs/valkyrja/26.x/php/)\n- [Go](/docs/valkyrja/26.x/go/)\n');
+        assert.equal(read('docs/index.md'), '---\ntitle: "Documentation"\nlayout: DocumentationPage\n---\n');
+        assert.equal(
+            read('docs/valkyrja/26.x/index.md'),
+            '---\ntitle: "Valkyrja 26.x documentation"\nlayout: DocumentationPage\n---\n',
+        );
         assert.deepEqual(JSON.parse(read('.vitepress/generated/site.json')), data);
     });
 
-    it('writes a card and a landing page for each product', () => {
+    it('writes a landing page for each product that holds documentation', () => {
         build(options());
 
-        assert.match(read('docs/index.md'), /  tagline: "The framework: \\"fast\\"\."\n/);
-        assert.match(read('docs/index.md'), /  - title: "Orm"\n    details: "The Orm\."\n    link: \/docs\/orm\/\n/);
-        assert.doesNotMatch(read('docs/index.md'), /Planned/);
-        assert.equal(
-            read('docs/valkyrja/index.md'),
-            '# Valkyrja\n\nThe framework: "fast".\n\n## 27.x\n\n- [PHP](/docs/valkyrja/27.x/php/)\n- [Go](/docs/valkyrja/27.x/go/)\n\n## 26.x\n\n- [PHP](/docs/valkyrja/26.x/php/)\n- [Go](/docs/valkyrja/26.x/go/)\n',
-        );
+        assert.equal(read('docs/valkyrja/index.md'), '---\ntitle: "Valkyrja documentation"\nlayout: DocumentationPage\n---\n');
+        assert.equal(read('docs/orm/index.md'), '---\ntitle: "Orm documentation"\nlayout: DocumentationPage\n---\n');
+        assert.equal(existsSync(join(workspace, 'site', 'docs', 'planned')), false);
     });
 
     it('takes each version from the newest source that holds it', () => {

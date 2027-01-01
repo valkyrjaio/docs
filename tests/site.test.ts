@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { languagesOf, type SiteData, setEditLink, urlFor } from '../scripts/lib/site.ts';
+import { languageLinks, languagesOf, type SiteData, setEditLink, urlFor } from '../scripts/lib/site.ts';
 
 const REPO = 'https://github.com/valkyrjaio/valkyrja-php';
 const site: SiteData = {
@@ -32,6 +32,19 @@ describe('languagesOf', () => {
     it('lists the languages a version holds, in site order', () => {
         assert.deepEqual(languagesOf(site.products[0]!, '26.x', site), site.languages);
         assert.deepEqual(languagesOf(site.products[0]!, '27.x', site), [{ id: 'php', label: 'PHP' }]);
+    });
+});
+
+describe('languageLinks', () => {
+    it('opens each language of a version', () => {
+        assert.deepEqual(languageLinks(site.products[0]!, site, '26.x'), [
+            { label: 'PHP', link: '/docs/valkyrja/26.x/php/' },
+            { label: 'Go', link: '/docs/valkyrja/26.x/go/' },
+        ]);
+    });
+
+    it('opens the newest version when none is named', () => {
+        assert.deepEqual(languageLinks(site.products[0]!, site), [{ label: 'PHP', link: '/docs/valkyrja/27.x/php/' }]);
     });
 });
 

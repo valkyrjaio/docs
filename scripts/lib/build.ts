@@ -13,7 +13,7 @@ import { dirname, join, posix, relative, sep } from 'node:path';
 import { rewriteLinks } from './links.ts';
 import { isDocPage, siteFileFor, titleOf } from './pages.ts';
 import { escapeSidebar, type Page, type SidebarGroup, sidebarFromIndex, sidebarFromPages } from './sidebar.ts';
-import { DOCS_DIRECTORY, languagesOf, type ProductData, type SiteData, urlFor } from './site.ts';
+import { DOCS_DIRECTORY, type ProductData, type SiteData, urlFor } from './site.ts';
 import { supportedBranches } from './versions.ts';
 
 export type Source = {
@@ -88,8 +88,6 @@ export function environmentOptions(
         git,
     };
 }
-
-const HERO_IMAGE = 'https://raw.githubusercontent.com/valkyrjaio/art/26.x/full-logo/orange/default.png';
 
 // Git runs from an absolute path, so a directory on PATH cannot replace it.
 function git(executable: string, args: string[], cwd?: string): string {
@@ -227,51 +225,9 @@ function buildProduct(options: BuildOptions, product: Product, data: SiteData): 
     };
 }
 
-/** The home page of the documentation picks a product. Its buttons open the first product, the framework itself. */
-function homePage(data: SiteData): string {
-    const main = data.products[0]!;
-    const latest = main.versions[0]!;
-
-    return [
-        '---',
-        'layout: home',
-        'hero:',
-        '  name: Valkyrja',
-        '  text: Documentation',
-        `  tagline: ${JSON.stringify(main.description)}`,
-        '  image:',
-        `    src: ${HERO_IMAGE}`,
-        '    alt: Valkyrja',
-        '  actions:',
-        ...languagesOf(main, latest, data).flatMap((language, position) => [
-            `    - theme: ${position === 0 ? 'brand' : 'alt'}`,
-            `      text: ${language.label}`,
-            `      link: /${DOCS_DIRECTORY}/${main.id}/${latest}/${language.id}/`,
-        ]),
-        'features:',
-        ...data.products.flatMap((product) => [
-            `  - title: ${JSON.stringify(product.label)}`,
-            `    details: ${JSON.stringify(product.description)}`,
-            `    link: /${DOCS_DIRECTORY}/${product.id}/`,
-            '    linkText: Choose a version',
-        ]),
-        '---',
-        '',
-    ].join('\n');
-}
-
-function languageList(product: ProductData, version: string, data: SiteData): string[] {
-    return languagesOf(product, version, data).map((language) => `- [${language.label}](/${DOCS_DIRECTORY}/${product.id}/${version}/${language.id}/)`);
-}
-
-function productPage(product: ProductData, data: SiteData): string {
-    const versions = product.versions.flatMap((version) => [`## ${version}`, '', ...languageList(product, version, data), '']);
-
-    return [`# ${product.label}`, '', product.description, '', ...versions].join('\n');
-}
-
-function versionPage(product: ProductData, version: string, data: SiteData): string {
-    return [`# ${product.label} ${version}`, '', 'Choose a language.', '', ...languageList(product, version, data), ''].join('\n');
+/** Return a page that opens documentation. The layout reads the product and the version from the address of the page. */
+function documentationPage(title: string): string {
+    return ['---', `title: ${JSON.stringify(title)}`, 'layout: DocumentationPage', '---', ''].join('\n');
 }
 
 /**
@@ -304,14 +260,14 @@ export function build(options: BuildOptions): SiteData {
     }
 
     for (const product of data.products) {
-        writePage(join(docsDir, product.id, 'index.md'), productPage(product, data));
+        writePage(join(docsDir, product.id, 'index.md'), documentationPage(`${product.label} documentation`));
 
         for (const version of product.versions) {
-            writePage(join(docsDir, product.id, version, 'index.md'), versionPage(product, version, data));
+            writePage(join(docsDir, product.id, version, 'index.md'), documentationPage(`${product.label} ${version} documentation`));
         }
     }
 
-    writePage(join(docsDir, 'index.md'), homePage(data));
+    writePage(join(docsDir, 'index.md'), documentationPage('Documentation'));
     writePage(join(options.siteDir, '.vitepress', 'generated', 'site.json'), JSON.stringify(data, null, 4));
 
     return data;
