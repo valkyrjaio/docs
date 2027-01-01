@@ -24,6 +24,12 @@ sections:
             text: Use FrankenPHP, OpenSwoole or RoadRunner with PHP, and Jetty, Netty or Tomcat with Java.
           - title: Familiar in every language
             text: Every port follows one definition. The container and the events have the same names and the same shape.
+products:
+    - title: Meet Valkyrja
+      text: Valkyrja guides your application from a request to a response. It does the heavy lifting, so you can focus on your application.
+      image: https://raw.githubusercontent.com/valkyrjaio/art/26.x/full-logo/orange/default.png
+      actions:
+          - { text: See what it includes, link: /valkyrja }
 start:
     title: Start your first application
     text: Choose your language to see how to install Valkyrja.
@@ -35,10 +41,6 @@ start:
 cards:
     title: Explore
     items:
-        - title: Valkyrja
-          text: The framework. See what it includes and how to install it.
-          links:
-              - { label: Meet Valkyrja, link: /valkyrja }
         - title: Sindri
           text: The build tool that generates the cache. Your application needs it only in development.
           links:
