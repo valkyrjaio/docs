@@ -17,7 +17,7 @@ sections:
       items:
           - { title: HTTP, text: 'Routes, requests, responses, and middleware at every stage.' }
           - { title: CLI, text: 'Commands with arguments, options, and formatted output.' }
-          - { title: gRPC, text: 'Services and their methods, routed like web requests.' }
+          - { title: gRPC, text: 'Services and their methods, routed like web requests. You add the server adapter.' }
           - { title: Queue, text: 'Jobs over Redis, SQS, AMQP, Pub/Sub, Beanstalkd, or your database.' }
           - { title: Container, text: 'Dependency injection that creates a service only when you ask for it.' }
           - { title: Events, text: 'Typed events and listeners that keep your parts separate.' }
@@ -26,7 +26,7 @@ sections:
           - { title: Auth and validation, text: 'Sign-in, sessions, password hashing, and rules for incoming data.' }
     - title: Why choose it
       items:
-          - { title: Replace any part, text: 'Each service sits behind a contract. Bind your own class, and the framework uses it.' }
+          - { title: Replace any part, text: 'The components sit behind contracts. Bind your own class, and the framework uses it.' }
           - { title: Tested completely, text: 'Each change passes the full test suite with complete coverage, and static analysis.' }
           - { title: A release you can plan for, text: 'One major version a year, with two years of security fixes for a supported version.' }
 languages:
@@ -34,7 +34,7 @@ languages:
     product: valkyrja
 content:
     title: Install it
-    text: Add the framework to a project, or start from a working application with the starter app.
+    text: Add the framework to a project, or start a PHP project from the starter app.
 ---
 
 ::: code-group

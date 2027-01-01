@@ -55,7 +55,7 @@ export default defineComponent({
                         ),
                         h('p', { class: 'hero-note' }, hero.note),
                     ]),
-                    h('img', { class: 'hero-image', src: hero.image, alt: '' }),
+                    h('img', { class: 'hero-image', src: withBase(hero.image), alt: '' }),
                 ]),
                 ...sections.map((section) =>
                     h('section', { key: section.title }, [

@@ -16,7 +16,8 @@ holds only Markdown and the HTML on the allowlist in
 A page that introduces a product uses the `LandingPage` layout, as
 `site/valkyrja.md` does. Write its words in the frontmatter, and its install
 commands in the Markdown. `site/.vitepress/theme/LandingPage.ts` lists the
-fields, and every one of them is required except the `text` of a section.
+fields, and every one of them is required except the `text` of a
+section and the `primary` of an action.
 
 This repository holds no documentation. Each product keeps the documentation of
 each language port as Markdown beside its code. This repository collects that
