@@ -15,8 +15,8 @@ holds only Markdown and the HTML on the allowlist in
 
 A page that introduces a product uses the `LandingPage` layout, as
 `site/valkyrja.md` does. The home page, `site/index.md`, uses the `HomePage`
-layout. Write the words of such a page in its frontmatter, and its code in its
-Markdown. The layout in `site/.vitepress/theme/` lists the fields, and
+layout. Write the words of such a page in its frontmatter, and its code
+examples in its Markdown. The layout in `site/.vitepress/theme/` lists the fields, and
 `blocks.ts` beside it lists the fields that the layouts share. Every field is
 required except the `text` of a section and the `primary` of an action.
 
