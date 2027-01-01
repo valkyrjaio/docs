@@ -51,8 +51,8 @@ Most relevant here: `[Home]`, `[Page]`, `[Gather]`, `[Sidebar]`, `[Outline]`,
 `[Link]`, `[Theme]`, `[Workflow]`, `[GitHub]`, and `[Dependency]`.
 
 **`[Docs]` is a retired root.** The type `docs` carries that meaning. For a change
-to a page under `/docs`, name the part of the site, such as `[Page]` or
-`[Sidebar]`.
+to the pages that open the documentation, name the part of the site, such as
+`[Page]` or `[Sidebar]`.
 
 **`[Site]` is not a root in this repo.** A root is never the repo's own
 identity. Name the part of the site instead.
