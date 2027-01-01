@@ -6,7 +6,7 @@
  * Released under the MIT License. See LICENSE.md for details.
  */
 
-import { DOCS_DIRECTORY, type ProductData, type SiteData, urlFor } from '../../../scripts/lib/site.ts';
+import { DOCS_DIRECTORY, languageLinks, type ProductData, type SiteData, urlFor, versionLinks } from '../../../scripts/lib/site.ts';
 
 export type Selection = {
     product: string;
@@ -73,4 +73,39 @@ export function switchTarget(relativePath: string, target: Selection, site: Site
     const candidate = `${directory}/${relativePath.split('/').slice(4).join('/')}`;
 
     return site.pages[candidate] === undefined ? `/${directory}/` : `/${urlFor(candidate)}`;
+}
+
+type EntrySection = { title: string; link?: string; text?: string; languages: ReturnType<typeof languageLinks> };
+
+/** What a page that opens documentation shows. */
+export type Entry = { title: string; version?: string; text: string; sections: EntrySection[]; versions: ReturnType<typeof versionLinks> };
+
+/**
+ * Return what a page that opens documentation shows: every product, or one version of one product.
+ */
+export function entryOf(relativePath: string, site: SiteData): Entry {
+    if (!isProductDocumentation(relativePath)) {
+        return {
+            title: 'Documentation',
+            text: 'Choose a language to start reading.',
+            sections: site.products.map((product) => ({
+                title: product.label,
+                link: `/${DOCS_DIRECTORY}/${product.id}/`,
+                text: product.description,
+                languages: languageLinks(product, site),
+            })),
+            versions: [],
+        };
+    }
+
+    const { product: id, version } = selectionOf(relativePath, site);
+    const product = productOf(id, site);
+
+    return {
+        title: product.label,
+        version,
+        text: product.description,
+        sections: [{ title: 'Choose a language', languages: languageLinks(product, site, version) }],
+        versions: versionLinks(product, version),
+    };
 }

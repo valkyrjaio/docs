@@ -57,11 +57,17 @@ export function languageLinks(product: ProductData, site: SiteData, version: str
 
 /**
  * Return the versions of a product to choose from, each with the address that opens it. A single version is no choice.
+ *
+ * @param open The version that the reader has open.
  */
-export function versionLinks(product: ProductData): { label: string; link: string }[] {
+export function versionLinks(product: ProductData, open: string): { label: string; link: string; current: boolean }[] {
     return product.versions.length === 1
         ? []
-        : product.versions.map((version) => ({ label: version, link: `/${DOCS_DIRECTORY}/${product.id}/${version}/` }));
+        : product.versions.map((version) => ({
+              label: version,
+              link: `/${DOCS_DIRECTORY}/${product.id}/${version}/`,
+              current: version === open,
+          }));
 }
 
 /**

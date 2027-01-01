@@ -52,11 +52,11 @@ describe('versionLinks', () => {
     it('opens each version, and offers no choice when there is one version', () => {
         const product = site.products[0]!;
 
-        assert.deepEqual(versionLinks(product), [
-            { label: '27.x', link: '/docs/valkyrja/27.x/' },
-            { label: '26.x', link: '/docs/valkyrja/26.x/' },
+        assert.deepEqual(versionLinks(product, '26.x'), [
+            { label: '27.x', link: '/docs/valkyrja/27.x/', current: false },
+            { label: '26.x', link: '/docs/valkyrja/26.x/', current: true },
         ]);
-        assert.deepEqual(versionLinks({ ...product, versions: ['26.x'] }), []);
+        assert.deepEqual(versionLinks({ ...product, versions: ['26.x'] }, '26.x'), []);
     });
 });
 

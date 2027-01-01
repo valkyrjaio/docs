@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import type { SiteData } from '../scripts/lib/site.ts';
-import { isProductDocumentation, productOf, selectionOf, switchTarget } from '../site/.vitepress/theme/switch.ts';
+import { entryOf, isProductDocumentation, productOf, selectionOf, switchTarget } from '../site/.vitepress/theme/switch.ts';
 
 const page = { source: '', edit: '' };
 const site: SiteData = {
@@ -106,5 +106,44 @@ describe('switchTarget', () => {
             switchTarget('docs/valkyrja/26.x/php/getting-started.md', { product: 'sindri', version: '26.x', language: 'php' }, site),
             '/docs/sindri/27.x/php/getting-started',
         );
+    });
+});
+
+describe('entryOf', () => {
+    it('shows every product, with the languages of its newest version', () => {
+        assert.deepEqual(entryOf('docs/index.md', site), {
+            title: 'Documentation',
+            text: 'Choose a language to start reading.',
+            sections: [
+                { title: 'Valkyrja', link: '/docs/valkyrja/', text: '', languages: [{ label: 'PHP', link: '/docs/valkyrja/27.x/php/' }] },
+                { title: 'Sindri', link: '/docs/sindri/', text: '', languages: [{ label: 'PHP', link: '/docs/sindri/27.x/php/' }] },
+            ],
+            versions: [],
+        });
+    });
+
+    it('shows the languages of one version, and marks that version in the list', () => {
+        assert.deepEqual(entryOf('docs/valkyrja/26.x/index.md', site), {
+            title: 'Valkyrja',
+            version: '26.x',
+            text: '',
+            sections: [
+                {
+                    title: 'Choose a language',
+                    languages: [
+                        { label: 'PHP', link: '/docs/valkyrja/26.x/php/' },
+                        { label: 'Go', link: '/docs/valkyrja/26.x/go/' },
+                    ],
+                },
+            ],
+            versions: [
+                { label: '27.x', link: '/docs/valkyrja/27.x/', current: false },
+                { label: '26.x', link: '/docs/valkyrja/26.x/', current: true },
+            ],
+        });
+    });
+
+    it('shows the newest version on the page of a product', () => {
+        assert.equal(entryOf('docs/valkyrja/index.md', site).version, '27.x');
     });
 });
