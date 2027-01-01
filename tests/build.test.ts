@@ -279,6 +279,18 @@ describe('build', () => {
         assert.match(data.pages['docs/valkyrja/27.x/php/index.md']!.source, /src\/Orm\/README\.md$/);
     });
 
+    it('warns about a component that no version documents', () => {
+        const product = { ...sources.products[0]!, components: [...sources.products[0]!.components, { id: 'htpt', label: 'HTTP', description: 'Routes.' }] };
+        const run = options({ sources: { ...sources, products: [product] } });
+
+        build(run);
+
+        assert.deepEqual(
+            run.warnings.filter((line) => line.includes('sources.json')),
+            ['::warning file=sources.json::No version of Valkyrja documents the component: htpt'],
+        );
+    });
+
     it('throws when a source names an unknown language', () => {
         const [product] = sources.products;
         const wrong: Sources = { ...sources, products: [{ ...product!, sources: [{ ...product!.sources[0]!, language: 'phq' }] }] };

@@ -124,8 +124,9 @@ with its description, and a card for each language of its newest version.
 
 `components` lists the parts of the product that its page links to, in that
 order. Set `id` to the directory of the component in the address, for example
-`http`. The page links each component in every language that documents it, and it
-leaves out a component that no language documents:
+`http` or `type/model`. The page links each component in every language that documents it, and it
+leaves out a component that no language documents. The gather command warns about
+a component that no version documents:
 
 ```json
 { "id": "http", "label": "HTTP", "description": "Routes, requests, and responses." }

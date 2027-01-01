@@ -13,7 +13,7 @@ import { dirname, join, posix, relative, sep } from 'node:path';
 import { rewriteLinks } from './links.ts';
 import { isDocPage, siteFileFor, titleOf } from './pages.ts';
 import { escapeSidebar, type Page, type SidebarGroup, sidebarFromIndex, sidebarFromPages } from './sidebar.ts';
-import { type ComponentData, DOCS_DIRECTORY, type ProductData, type SiteData, urlFor } from './site.ts';
+import { type ComponentData, componentLinks, DOCS_DIRECTORY, type ProductData, type SiteData, urlFor } from './site.ts';
 import { supportedBranches } from './versions.ts';
 
 export type Source = {
@@ -63,7 +63,7 @@ export type BuildOptions = {
     cacheDir: string;
     /** Receives a progress line. */
     log: (line: string) => void;
-    /** Receives a broken link warning. */
+    /** Receives a warning about a broken link, or about a component without a page. */
     warn: (line: string) => void;
 };
 
@@ -263,6 +263,12 @@ export function build(options: BuildOptions): SiteData {
     }
 
     for (const product of data.products) {
+        const documented = new Set(product.versions.flatMap((version) => componentLinks(product, data, version).map(({ id }) => id)));
+
+        for (const { id } of product.components.filter((component) => !documented.has(component.id))) {
+            options.warn(`::warning file=sources.json::No version of ${product.label} documents the component: ${id}`);
+        }
+
         writePage(join(docsDir, product.id, 'index.md'), documentationPage(`${product.label} documentation`));
 
         for (const version of product.versions) {
