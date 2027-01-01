@@ -10,12 +10,14 @@ import { Content, useData, withBase } from 'vitepress';
 import { defineComponent, h } from 'vue';
 
 import { featureSection, heading, headline, type Hero, type Section } from './blocks.ts';
+import { languageCards } from './LanguageCards.ts';
 
+type Link = { label: string; link: string };
 type Home = {
     hero: Hero;
     sections: Section[];
-    start: { title: string; text: string; command: string; link: string; linkText: string };
-    cards: { title: string; items: { title: string; text: string; link: string; linkText: string }[] };
+    start: { title: string; text: string; languages: Link[] };
+    cards: { title: string; items: { title: string; text: string; links: Link[] }[] };
 };
 
 /**
@@ -35,21 +37,23 @@ export default defineComponent({
                     h('div', { class: 'landing-code vp-doc' }, h(Content)),
                 ]),
                 ...sections.map(featureSection),
-                h('section', [
-                    ...heading(start.title, start.text),
-                    h('pre', { class: 'command', tabindex: 0 }, h('code', start.command)),
-                    h('a', { class: 'text-link', href: withBase(start.link) }, start.linkText),
-                ]),
+                h('section', [...heading(start.title, start.text), languageCards(start.languages)]),
                 h('section', [
                     ...heading(cards.title),
                     h(
                         'div',
                         { class: 'feature-grid cards' },
-                        cards.items.map(({ title, text, link, linkText }) =>
-                            h('a', { key: title, class: 'card', href: withBase(link) }, [
+                        cards.items.map(({ title, text, links }) =>
+                            h('div', { key: title, class: 'card' }, [
                                 h('h3', title),
                                 h('p', text),
-                                h('span', { class: 'card-link' }, linkText),
+                                h(
+                                    'ul',
+                                    { class: 'text-links' },
+                                    links.map(({ label, link }) =>
+                                        h('li', { key: link }, h('a', { href: withBase(link), 'aria-label': links.length > 1 ? `${title} for ${label}` : label }, label)),
+                                    ),
+                                ),
                             ]),
                         ),
                     ),

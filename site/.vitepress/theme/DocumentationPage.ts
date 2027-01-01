@@ -49,7 +49,7 @@ export default defineComponent({
                                 h('p', description),
                                 h(
                                     'ul',
-                                    { class: 'component-links' },
+                                    { class: 'text-links' },
                                     languages.map((language) =>
                                         h(
                                             'li',
