@@ -27,7 +27,7 @@ sections:
     - title: Why choose it
       items:
           - { title: Replace any part, text: 'The components sit behind contracts. Bind your own class, and the framework uses it.' }
-          - { title: Tested completely, text: 'Each change passes the full test suite with complete coverage, and static analysis.' }
+          - { title: Tested completely, text: 'Each change passes the full test suite with full line coverage, and static analysis.' }
           - { title: A release you can plan for, text: 'One major version a year, with two years of security fixes for a supported version.' }
 languages:
     title: Read the docs
