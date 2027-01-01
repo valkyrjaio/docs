@@ -24,7 +24,7 @@
         { "id": "view", "label": "Views", "description": "Templates and view responses." },
         { "id": "auth", "label": "Auth", "description": "Sign-in, password hashing, and the users behind them." },
         { "id": "session", "label": "Session", "description": "Data for each visitor, in PHP sessions, a cache, cookies, or tokens." },
-        { "id": "validation", "label": "Validation", "description": "How a rule checks incoming data, and how a validator runs the rules." },
+        { "id": "validation", "label": "Validation", "description": "The shape of a rule for incoming data, and of the validator that runs it." },
         { "id": "type", "label": "Types", "description": "The types that other components share, such as the cast of a route parameter." },
         { "id": "type/model", "label": "Models", "description": "Structured data as a typed object, with casts and change tracking." },
         { "id": "cache", "label": "Cache", "description": "Values that you keep for a set time, in Redis by default." },
